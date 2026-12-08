@@ -1,0 +1,22 @@
+[
+  {
+    "model": "V6-CNN",
+    "locked_recipe": "A",
+    "n_seeds": 5,
+    "clean_guardrail": true,
+    "static_guardrail": true,
+    "stairs_guardrail": true,
+    "objective_improved": true,
+    "recommendation": "candidate only; independent phone confirmation pending"
+  },
+  {
+    "model": "LSTM-100k",
+    "locked_recipe": "B",
+    "n_seeds": 5,
+    "clean_guardrail": true,
+    "static_guardrail": true,
+    "stairs_guardrail": true,
+    "objective_improved": true,
+    "recommendation": "candidate only; independent phone confirmation pending"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "clean_f1": 0.9284643415874047,
+  "clean_walk": 1.0,
+  "light_slow_f1": 0.9121474601247123,
+  "light_slow_walk": 0.9906542056074766,
+  "moderate_rotated_f1": 0.9011826830209343,
+  "moderate_rotated_walk": 1.0,
+  "robust_f1": 0.9066650715728233,
+  "score": 0.917564706580114,
+  "epoch": 44,
+  "model": "LSTM-100k",
+  "recipe": "E6",
+  "seed": 2,
+  "n_params": 100220,
+  "macs": 12577302,
+  "seconds": 22.974280232999945,
+  "weight": "LSTM-100k_E6_seed2.pt"
+}

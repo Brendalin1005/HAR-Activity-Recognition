@@ -1,0 +1,39 @@
+{
+  "version": "v7.1",
+  "families": [
+    "V5-CNN",
+    "V6-CNN",
+    "LSTM-100k"
+  ],
+  "epochs": 70,
+  "patience": 15,
+  "batch": 256,
+  "lr": 0.002,
+  "wd": 0.0001,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "recipes": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "all_recipes": false,
+  "device": "cuda",
+  "smoke": false,
+  "score": "0.5*clean macro-F1 + 0.5*mean synthetic macro-F1",
+  "clean_floor_pp": 1,
+  "source_sha256": {
+    "train_v7.py": "e3c206daaf597038f9c6611d7190d49c95917e8c06b4642decb8241d800553ba",
+    "augmentation.py": "b84129c4f540f6a83a816e47d4c2275c4241b9f0a4ca919ce631b0f4fc02ab4b",
+    "har_core.py": "16113db03cd322fdb02306f6bd01a233ae872590abcdcfe5b51285d67eb02990",
+    "optimized_models.py": "1c79a8ac9ad79fd8a1386633ceb020cec8cb10ce1de781ea65c6bef6bf897363",
+    "manifest.json": "9488e6c54e934d49da7379986df83995110e57176e013371d4349063c43b94b2"
+  }
+}

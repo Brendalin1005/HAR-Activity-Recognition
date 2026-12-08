@@ -1,0 +1,22 @@
+[
+  {
+    "model": "V6-CNN",
+    "variant": "H6",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "control": "H0"
+  },
+  {
+    "model": "LSTM-100k",
+    "variant": "H7",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "control": "H0"
+  }
+]

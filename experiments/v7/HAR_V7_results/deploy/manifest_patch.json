@@ -1,0 +1,242 @@
+{
+  "norm_mean": [
+    -0.0006571652484126389,
+    -0.0003092437400482595,
+    -0.00037290810723789036,
+    -0.0019746911711990833,
+    -0.0003344336582813412,
+    0.0009364599245600402,
+    0.8035253882408142,
+    0.03392228111624718,
+    0.08728508651256561
+  ],
+  "norm_std": [
+    0.19561953842639923,
+    0.12412697076797485,
+    0.1058875024318695,
+    0.41272369027137756,
+    0.3873503804206848,
+    0.2599216401576996,
+    0.41746985912323,
+    0.39944988489151,
+    0.3474109470844269
+  ],
+  "channels": [
+    "body_acc_x",
+    "body_acc_y",
+    "body_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z",
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z"
+  ],
+  "activities": [
+    "WALKING",
+    "WALKING_UPSTAIRS",
+    "WALKING_DOWNSTAIRS",
+    "SITTING",
+    "STANDING",
+    "LAYING"
+  ],
+  "fs": 50,
+  "win": 128,
+  "models": [
+    {
+      "name": "V7-V5-CNN-E6-s0",
+      "file": "V7-V5-CNN-E6-s0.pt",
+      "seed": 0,
+      "family": "v5_search",
+      "arch": {
+        "dilation": "exp",
+        "dropout": 0.1,
+        "kernel": 3,
+        "layers": 3,
+        "pooling": "mean_std",
+        "base_family": "cnn"
+      },
+      "window": 128,
+      "width": 103,
+      "n_params": 100740,
+      "macs": 12578772,
+      "source": "V7 UCI-only robustness training",
+      "val_f1": 0.962831061643397
+    },
+    {
+      "name": "V7-V5-CNN-E6-s1",
+      "file": "V7-V5-CNN-E6-s1.pt",
+      "seed": 1,
+      "family": "v5_search",
+      "arch": {
+        "dilation": "exp",
+        "dropout": 0.1,
+        "kernel": 3,
+        "layers": 3,
+        "pooling": "mean_std",
+        "base_family": "cnn"
+      },
+      "window": 128,
+      "width": 103,
+      "n_params": 100740,
+      "macs": 12578772,
+      "source": "V7 UCI-only robustness training",
+      "val_f1": 0.9554212711787775
+    },
+    {
+      "name": "V7-V5-CNN-E6-s2",
+      "file": "V7-V5-CNN-E6-s2.pt",
+      "seed": 2,
+      "family": "v5_search",
+      "arch": {
+        "dilation": "exp",
+        "dropout": 0.1,
+        "kernel": 3,
+        "layers": 3,
+        "pooling": "mean_std",
+        "base_family": "cnn"
+      },
+      "window": 128,
+      "width": 103,
+      "n_params": 100740,
+      "macs": 12578772,
+      "source": "V7 UCI-only robustness training",
+      "val_f1": 0.9582308887632354
+    },
+    {
+      "name": "V7-V6-CNN-E6-s0",
+      "file": "V7-V6-CNN-E6-s0.pt",
+      "seed": 0,
+      "family": "v6_harmodel",
+      "arch": {
+        "layers": 3,
+        "kernel": 3,
+        "pool": "mean_std",
+        "multi": true,
+        "gravity": true,
+        "residual": true,
+        "dropout": 0.1,
+        "lr": 0.002,
+        "wd": 0.0001,
+        "noise": 0.015,
+        "gain": 0.04,
+        "posture_weight": 1.3,
+        "base_family": "cnn"
+      },
+      "window": 128,
+      "width": 80,
+      "n_params": 100614,
+      "macs": 12565944,
+      "source": "V7 UCI-only robustness training",
+      "val_f1": 0.9738053095547737
+    },
+    {
+      "name": "V7-V6-CNN-E6-s1",
+      "file": "V7-V6-CNN-E6-s1.pt",
+      "seed": 1,
+      "family": "v6_harmodel",
+      "arch": {
+        "layers": 3,
+        "kernel": 3,
+        "pool": "mean_std",
+        "multi": true,
+        "gravity": true,
+        "residual": true,
+        "dropout": 0.1,
+        "lr": 0.002,
+        "wd": 0.0001,
+        "noise": 0.015,
+        "gain": 0.04,
+        "posture_weight": 1.3,
+        "base_family": "cnn"
+      },
+      "window": 128,
+      "width": 80,
+      "n_params": 100614,
+      "macs": 12565944,
+      "source": "V7 UCI-only robustness training",
+      "val_f1": 0.9682077727381636
+    },
+    {
+      "name": "V7-V6-CNN-E6-s2",
+      "file": "V7-V6-CNN-E6-s2.pt",
+      "seed": 2,
+      "family": "v6_harmodel",
+      "arch": {
+        "layers": 3,
+        "kernel": 3,
+        "pool": "mean_std",
+        "multi": true,
+        "gravity": true,
+        "residual": true,
+        "dropout": 0.1,
+        "lr": 0.002,
+        "wd": 0.0001,
+        "noise": 0.015,
+        "gain": 0.04,
+        "posture_weight": 1.3,
+        "base_family": "cnn"
+      },
+      "window": 128,
+      "width": 80,
+      "n_params": 100614,
+      "macs": 12565944,
+      "source": "V7 UCI-only robustness training",
+      "val_f1": 0.9758688392305864
+    },
+    {
+      "name": "V7-LSTM-100k-E6-s0",
+      "file": "V7-LSTM-100k-E6-s0.pt",
+      "seed": 0,
+      "family": "lstm",
+      "arch": {
+        "num_layers": 2,
+        "pooling": "mean",
+        "dropout": 0.0,
+        "bidirectional": false
+      },
+      "window": 128,
+      "width": 89,
+      "n_params": 100220,
+      "macs": 12577302,
+      "source": "V7 UCI-only robustness training",
+      "val_f1": 0.919308714069316
+    },
+    {
+      "name": "V7-LSTM-100k-E6-s1",
+      "file": "V7-LSTM-100k-E6-s1.pt",
+      "seed": 1,
+      "family": "lstm",
+      "arch": {
+        "num_layers": 2,
+        "pooling": "mean",
+        "dropout": 0.0,
+        "bidirectional": false
+      },
+      "window": 128,
+      "width": 89,
+      "n_params": 100220,
+      "macs": 12577302,
+      "source": "V7 UCI-only robustness training",
+      "val_f1": 0.9337388871074032
+    },
+    {
+      "name": "V7-LSTM-100k-E6-s2",
+      "file": "V7-LSTM-100k-E6-s2.pt",
+      "seed": 2,
+      "family": "lstm",
+      "arch": {
+        "num_layers": 2,
+        "pooling": "mean",
+        "dropout": 0.0,
+        "bidirectional": false
+      },
+      "window": 128,
+      "width": 89,
+      "n_params": 100220,
+      "macs": 12577302,
+      "source": "V7 UCI-only robustness training",
+      "val_f1": 0.9284643415874047
+    }
+  ]
+}

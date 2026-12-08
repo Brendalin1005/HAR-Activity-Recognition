@@ -1,0 +1,2 @@
+Prior checkpoints evaluated on fixed 4 UCI validation subjects 3,16,22,23; 1,400 windows. Input shape and train-only mean/std checked against original manifest. Official 2,947-window UCI test not opened.
+V9-A five-seed mean macro F1 94.3046%, V10 78.4556%, V12 93.0137%. Upstairs recall 98.9163/63.2512/92.2167%; downstairs recall 100/42.6882/99.6774%. These are validation results, not final test. V1 CNN/LSTM results are single deployed seed only.

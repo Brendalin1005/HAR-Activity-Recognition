@@ -1,0 +1,18 @@
+{
+  "clean_f1": 0.9319221179344911,
+  "clean_walk": 0.9719626168224299,
+  "light_slow_f1": 0.8161281070084222,
+  "light_slow_walk": 0.6495327102803738,
+  "moderate_rotated_f1": 0.876464434217488,
+  "moderate_rotated_walk": 0.8644859813084113,
+  "robust_f1": 0.8462962706129551,
+  "score": 0.889109194273723,
+  "epoch": 43,
+  "model": "V6-CNN",
+  "recipe": "E2",
+  "seed": 0,
+  "n_params": 100614,
+  "macs": 12565944,
+  "seconds": 29.508232581000016,
+  "weight": "V6-CNN_E2_seed0.pt"
+}

@@ -1,0 +1,63 @@
+{
+  "version": "V8.1",
+  "smoke": false,
+  "seed_list": [
+    0,
+    1,
+    2
+  ],
+  "families": [
+    "V6-CNN",
+    "LSTM-100k"
+  ],
+  "variants": {
+    "H0": [
+      null,
+      0.0,
+      0.0
+    ],
+    "H1": [
+      "clean",
+      0.5,
+      0.0
+    ],
+    "H2": [
+      "clean",
+      1.0,
+      0.0
+    ],
+    "H3": [
+      "light",
+      0.5,
+      0.0
+    ],
+    "H4": [
+      "light",
+      1.0,
+      0.0
+    ],
+    "H5": [
+      "light",
+      0.5,
+      0.25
+    ],
+    "H6": [
+      "light",
+      1.0,
+      0.25
+    ],
+    "H7": [
+      "light",
+      1.0,
+      0.5
+    ]
+  },
+  "score": "0.6 clean macro F1 + 0.4 worst shifted macro recall of three dynamic activities",
+  "guardrails": "clean F1 and clean static macro recall each within 1 pp of H0",
+  "device": "cuda",
+  "source_sha256": {
+    "run_v8.py": "3909cd2657dae37191262f8d087d0e995829f2cdd20b54a03024f2493a4b1d86",
+    "hierarchical_models.py": "d7ad2f000ee6d3f09485a63f02234c4ec157a9d1dc2e5a59f0f13622353e6e36",
+    "augmentation.py": "b84129c4f540f6a83a816e47d4c2275c4241b9f0a4ca919ce631b0f4fc02ab4b"
+  }
+}

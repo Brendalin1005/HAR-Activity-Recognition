@@ -1,0 +1,47 @@
+[
+  {
+    "model": "V5-CNN",
+    "recipe": "E6",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "control": "E0",
+    "finalists": [
+      "E0",
+      "E5",
+      "E6"
+    ]
+  },
+  {
+    "model": "V6-CNN",
+    "recipe": "E6",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "control": "E0",
+    "finalists": [
+      "E0",
+      "E6",
+      "E5"
+    ]
+  },
+  {
+    "model": "LSTM-100k",
+    "recipe": "E6",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "control": "E0",
+    "finalists": [
+      "E0",
+      "E6",
+      "E5"
+    ]
+  }
+]

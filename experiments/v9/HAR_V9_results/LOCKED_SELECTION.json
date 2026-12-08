@@ -1,0 +1,30 @@
+[
+  {
+    "model": "V6-CNN",
+    "recipe": "A",
+    "control": "C0",
+    "screen_seeds": [
+      0,
+      1,
+      2
+    ],
+    "confirm_seeds": [
+      3,
+      4
+    ]
+  },
+  {
+    "model": "LSTM-100k",
+    "recipe": "B",
+    "control": "C0",
+    "screen_seeds": [
+      0,
+      1,
+      2
+    ],
+    "confirm_seeds": [
+      3,
+      4
+    ]
+  }
+]

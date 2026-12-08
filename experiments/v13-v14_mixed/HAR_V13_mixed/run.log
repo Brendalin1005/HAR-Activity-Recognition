@@ -1,0 +1,29 @@
+finished seed 0
+finished seed 1
+finished seed 2
+finished seed 3
+finished seed 4
+UCI validation means
+        accuracy  macro_f1  recall_WALKING  recall_WALKING_UPSTAIRS  recall_WALKING_DOWNSTAIRS  recall_SITTING  recall_STANDING  recall_LAYING
+alpha                                                                                                                                        
+-1.00  0.936857  0.943046        1.000000                 0.989163                   1.000000        0.876494         0.795556            1.0
+ 0.00  0.920714  0.924986        0.985981                 0.919212                   1.000000        0.851793         0.798519            1.0
+ 0.10  0.918571  0.923315        1.000000                 0.896552                   1.000000        0.847012         0.797778            1.0
+ 0.25  0.914286  0.918928        1.000000                 0.871921                   0.996774        0.844622         0.798519            1.0
+ 0.50  0.908000  0.911957        1.000000                 0.836453                   0.992473        0.838247         0.801481            1.0
+ 0.75  0.899571  0.902329        1.000000                 0.801970                   0.964516        0.832669         0.808148            1.0
+phone LOSO means
+        accuracy  macro_f1  recall_WALKING
+alpha                                    
+0.00   0.938750  0.960567        0.826374
+0.10   0.980625  0.983821        0.973626
+0.25   0.979375  0.981600        0.982418
+0.50   0.980000  0.981429        0.984615
+0.75   0.980625  0.981897        0.989011
+locked alpha None
+Dongxu stress
+         accuracy  macro_f1  recall_WALKING  recall_WALKING_UPSTAIRS  recall_WALKING_DOWNSTAIRS  recall_SITTING  recall_STANDING
+family                                                                                                                         
+V10     0.405172  0.234836         1.00000                 0.000000                   0.000000        0.000000              1.0
+V12     0.401724  0.336862         0.64375                 0.382609                   0.026087        0.069565              1.0
+V9-A    0.281034  0.252983         0.14375                 0.434783                   0.069565        0.060870              1.0

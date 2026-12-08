@@ -1,0 +1,42 @@
+{
+  "chosen_alpha_beta": [
+    0.75,
+    0.25
+  ],
+  "rule": "largest alpha*beta subject to UCI validation macro F1 drop <= 1pp and each stair recall drop <= 5pp versus V9-A; tie smaller alpha; no test used",
+  "eligible_alpha_beta": [
+    [
+      0.1,
+      0.1
+    ],
+    [
+      0.1,
+      0.25
+    ],
+    [
+      0.25,
+      0.1
+    ],
+    [
+      0.25,
+      0.25
+    ],
+    [
+      0.5,
+      0.1
+    ],
+    [
+      0.5,
+      0.25
+    ],
+    [
+      0.75,
+      0.1
+    ],
+    [
+      0.75,
+      0.25
+    ]
+  ],
+  "test_used_for_selection": false
+}

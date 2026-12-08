@@ -1,0 +1,18 @@
+{
+  "clean_f1": 0.919308714069316,
+  "clean_walk": 0.897196261682243,
+  "light_slow_f1": 0.9118537506403732,
+  "light_slow_walk": 0.897196261682243,
+  "moderate_rotated_f1": 0.9020623912486072,
+  "moderate_rotated_walk": 0.9018691588785047,
+  "robust_f1": 0.9069580709444902,
+  "score": 0.9131333925069032,
+  "epoch": 68,
+  "model": "LSTM-100k",
+  "recipe": "E6",
+  "seed": 0,
+  "n_params": 100220,
+  "macs": 12577302,
+  "seconds": 27.014855530999967,
+  "weight": "LSTM-100k_E6_seed0.pt"
+}

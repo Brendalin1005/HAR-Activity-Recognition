@@ -1,0 +1,71 @@
+{
+  "version": "V9.0",
+  "families": [
+    "V6-CNN",
+    "LSTM-100k"
+  ],
+  "epochs": 70,
+  "patience": 15,
+  "batch": 256,
+  "lr": 0.002,
+  "wd": 0.0001,
+  "screen_seeds": [
+    0,
+    1,
+    2
+  ],
+  "confirm_seeds": [
+    3,
+    4
+  ],
+  "recipes": [
+    "C0",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "device": "cuda",
+  "smoke": false,
+  "train_ids": [
+    1,
+    5,
+    6,
+    7,
+    8,
+    11,
+    14,
+    15,
+    17,
+    19,
+    21,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "val_ids": [
+    3,
+    16,
+    22,
+    23
+  ],
+  "clean_floor_pp": 1,
+  "static_floor_pp": 1,
+  "shift_stair_recall_floor_pp": 2,
+  "aux_weight": 0.2,
+  "hard_max_weight": 2.0,
+  "score": "0.50 clean macro-F1 + 0.25 mean shifted macro-F1 + 0.25 worst shifted walking F1",
+  "rank": "mean score - 0.25 sample std across seeds of worst shifted walking recall",
+  "source_sha256": {
+    "train_v9.py": "765210d2a6652818bf43d51d5c1045ff5376cf01b7b5db13a85705c1fc76d9c6",
+    "targeted.py": "50327825574979be53e3959973818fd68c7b5c5004f00798e9ea11570d98dab5",
+    "augmentation.py": "b84129c4f540f6a83a816e47d4c2275c4241b9f0a4ca919ce631b0f4fc02ab4b",
+    "har_core.py": "16113db03cd322fdb02306f6bd01a233ae872590abcdcfe5b51285d67eb02990",
+    "optimized_models.py": "1c79a8ac9ad79fd8a1386633ceb020cec8cb10ce1de781ea65c6bef6bf897363",
+    "manifest.json": "9488e6c54e934d49da7379986df83995110e57176e013371d4349063c43b94b2"
+  },
+  "torch_version": "2.14.1+cu130"
+}
