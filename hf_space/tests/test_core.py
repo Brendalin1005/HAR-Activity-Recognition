@@ -9,6 +9,7 @@ import shutil
 import sys
 import tempfile
 import zipfile
+from unittest import SkipTest
 from pathlib import Path
 
 import numpy as np
@@ -257,8 +258,7 @@ def stitch_streams(sig, subject, y):          # verbatim from har_project.ipynb 
 
 def test_uci_roundtrip(n_segments=20):
     if not (CACHE.exists() and SPLITS.exists()):
-        print("  SKIP: UCI cache / splits.json not found")
-        return
+        raise SkipTest("UCI cache / splits.json not found")
     d = np.load(CACHE)
     val = json.loads(SPLITS.read_text())["val"]
     m = np.isin(d["train_subject"], val)
@@ -291,8 +291,14 @@ def test_uci_roundtrip(n_segments=20):
 
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_") and callable(v)]
+    skipped = 0
     for t in tests:
         print(f"[RUN ] {t.__name__}")
-        t()
-        print(f"[PASS] {t.__name__}")
-    print(f"all {len(tests)} tests passed")
+        try:
+            t()
+        except SkipTest as exc:
+            skipped += 1
+            print(f"[SKIP] {t.__name__}: {exc}")
+        else:
+            print(f"[PASS] {t.__name__}")
+    print(f"{len(tests) - skipped} tests passed, {skipped} skipped")

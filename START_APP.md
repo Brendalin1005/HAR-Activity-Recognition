@@ -13,7 +13,7 @@ Python 3.11–3.13. From the project root:
 ```bash
 cd hf_space
 python3 -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-test.txt
 ```
 
 Done when `python -c "import torch, gradio, har_core; print(len(har_core.MODEL_NAMES), 'models')"` prints
@@ -22,7 +22,8 @@ Done when `python -c "import torch, gradio, har_core; print(len(har_core.MODEL_N
 ## 2. Tests
 
 ```bash
-python -m pytest -q tests
+python ../scripts/verify_assets.py
+python -m pytest -q -rs tests
 ```
 
 Done when pytest reports no failures. The UCI round-trip check inside `tests/test_core.py` runs only when

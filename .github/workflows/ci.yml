@@ -1,0 +1,32 @@
+name: HAR quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: hf_space/requirements-test.txt
+      - name: Validate model assets
+        run: python scripts/verify_assets.py
+      - name: Install CPU PyTorch
+        run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Install runtime and test dependencies
+        run: python -m pip install -r hf_space/requirements-test.txt
+      - name: Run software tests
+        run: python -m pytest -q -rs hf_space/tests
