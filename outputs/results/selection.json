@@ -1,0 +1,40 @@
+{
+  "best_cnn": {
+    "name": "cnn_L3_k7_exp_100k",
+    "arch": {
+      "dilation": "exp",
+      "n_layers": 3,
+      "kernel_size": 7
+    }
+  },
+  "best_lstm": {
+    "name": "lstm_n2_mean_do0.0_100k",
+    "arch": {
+      "num_layers": 2,
+      "pooling": "mean",
+      "dropout": 0.0
+    }
+  },
+  "table": [
+    {
+      "name": "cnn_L3_k7_exp_100k",
+      "width": 67,
+      "n_params": 99702,
+      "macs": 12607122,
+      "rf": 49.0,
+      "val_f1_mean": 0.9299886600834344,
+      "val_f1_std": 0.011417701351623358,
+      "n_seeds": 3.0
+    },
+    {
+      "name": "lstm_n2_mean_do0.0_100k",
+      "width": 89,
+      "n_params": 100220,
+      "macs": 12577302,
+      "rf": NaN,
+      "val_f1_mean": 0.9158347730191464,
+      "val_f1_std": 0.005399726808037264,
+      "n_seeds": 3.0
+    }
+  ]
+}

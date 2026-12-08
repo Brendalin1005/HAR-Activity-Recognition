@@ -1,0 +1,13 @@
+{
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "cpu": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "batch": 1,
+  "precision": "fp32",
+  "cpu_threads": 1,
+  "latency_calls": 500,
+  "note": "Latency is model forward only; no preprocessing, window collection or ensemble included."
+}

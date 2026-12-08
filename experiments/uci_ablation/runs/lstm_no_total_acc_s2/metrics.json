@@ -1,0 +1,18 @@
+{
+  "family": "lstm",
+  "group": "no_total_acc",
+  "seed": 2,
+  "n_params": 100220,
+  "macs": 12577302,
+  "val_f1": 0.8947069687021113,
+  "val_acc": 0.8828571428571429,
+  "best_epoch": 111,
+  "epochs_run": 136,
+  "train_time_s": 37.89768147468567,
+  "f1_WALKING": 0.9811320754716981,
+  "f1_WALKING_UPSTAIRS": 0.9851485148514851,
+  "f1_WALKING_DOWNSTAIRS": 0.9840425531914894,
+  "f1_SITTING": 0.7924528301886793,
+  "f1_STANDING": 0.782608695652174,
+  "f1_LAYING": 0.8428571428571429
+}

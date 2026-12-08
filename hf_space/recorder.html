@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f5f2">
+<title>HAR Recorder</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1f; --mute:#6b6b70; --line:#e4e2dd; --acc:#b3402a; --ok:#2f7a4a; --warn:#9a6a00; --err:#b3261e; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Noto Sans CJK SC", sans-serif;
+         padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px); }
+  main { max-width: 560px; margin: 0 auto; padding: 12px 14px; }
+  h1 { font-size: 22px; margin: 8px 0 2px; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  .en { color: var(--mute); font-size: 0.82em; font-weight: 400; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin: 12px 0; }
+  ol { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
+  label.f { display:block; margin: 8px 0 4px; font-weight: 600; }
+  input[type=text] { width:100%; font-size:16px; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .seg { display:flex; gap:6px; } .seg label { flex:1; }
+  .seg input { position:absolute; opacity:0; pointer-events:none; }
+  .seg.wrap { flex-wrap: wrap; } .seg.wrap label { flex: 1 0 30%; } .seg.wrap label:first-child { flex-basis: 100%; }
+  .row.prep { align-items:center; } .row.prep input { flex: 0 0 90px; font-size:16px; padding:8px; border:1px solid var(--line); border-radius:8px; }
+  .row.prep span { flex: 1; }
+  .seg span { display:block; text-align:center; padding:9px 4px; border:1px solid var(--line); border-radius:8px; font-size:15px; }
+  .seg input:checked + span { border-color: var(--ink); background: var(--ink); color:#fff; }
+  button { font: inherit; border-radius: 10px; border: 1px solid var(--line); background:#fff; color:var(--ink); padding: 12px; touch-action: manipulation; user-select:none; -webkit-user-select:none; }
+  button:active { transform: scale(0.98); }
+  button:disabled { opacity: .45; }
+  .big { width:100%; font-size: 19px; font-weight: 700; padding: 16px; }
+  .primary { background: var(--acc); border-color: var(--acc); color:#fff; }
+  .dark { background: var(--ink); border-color: var(--ink); color:#fff; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid button { min-height: 64px; font-size: 18px; font-weight: 600; line-height:1.2; }
+  .grid button .en { display:block; font-size: 11px; letter-spacing: .02em; }
+  .grid button.on { background: var(--ok); border-color: var(--ok); color:#fff; }
+  .grid button.on .en { color: #e3f1e8; }
+  .grid .wide { grid-column: 1 / -1; min-height: 48px; }
+  .grid .wide.on { background: var(--mute); border-color: var(--mute); }
+  .stats { display:grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align:center; }
+  .stats b { display:block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .stats small { color: var(--mute); font-size: 12px; }
+  .msg { padding: 10px 12px; border-radius: 8px; margin: 8px 0; font-size: 15px; }
+  .msg.err { background:#fdecea; color: var(--err); }
+  .msg.warn { background:#fff6e0; color: var(--warn); }
+  .msg.ok { background:#e9f5ee; color: var(--ok); }
+  .hidden { display:none !important; }
+  .live { font: 13px/1.4 ui-monospace, Menlo, monospace; color: var(--mute); margin-top: 8px; }
+  progress { width:100%; height: 10px; }
+  img.tl { width: 100%; border: 1px solid var(--line); border-radius: 8px; background:#fff; }
+  table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  th, td { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; max-height: 360px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  ul.w { margin: 6px 0; padding-left: 18px; font-size: 14px; } ul.w li { margin: 3px 0; }
+  .row { display:flex; gap:8px; } .row > * { flex:1; }
+  details summary { cursor: pointer; color: var(--mute); }
+  table.rt td, table.rt th { text-align:center; } table.rt td:first-child, table.rt th:first-child { text-align:left; }
+  table.rt td.good { background:#e3f1e8; color: var(--ok); } table.rt td.mid { background:#fff6e0; color: var(--warn); }
+  table.rt td.bad { background:#fdecea; color: var(--err); } table.rt small { color: var(--mute); }
+  pre { white-space: pre-wrap; font-size: 12px; }
+  .plan { display:grid; grid-template-columns: auto 1fr 76px; gap: 6px 10px; align-items:center; margin-top: 6px; }
+  .plan input[type=number] { width: 100%; font-size: 16px; padding: 6px; border:1px solid var(--line); border-radius: 8px; }
+  .plan .off { color: var(--mute); text-decoration: line-through; }
+  .guide { text-align:center; padding: 10px 0 4px; }
+  .guide .now { font-size: 44px; font-weight: 700; line-height: 1.15; }
+  .ring { position:relative; width: 220px; height: 220px; margin: 14px auto 6px; border-radius:50%;
+          border: 3px solid var(--line); background:#fff; overflow:hidden; }
+  .ring .fill { position:absolute; inset:0; border-radius:50%; background: var(--ok);
+                transform: scale(0); transition: transform 250ms linear, background 200ms; }
+  .ring.count .fill { background: var(--acc); }
+  .ring.trans .fill { background: var(--warn); }
+  .ring .cd { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+              font-size: 72px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); transition: color 200ms; }
+  .ring .cd { text-shadow: 0 0 4px #fff, 0 0 10px #fff; }
+  .ring.inv .cd { color:#fff; text-shadow: none; }
+  .ring.done .fill { transform: scale(1) !important; background: var(--ok); }
+  .ring.done .cd { color:#fff; font-size: 110px; }
+  @media (prefers-reduced-motion: reduce) { .ring .fill { transition: none; } }
+  .guide .next { color: var(--mute); margin-top: 6px; }
+  .guide.trans .now { color: var(--warn); }
+</style>
+</head>
+<body>
+<main>
+  <h1>HAR Recorder</h1>
+
+  <section class="card" id="intro">
+    <div id="guidedHelp">
+      <h2>How to record</h2>
+      <ol>
+        <li>Turn the silent switch off and the volume up.</li>
+        <li>10 s countdown: fix the phone at the front of the waist (waistband / waist bag, snug), portrait or landscape, then stand still. The first STANDING block is the calibration.</li>
+        <li>Then don't touch the phone. Before each new activity there is a 5 s get-ready countdown (not labelled); labelling starts at "Go".</li>
+        <li>The recording uploads automatically at the end.</li>
+      </ol>
+      <label class="f">Screen faces</label>
+      <div class="seg" id="screenSeg">
+        <label><input type="radio" name="screen" value="out" checked><span>away from body</span></label>
+        <label><input type="radio" name="screen" value="in"><span>towards body</span></label>
+      </div>
+      <label class="f">Plan (tick to include, seconds)</label>
+      <div class="plan" id="plan"></div>
+      <label class="f" for="prep">Get-ready time between activities (seconds, not labelled)</label>
+      <div class="row prep"><input type="number" id="prep" min="3" max="30" value="5" inputmode="numeric">
+        <span class="en">e.g. 10 s if you need time to lie down</span></div>
+      <p class="en" id="planTotal"></p>
+    </div>
+    <p>Do not lock the screen or switch apps — that stops recording.</p>
+    <label class="f" for="name">Recording name (optional)</label>
+    <input type="text" id="name" maxlength="40" placeholder="e.g. walk-test-1" autocomplete="off">
+    <label class="f">Model</label>
+    <div class="seg wrap" id="model">
+      <label><input type="radio" name="model" value="all" checked><span>All models</span></label>
+      {{MODEL_OPTIONS}}
+    </div>
+  </section>
+
+  <div id="pending" class="card hidden">
+    <h2>Unsent recording found</h2>
+    <p id="pendingInfo"></p>
+    <div class="row"><button class="dark" id="pendingUpload">Upload</button>
+      <button id="pendingDrop">Discard</button></div>
+  </div>
+
+  <div id="msgs"></div>
+
+  <button class="big primary" id="start">Start</button>
+
+  <section class="card hidden" id="rec">
+    <div class="stats">
+      <div><b id="elapsed">0:00</b><small>elapsed</small></div>
+      <div><b id="rate">–</b><small>rate Hz</small></div>
+      <div><b id="count">0</b><small>samples</small></div>
+    </div>
+    <div class="guide hidden" id="guide">
+      <div class="now" id="gNow"></div>
+      <div class="ring" id="gRing"><div class="fill" id="gFill"></div><div class="cd" id="gCd"></div></div>
+      <div class="next" id="gNext"></div>
+    </div>
+    <div class="live" id="live"></div>
+    <button class="big dark" id="stop" style="margin-top:14px">Stop &amp; upload</button>
+  </section>
+
+  <section class="card hidden" id="up">
+    <h2>Uploading</h2>
+    <progress id="prog" max="1" value="0"></progress>
+    <p id="upText" class="en"></p>
+    <button class="big dark hidden" id="retry">Retry</button>
+  </section>
+
+  <section id="result" class="hidden"></section>
+  <button class="big hidden" id="again">New recording</button>
+</main>
+
+<script>
+"use strict";
+(() => {
+  const ACTS = [["STANDING","Standing"],["SITTING","Sitting"],["LAYING","Lying"],["WALKING","Walking"],
+                ["WALKING_UPSTAIRS","Upstairs"],["WALKING_DOWNSTAIRS","Downstairs"]];
+  const KEY = new URLSearchParams(location.search).get("k") || "";
+  const STORE = "har_rec_pending_v1";
+  const $ = (id) => document.getElementById(id);
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const platform = isIOS ? "ios" : (/Android/.test(ua) ? "android" : "other");
+
+  let S = null;            // recording state
+  let wakeLock = null, timer = null, lastPayload = null;
+  const newSid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  function msg(kind, html) {
+    const d = document.createElement("div");
+    d.className = "msg " + kind; d.innerHTML = html; $("msgs").appendChild(d); return d;
+  }
+  function clearMsgs() { $("msgs").innerHTML = ""; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  const r4 = (v) => (v === null || v === undefined || !isFinite(v)) ? null : Math.round(v * 1e4) / 1e4;
+  const now = () => performance.now();
+
+  // ---------- voice-guided mode: the phone stays at the waist, labels come from the plan's timetable
+  const COUNTDOWN_S = 10;
+  // get-ready time between activities: chosen on the page (3-30 s), remembered on this phone
+  const prepS = () => Math.min(30, Math.max(3, Math.round(Number($("prep").value) || 5)));
+  const SAY = {STANDING: "stand still", SITTING: "sit down", LAYING: "lie down", WALKING: "walk",
+               WALKING_UPSTAIRS: "walk upstairs", WALKING_DOWNSTAIRS: "walk downstairs"};
+  const PLAN = [["STANDING", 20, true], ["SITTING", 30, true], ["STANDING", 30, true], ["WALKING", 40, true],
+                ["LAYING", 30, true], ["WALKING_UPSTAIRS", 30, false], ["WALKING_DOWNSTAIRS", 30, false]];
+  const NAME = Object.fromEntries(ACTS);
+  let audioCtx = null;
+  function buildPlan() {
+    const g = $("plan"); g.innerHTML = "";
+    PLAN.forEach(([act, sec, on], i) => {
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = on; cb.id = "pl" + i;
+      const lb = document.createElement("label"); lb.htmlFor = cb.id;
+      lb.innerHTML = `${NAME[act]} <span class="en">${i === 0 ? "· calibration" : ""}${act.startsWith("WALKING_") ? "· needs stairs" : ""}</span>`;
+      const n = document.createElement("input"); n.type = "number"; n.min = i === 0 ? 15 : 10; n.max = 600; n.value = sec; n.id = "ps" + i;
+      if (i === 0) { cb.disabled = true; }                 // the first STANDING block is the calibration
+      cb.onchange = () => { lb.classList.toggle("off", !cb.checked); planTotal(); };
+      n.oninput = planTotal;
+      lb.classList.toggle("off", !on);
+      g.append(cb, lb, n);
+    });
+    planTotal();
+  }
+  function readPlan() {
+    return PLAN.map(([act], i) => [act, Math.max(i === 0 ? 15 : 10, Number($("ps" + i).value) || 0), $("pl" + i).checked])
+               .filter(x => x[2]).map(([a, s]) => [a, s]);
+  }
+  function planTotal() {
+    const P = readPlan(), t = P.reduce((a, [, s]) => a + s, 0) + COUNTDOWN_S + prepS() * (P.length - 1);
+    $("planTotal").textContent = `Total ≈ ${Math.floor(t / 60)} min ${t % 60} s (incl. countdown and ${prepS()} s get-ready per step)`;
+  }
+  function speak(text) {
+    try {
+      if (!("speechSynthesis" in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = 1.0; u.volume = 1;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function beep(freq = 880, ms = 180) {
+    try {
+      if (!audioCtx) return;
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = freq; g.gain.setValueAtTime(0.25, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + ms / 1000);
+      o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + ms / 1000);
+    } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate(200);
+  }
+  // Timetable (performance.now() ms): segments for the payload, cues for the speaker, blocks for the display.
+  // Each activity after the first is preceded by a get-ready block of prepS() seconds (spoken 5-4-3-2-1, unlabelled):
+  // blocks = [{act, start, end, trans}], where [start, start+trans) is the get-ready part and
+  // [start+trans, end) is the labelled activity.
+  function makeSchedule(t0, plan) {
+    const P_S = prepS();
+    const segs = [], cues = [], blocks = [];
+    const T0 = t0 + COUNTDOWN_S * 1000;
+    for (let k = 5; k >= 1; k--) cues.push({t: T0 - k * 1000, say: String(k), beep: 660});
+    let t = T0;
+    plan.forEach(([act, sec], i) => {
+      const prep = i === 0 ? 0 : P_S * 1000, a = t + prep, end = a + sec * 1000;
+      if (prep) {
+        segs.push({activity: null, start_ms: t, end_ms: a});                      // get ready: unlabelled
+        cues.push({t, say: "Get ready to " + SAY[act], beep: 660});
+        for (let k = Math.min(5, P_S - 1); k >= 1; k--) cues.push({t: a - k * 1000, say: String(k)});   // after the announcement
+      }
+      segs.push({activity: act, start_ms: a, end_ms: end});
+      cues.push({t: a, say: i === 0 ? "Go. " + SAY[act] : "Go", beep: 880});
+      blocks.push({act, start: t, end, trans: prep});
+      t = end;
+    });
+    cues.push({t, say: "Recording finished. Uploading.", beep: 1320, end: true});
+    return {segs, cues, blocks, start: T0, end: t, next: 0};
+  }
+  function guidedTick(t) {
+    const G = S.guide;
+    while (G.next < G.cues.length && G.cues[G.next].t <= t) {
+      const c = G.cues[G.next++];
+      if (c.beep) beep(c.beep);
+      if (c.say) speak(c.say);
+      if (c.end) { setTimeout(stop, 1500); }
+    }
+    const fmt = (ms) => Math.max(0, Math.ceil(ms / 1000));
+    // ring: a disc that grows from the centre as the step runs; full + ✓ when a step completes
+    const ring = (frac, mode, label) => {
+      const f = Math.min(1, Math.max(0, frac)), sc = f > 0 ? 0.42 + 0.58 * f : 0;   // starts behind the number
+      $("gRing").className = "ring " + mode + (sc > 0 ? " inv" : "");
+      $("gFill").style.transform = `scale(${sc.toFixed(3)})`;
+      $("gCd").textContent = label;
+    };
+    $("guide").classList.remove("trans");
+    if (t < G.start) {
+      $("gNow").innerHTML = `Fix the phone at your waist`;
+      ring(1 - (G.start - t) / (COUNTDOWN_S * 1000), "count", fmt(G.start - t));
+      $("gNext").textContent = `Next: ${NAME[G.blocks[0].act]} (calibration)`;
+      return;
+    }
+    const i = G.blocks.findIndex(b => t < b.end);
+    if (i < 0) {
+      $("gNow").innerHTML = `All done<br><span class="en">uploading…</span>`;
+      ring(1, "done", "✓"); $("gNext").textContent = ""; return;
+    }
+    const b = G.blocks[i], nb = G.blocks[i + 1], a = b.start + b.trans;
+    if (i > 0 && t < b.start + 900) {          // first 0.9 s after a step: show it as finished
+      const pb = G.blocks[i - 1];
+      $("gNow").innerHTML = `${NAME[pb.act]} done`;
+      ring(1, "done", "✓");
+      $("gNext").textContent = `Next: ${NAME[b.act]}`;
+      return;
+    }
+    if (t < a) {                                // get ready (not recorded as any activity)
+      $("guide").classList.add("trans");
+      $("gNow").innerHTML = `Get ready: ${NAME[b.act]}<br><span class="en">not labelled</span>`;
+      ring((t - b.start) / b.trans, "trans", fmt(a - t));
+      $("gNext").textContent = `then ${Math.round((b.end - a) / 1000)} s of recording`;
+      return;
+    }
+    $("gNow").innerHTML = `● Recording: ${NAME[b.act]}`;
+    ring((t - a) / (b.end - a), "", fmt(b.end - t));
+    $("gNext").textContent = nb ? `Next: ${NAME[nb.act]}` : "Last step";
+  }
+  function currentAct(t) {
+    if (!S) return null;
+    if (S.guide) { const sg = S.guide.segs.find(g => t >= g.start_ms && t < g.end_ms); return t < S.guide.start ? "countdown" : sg ? sg.activity : null; }
+    const cur = S.segments[S.segments.length - 1];
+    return cur ? cur.activity : null;
+  }
+
+  // ---------- wake lock
+  async function lockScreen() {
+    if (!("wakeLock" in navigator)) return false;
+    try { wakeLock = await navigator.wakeLock.request("screen"); return true; } catch (e) { return false; }
+  }
+  document.addEventListener("visibilitychange", async () => {
+    if (!S) return;
+    if (document.visibilityState === "hidden") {
+      S.events.push({type: "hidden", t_ms: now()});
+    } else {
+      S.events.push({type: "visible", t_ms: now()});
+      if (!wakeLock || wakeLock.released) await lockScreen();
+      msg("warn", "The page was hidden (screen lock / app switch); no data was recorded meanwhile.");
+    }
+  });
+
+  // ---------- sensor
+  function onMotion(e) {
+    if (!S) return;
+    const a = e.accelerationIncludingGravity, r = e.rotationRate;
+    if (!a || a.x === null || a.x === undefined) return;
+    S.anyEvent = true;
+    let t = e.timeStamp, pn = now();
+    if (!(t > 0) || Math.abs(t - pn) > 10000) t = pn;   // some engines use epoch time for timeStamp
+    if (S.guide && t < S.guide.start) {                  // countdown: phone is being clipped on, keep no samples
+      if (r && r.alpha !== null && r.alpha !== undefined) S.anyGyro = true;
+      S.last = [a.x, a.y, a.z, r ? r.alpha : null, r ? r.beta : null, r ? r.gamma : null];
+      return;
+    }
+    const s = S.samples;
+    s.t.push(Math.round(t * 1000) / 1000);
+    s.ax.push(r4(a.x)); s.ay.push(r4(a.y)); s.az.push(r4(a.z));
+    s.alpha.push(r ? r4(r.alpha) : null); s.beta.push(r ? r4(r.beta) : null); s.gamma.push(r ? r4(r.gamma) : null);
+    s.interval.push(r4(e.interval));
+    if (r && r.alpha !== null && r.alpha !== undefined) S.anyGyro = true;
+    S.last = [a.x, a.y, a.z, r ? r.alpha : null, r ? r.beta : null, r ? r.gamma : null];
+  }
+
+  function fmtTime(ms) { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+  function tick() {
+    if (!S) return;
+    const t = now(), n = S.samples.t.length;
+    $("elapsed").textContent = fmtTime(t - S.t0);
+    $("count").textContent = n;
+    const ts = S.samples.t, k = ts.length;
+    let i = k - 1; while (i > 0 && ts[k - 1] - ts[i] < 2000) i--;
+    $("rate").textContent = (k > 5 && ts[k - 1] > ts[i]) ? ((k - 1 - i) / ((ts[k - 1] - ts[i]) / 1000)).toFixed(0) : "–";
+    if (S.guide) guidedTick(t);
+    if (!S) return;
+    if (t - S.lastBeat >= 1000) heartbeat(t);
+    if (S.last) {
+      const [x, y, z, al, be, ga] = S.last, sg = isIOS ? -1 : 1;
+      const g = Math.hypot(x, y, z), up = (sg * y) / (g || 1);
+      const f = (v) => v === null || v === undefined ? "–" : v.toFixed(1);
+      $("live").innerHTML = `acc ${f(x)}, ${f(y)}, ${f(z)} m/s² · |a| ${f(g)} · gyro ${f(al)}, ${f(be)}, ${f(ga)} °/s<br>` +
+        (up > 0.8 ? "Posture: upright ✓" : "Posture: not upright — hold the phone upright, top up");
+    }
+  }
+
+  // Orientation for the live drift display: mean acc of the last `ms`, and of the calibration seconds (raw phone
+  // frame; the server compares directions only, so the iOS sign does not matter).
+  function meanAcc(ms, from) {
+    const s = S.samples, n = s.t.length; if (!n) return null;
+    const lo = from === undefined ? s.t[n - 1] - ms : from, hi = from === undefined ? Infinity : from + ms;
+    let x = 0, y = 0, z = 0, k = 0;
+    for (let i = n - 1; i >= 0 && s.t[i] >= lo; i--) { if (s.t[i] >= hi) continue; x += s.ax[i]; y += s.ay[i]; z += s.az[i]; k++; }
+    return k >= 10 ? [r4(x / k), r4(y / k), r4(z / k)] : null;
+  }
+  function calibGravity() {
+    if (S.gcal) return S.gcal;
+    const s = S.samples; if (!s.t.length) return null;
+    const t0 = s.t[0];
+    if (s.t[s.t.length - 1] - t0 < 10500) return null;             // calibration = first 10 s of recorded data
+    S.gcal = meanAcc(10000, t0);
+    return S.gcal;
+  }
+  // Plan as the dashboard needs it: times in ms since Start. Manual mode sends the labels tapped so far.
+  function planForBeat() {
+    if (S.guide) return {countdown: Math.round(S.guide.start - S.t0),
+                         blocks: S.guide.blocks.map(b => [b.act, Math.round(b.start - S.t0), Math.round(b.end - S.t0), b.trans])};
+    return {countdown: 0, blocks: S.segments.slice(-20).map(g => [g.activity, Math.round(g.start_ms - S.t0),
+                                                                  g.end_ms === null ? null : Math.round(g.end_ms - S.t0), 0])};
+  }
+  // ---------- heartbeat for the server-side live dashboard (/monitor); best effort, never blocks recording
+  function heartbeat(t) {
+    S.lastBeat = t;
+    const body = JSON.stringify({sid: S.sid, name: $("name").value.trim() || "rec", platform,
+      n: S.samples.t.length, elapsed_ms: Math.round(t - S.t0), rate: $("rate").textContent,
+      act: currentAct(t), mode: S.guide ? "guided" : "manual", plan: planForBeat(), g2: meanAcc(2000), gcal: calibGravity(), last: S.last ? S.last.map(v => v === null ? null : r4(v)) : null});
+    fetch(location.pathname.replace(/\/+$/, "") + "/api/live",
+          {method: "POST", headers: {"Content-Type": "application/json", "X-Record-Token": KEY}, body, keepalive: true})
+      .catch(() => {});
+  }
+
+  async function start() {
+    clearMsgs();
+    if (!window.isSecureContext) { msg("err", "Sensors need a secure (https://) page."); return; }
+    if (typeof DeviceMotionEvent === "undefined") { msg("err", "DeviceMotionEvent is not supported in this browser."); return; }
+    const guided = true;                  // voice-guided recording only
+    if (guided) {                         // audio and speech must be unlocked inside the tap
+      try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {}
+      speak("Countdown started. Fix the phone at your waist, then stand still.");
+    }
+    const lockP = lockScreen();          // request the wake lock while the tap's user activation is still fresh
+    if (typeof DeviceMotionEvent.requestPermission === "function") {   // iOS 13+: must be called inside the tap
+      let st;
+      try { st = await DeviceMotionEvent.requestPermission(); } catch (e) { st = "error: " + e; }
+      if (st !== "granted") {
+        lockP.then(() => { if (wakeLock) wakeLock.release().catch(() => {}); });
+        msg("err", `Motion permission not granted. Reload and tap Allow; if you denied it before, close the tab and reopen it.`);
+        return;
+      }
+    }
+    S = {t0: now(), samples: {t: [], ax: [], ay: [], az: [], alpha: [], beta: [], gamma: [], interval: []},
+         segments: [], events: [], anyEvent: false, anyGyro: false, last: null, sid: newSid(), lastBeat: 0,
+         startedAt: new Date().toISOString()};
+    S.guide = makeSchedule(S.t0, readPlan());   // timetable exists before the first sample: countdown data is dropped
+    S.segments = S.guide.segs;
+    window.addEventListener("devicemotion", onMotion);
+    $("guide").classList.remove("hidden"); $("live").classList.add("hidden");
+    $("start").classList.add("hidden"); $("intro").classList.add("hidden"); $("rec").classList.remove("hidden");
+    tick(); timer = setInterval(tick, 250);
+    const locked = (await lockP) || (await lockScreen());
+    if (!locked) msg("warn", "Screen wake lock unavailable: set Auto-Lock to Never while recording.");
+    setTimeout(() => {
+      if (!S) return;
+      if (!S.anyEvent) { abort("No motion events within 2 s — open this page on a phone over https."); }
+      else if (!S.anyGyro) { abort("No rotationRate (gyroscope) data; the model needs it."); }
+    }, 2000);
+  }
+
+  function stopSensors() {
+    window.removeEventListener("devicemotion", onMotion);
+    clearInterval(timer);
+    if (wakeLock && !wakeLock.released) wakeLock.release().catch(() => {});
+    wakeLock = null;
+  }
+  function abort(html) {
+    stopSensors(); S = null;
+    $("rec").classList.add("hidden"); $("start").classList.remove("hidden"); $("intro").classList.remove("hidden");
+    msg("err", html);
+  }
+
+  function buildPayload() {
+    const tStop = now();
+    if (S.guide) {
+      S.segments = S.guide.segs.filter(g => g.start_ms < tStop).map(g => ({...g, end_ms: Math.min(g.end_ms, tStop)}));
+    } else {
+      const cur = S.segments[S.segments.length - 1];
+      if (cur && cur.end_ms === null) cur.end_ms = tStop;
+    }
+    return {version: 1, mode: S.guide ? "guided" : "manual",
+            screen: (document.querySelector("input[name=screen]:checked") || {}).value || "out", sid: S.sid, name: $("name").value.trim() || "rec",
+            model: document.querySelector("input[name=model]:checked").value,
+            user_agent: ua, platform, max_touch_points: navigator.maxTouchPoints || 0,
+            started_at: S.startedAt, samples: S.samples, segments: S.segments, events: S.events};
+  }
+
+  // ---------- local backup (localStorage, IndexedDB fallback for large recordings)
+  function idb() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open("har_rec", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("kv");
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  }
+  async function idbOp(mode, fn) {
+    const db = await idb();
+    return new Promise((res, rej) => {
+      const tx = db.transaction("kv", mode), st = tx.objectStore("kv"), q = fn(st);
+      tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error);
+    });
+  }
+  async function saveLocal(text) {
+    try { localStorage.setItem(STORE, text); return "localStorage"; } catch (e) { /* quota */ }
+    try { await idbOp("readwrite", st => st.put(text, STORE)); return "IndexedDB"; } catch (e) { return null; }
+  }
+  async function loadLocal() {
+    const v = localStorage.getItem(STORE);
+    if (v) return v;
+    try { return await idbOp("readonly", st => st.get(STORE)); } catch (e) { return null; }
+  }
+  async function dropLocal() {
+    localStorage.removeItem(STORE);
+    try { await idbOp("readwrite", st => st.delete(STORE)); } catch (e) {}
+  }
+
+  async function stop() {
+    if (!S) return;
+    const p = buildPayload();
+    stopSensors(); S = null;
+    $("rec").classList.add("hidden");
+    lastPayload = JSON.stringify(p);
+    const where = await saveLocal(lastPayload);
+    if (!where) msg("warn", "Local backup failed (too large); keep this page open if the upload fails.");
+    upload(lastPayload);
+  }
+
+  function upload(text) {
+    $("up").classList.remove("hidden"); $("retry").classList.add("hidden");
+    $("prog").removeAttribute("value"); $("prog").value = 0;
+    $("upText").textContent = `${(text.length / 1048576).toFixed(2)} MB …`;
+    const x = new XMLHttpRequest();
+    x.open("POST", location.pathname.replace(/\/+$/, "") + "/api/upload");
+    x.setRequestHeader("Content-Type", "application/json");
+    x.setRequestHeader("X-Record-Token", KEY);
+    x.upload.onprogress = (e) => { if (e.lengthComputable) { $("prog").value = e.loaded / e.total;
+      $("upText").textContent = e.loaded < e.total ? `${(100 * e.loaded / e.total).toFixed(0)}% uploaded` : "Analysing on the server…"; } };
+    x.onload = async () => {
+      let j = null; try { j = JSON.parse(x.responseText); } catch (e) {}
+      if (x.status === 200 && j && j.ok) {
+        await dropLocal(); $("up").classList.add("hidden"); $("pending").classList.add("hidden"); render(j);
+      } else {
+        const err = j && j.error ? j.error : `HTTP ${x.status}`;
+        fail(`Upload/analysis failed: ${esc(err)}` + (x.status === 422 ? " (the raw data was kept on the server)" : ""),
+             x.status >= 500 || x.status === 0 || x.status === 413 || x.status === 401);
+        if (x.status === 400 || x.status === 422) { await dropLocal(); }
+      }
+    };
+    x.onerror = () => fail("Network error; data kept on this phone.", true);
+    x.send(text);
+  }
+  function fail(html, canRetry) {
+    msg("err", html);
+    $("prog").value = 0; $("upText").textContent = "";
+    $("retry").classList.toggle("hidden", !canRetry);
+    $("again").classList.remove("hidden");
+  }
+
+  // ---------- results
+  function tableHtml(head, rows) {
+    return `<div class="scroll"><table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
+      rows.map(r => `<tr>${r.map(v => `<td>${esc(v === null ? "" : v)}</td>`).join("")}</tr>`).join("") + "</tbody></table></div>";
+  }
+  function render(j) {
+    const pct = (v) => (100 * v).toFixed(1) + "%";
+    const c = j.calibration;
+    let h = `<div class="card"><h2>Result — saved as ${esc(j.saved_as)}</h2>`;
+    if (j.timeline_png) h += `<img class="tl" alt="timeline" src="data:image/png;base64,${j.timeline_png}">`;
+    h += `<ul class="w">
+      <li>Duration: <b>${j.duration_s.toFixed(1)} s</b> · windows: <b>${j.n_windows}</b> · ${j.fs_raw} Hz · ${esc(j.platform)}</li>
+      <li>Calibration: perm <b>${c.perm}</b>, sign <b>${c.sign}</b>, cos <b>${c.cos.toFixed(3)}</b>${c.cos < 0.9 ? " ⚠" : ""} · still std ${c.still_std_g} g · |a| ${j.median_acc_norm_g.toFixed(3)} g</li>`;
+    h += "</ul>";
+    // per model: % of each performed activity recognised correctly (+ what it said instead); no labels: what it saw
+    const ORDER = ["WALKING", "WALKING_UPSTAIRS", "WALKING_DOWNSTAIRS", "SITTING", "STANDING", "LAYING"];
+    const ms = [...j.models].sort((a, b) => ((j.metrics[b] || {}).accuracy ?? 0) - ((j.metrics[a] || {}).accuracy ?? 0));
+    const cf = j.confusion || {}, f0 = cf[ms[0]];
+    const done = f0 ? ORDER.filter((a, i) => f0.matrix[i].reduce((x, y) => x + y, 0) > 0) : [];
+    const cls = (v) => v >= 0.8 ? "good" : v >= 0.5 ? "mid" : "bad";
+    if (done.length) {
+      h += `<h2 style="margin-top:12px">How well each model recognised what you did</h2>
+        <p class="en">% of that activity's windows recognised correctly; below: what it said most when wrong.</p>
+        <div class="scroll"><table class="rt"><thead><tr><th>model</th><th>all</th>${done.map(a => `<th>${esc(NAME[a])}</th>`).join("")}</tr></thead><tbody>` +
+        ms.map(m => `<tr><td><b>${esc(m)}</b></td><td class="${cls(j.metrics[m].accuracy)}"><b>${(100 * j.metrics[m].accuracy).toFixed(0)}%</b></td>` +
+          done.map(a => { const i = ORDER.indexOf(a), row = cf[m].matrix[i], n = row.reduce((x, y) => x + y, 0), ok = row[i] / n;
+            const k = row.map((v, q) => q === i ? -1 : v).reduce((bi, v, q, arr) => v > arr[bi] ? q : bi, 0);
+            return `<td class="${cls(ok)}"><b>${(100 * ok).toFixed(0)}%</b>${ok < 0.999 ? `<br><small>${esc(NAME[ORDER[k]])}</small>` : ""}</td>`; }).join("") +
+          `</tr>`).join("") + `</tbody></table></div>`;
+    } else {
+      h += `<h2 style="margin-top:12px">What each model thinks you did</h2>` + tableHtml(["model", "predicted (% of windows)"],
+        ms.map(m => [m, Object.entries(j.share[m]).sort((a, b) => b[1] - a[1]).map(([a, v]) => `${NAME[a] || a} ${(100 * v).toFixed(0)}%`).join(", ")]));
+    }
+    if (j.warnings.length) h += `<div class="msg warn"><b>Warnings</b><ul class="w">${j.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>`;
+    if (j.notes.length) h += `<details><summary>Notes</summary><ul class="w">${j.notes.map(w => `<li>${esc(w)}</li>`).join("")}</ul></details>`;
+    for (const [m, cm] of Object.entries(j.confusion)) {
+      h += `<details><summary>Confusion — ${esc(m)} (rows true, cols pred)</summary>` +
+        tableHtml(["", ...cm.labels], cm.matrix.map((r, i) => [cm.labels[i], ...r])) + `</details>`;
+    }
+    h += `<details><summary>Per-window predictions</summary>` + tableHtml(j.columns, j.rows) + `</details>`;
+    h += `<details><summary>Raw summary</summary><pre>${esc(j.summary_md)}</pre></details></div>`;
+    $("result").innerHTML = h; $("result").classList.remove("hidden"); $("again").classList.remove("hidden");
+  }
+
+  // ---------- wiring
+  $("start").onclick = start;
+  let stopArmed = null;
+  $("stop").onclick = () => {
+    if (!S || !S.guide || stopArmed) { clearTimeout(stopArmed); stopArmed = null; return stop(); }
+    $("stop").innerHTML = "Tap again to stop";
+    stopArmed = setTimeout(() => { stopArmed = null; $("stop").innerHTML = "Stop &amp; upload"; }, 3000);
+  };
+  try { const v = localStorage.getItem("har_prep_s"); if (v) $("prep").value = v; } catch (e) {}
+  $("prep").oninput = () => { try { localStorage.setItem("har_prep_s", String(prepS())); } catch (e) {} planTotal(); };
+  buildPlan();
+  $("retry").onclick = () => { clearMsgs(); if (lastPayload) upload(lastPayload); };
+  $("again").onclick = () => location.reload();
+  $("pendingUpload").onclick = () => { $("pending").classList.add("hidden"); upload(lastPayload); };
+  $("pendingDrop").onclick = async () => { await dropLocal(); lastPayload = null; $("pending").classList.add("hidden"); };
+  if (!KEY) msg("err", "The link is missing its key (k=…).");
+  loadLocal().then(v => {
+    if (!v) return;
+    lastPayload = v;
+    let info = `${(v.length / 1048576).toFixed(2)} MB`;
+    try { const p = JSON.parse(v); info = `${esc(p.name)} · ${p.samples.t.length} samples · ${esc(p.started_at)} · ${info}`; } catch (e) {}
+    $("pendingInfo").innerHTML = info; $("pending").classList.remove("hidden");
+  });
+})();
+</script>
+</body>
+</html>

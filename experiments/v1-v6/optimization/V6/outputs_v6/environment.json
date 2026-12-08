@@ -1,0 +1,9 @@
+{
+  "torch": "2.14.1+cu130",
+  "python": "3.13.16",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "amp": true,
+  "smoke": false,
+  "code_sha256": "1259e3085d8dc3fe7da8d252d5269357bc45b7737cf59618ed48957c1a23abb3"
+}

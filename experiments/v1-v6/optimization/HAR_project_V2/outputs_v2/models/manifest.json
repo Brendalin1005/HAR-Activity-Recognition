@@ -1,0 +1,114 @@
+{
+  "stage": "validation_only",
+  "cache_version": "v2-head-refit",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "channels": [
+    "body_acc_x",
+    "body_acc_y",
+    "body_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z",
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z"
+  ],
+  "activities": [
+    "WALKING",
+    "WALKING_UPSTAIRS",
+    "WALKING_DOWNSTAIRS",
+    "SITTING",
+    "STANDING",
+    "LAYING"
+  ],
+  "norm_mean": [
+    -0.0006571652484126389,
+    -0.0003092437400482595,
+    -0.00037290810723789036,
+    -0.0019746911711990833,
+    -0.0003344336582813412,
+    0.0009364599245600402,
+    0.8035253882408142,
+    0.03392228111624718,
+    0.08728508651256561
+  ],
+  "norm_std": [
+    0.19561953842639923,
+    0.12412697076797485,
+    0.1058875024318695,
+    0.41272369027137756,
+    0.3873503804206848,
+    0.2599216401576996,
+    0.41746985912323,
+    0.39944988489151,
+    0.3474109470844269
+  ],
+  "window": 128,
+  "models": [
+    {
+      "family": "cnn",
+      "variant": "pair_head_only_C0.1_blend0.25",
+      "val_f1_v1": 0.9299886600834344,
+      "val_f1_v2": 0.9310531529487226,
+      "delta_pp": 0.10644928652882024,
+      "sit_f1_v1": 0.8123412957794119,
+      "sit_f1_v2": 0.8160667007791366,
+      "stand_f1_v1": 0.8155543720164952,
+      "stand_f1_v2": 0.8182159242085006,
+      "n_params": 99770,
+      "head_params": 68,
+      "seed_files": [
+        {
+          "seed": 0,
+          "file": "cnn_seed0.pt",
+          "mode": "pair_head_only"
+        },
+        {
+          "seed": 1,
+          "file": "cnn_seed1.pt",
+          "mode": "pair_head_only"
+        },
+        {
+          "seed": 2,
+          "file": "cnn_seed2.pt",
+          "mode": "pair_head_only"
+        }
+      ]
+    },
+    {
+      "family": "lstm",
+      "variant": "pair_temporal_C10_blend0.75",
+      "val_f1_v1": 0.9158347730191464,
+      "val_f1_v2": 0.9255628391589689,
+      "delta_pp": 0.9728066139822467,
+      "sit_f1_v1": 0.7783071002656513,
+      "sit_f1_v2": 0.8009466359559471,
+      "stand_f1_v1": 0.8135739831698583,
+      "stand_f1_v2": 0.8516003202102175,
+      "n_params": 100364,
+      "head_params": 144,
+      "seed_files": [
+        {
+          "seed": 0,
+          "file": "lstm_seed0.pt",
+          "mode": "pair_temporal"
+        },
+        {
+          "seed": 1,
+          "file": "lstm_seed1.pt",
+          "mode": "pair_temporal"
+        },
+        {
+          "seed": 2,
+          "file": "lstm_seed2.pt",
+          "mode": "pair_temporal"
+        }
+      ]
+    }
+  ],
+  "caveat": "Frozen V1 encoders; refitted heads. Test set NOT evaluated. Original phone app does not yet support StatsRefit or PairRefit."
+}

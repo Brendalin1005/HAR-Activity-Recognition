@@ -1,0 +1,78 @@
+{
+  "selection_locked": true,
+  "models": [
+    {
+      "model": "V5 CNN",
+      "seed": 0,
+      "expected_f1": 0.9353102240444541,
+      "reloaded_f1": 0.9353102240444541,
+      "delta": 0.0,
+      "sha256": "859389ed7d102822b84be34b9c210ad685799ff909b945f14a172128303510e0"
+    },
+    {
+      "model": "V5 CNN",
+      "seed": 1,
+      "expected_f1": 0.9366506663571202,
+      "reloaded_f1": 0.9366506663571202,
+      "delta": 0.0,
+      "sha256": "4511b930d22b4b3cc80c040466e79aaf4c84683cd4ebbba0c8413cd78df49a01"
+    },
+    {
+      "model": "V5 CNN",
+      "seed": 2,
+      "expected_f1": 0.9346812384670903,
+      "reloaded_f1": 0.9346812384670903,
+      "delta": 0.0,
+      "sha256": "b51c2d7c47353455429c9d9e73dd551624031fb1cd0554960efc06aec8990ab2"
+    },
+    {
+      "model": "V6 CNN",
+      "seed": 0,
+      "expected_f1": 0.9427286227025579,
+      "reloaded_f1": 0.9427286227025579,
+      "delta": 0.0,
+      "sha256": "97890cf29d0d5ae18e78e46fe956606d677a1183d15f4744f104f40119b8ea05"
+    },
+    {
+      "model": "V6 CNN",
+      "seed": 1,
+      "expected_f1": 0.9382446639355563,
+      "reloaded_f1": 0.9382446639355563,
+      "delta": 0.0,
+      "sha256": "a27661ba1cc9f6dbb1733a8a53ba252834cf0d0662d51a2795ed442907dc21ad"
+    },
+    {
+      "model": "V6 CNN",
+      "seed": 2,
+      "expected_f1": 0.9335016240855915,
+      "reloaded_f1": 0.9335016240855915,
+      "delta": 0.0,
+      "sha256": "3f95e1f2742a71038b47a3c6e246c2c70abb6ca6319ab13ce0af2445b848d4aa"
+    },
+    {
+      "model": "V2 LSTM",
+      "seed": 0,
+      "expected_f1": 0.9286661003663719,
+      "reloaded_f1": 0.9286661003663719,
+      "delta": 0.0,
+      "sha256": "92e7a84e1151ecb531bc80d5402f91adf75c9fa595f62b6ea1d99bdd334dbac5"
+    },
+    {
+      "model": "V2 LSTM",
+      "seed": 1,
+      "expected_f1": 0.9247919884196337,
+      "reloaded_f1": 0.9247919884196337,
+      "delta": 0.0,
+      "sha256": "cb2948524e562500afc470af4688b4ba396cffa23392d05409726544d01dbf8c"
+    },
+    {
+      "model": "V2 LSTM",
+      "seed": 2,
+      "expected_f1": 0.9232304286909009,
+      "reloaded_f1": 0.9232304286909009,
+      "delta": 0.0,
+      "sha256": "630c732123da578eecc7485a91efcc5973f18100d15c2230d8b585a39bfaec56"
+    }
+  ],
+  "note": "V1 official test was previously evaluated; no V5/V6 selection on test. No further tuning after this run."
+}

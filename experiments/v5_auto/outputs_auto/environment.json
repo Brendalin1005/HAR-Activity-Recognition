@@ -1,0 +1,8 @@
+{
+  "torch": "2.14.1+cu130",
+  "python": "3.13.16",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "amp": true,
+  "smoke": false
+}

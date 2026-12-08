@@ -1,0 +1,6 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "note": "Stats and softplus/logsumexp elementwise operations are excluded from MAC counts; measured latency includes them."
+}

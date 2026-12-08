@@ -1,0 +1,18 @@
+# Personal recording exports and credentials
+own_data/
+own_data_deleted/
+raw_upload.json
+session.json
+record_token
+.env
+.env.*
+app.log
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+data/
+*.zip

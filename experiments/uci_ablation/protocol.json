@@ -1,0 +1,107 @@
+{
+  "protocol": "v1-channel-ablation-zero-after-zscore",
+  "script_sha256": "887cd2f1517baba435d8ed5a577cf0bf1681e0ebf2f915b4bc3ef043c969564c",
+  "smoke": false,
+  "data_sha256": "2dc594be94c97f90a0f759062dab8a946d35552bafbc563b6120be9e185b25b3",
+  "train_subjects": [
+    1,
+    5,
+    6,
+    7,
+    8,
+    11,
+    14,
+    15,
+    17,
+    19,
+    21,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "val_subjects": [
+    3,
+    16,
+    22,
+    23
+  ],
+  "train_cfg": {
+    "batch_size": 256,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "max_epochs": 150,
+    "patience": 25,
+    "label_smoothing": 0.05,
+    "grad_clip": 1.0,
+    "sched_factor": 0.5,
+    "sched_patience": 8
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "groups": {
+    "full": [],
+    "no_gyro": [
+      3,
+      4,
+      5
+    ],
+    "no_body_acc": [
+      0,
+      1,
+      2
+    ],
+    "no_total_acc": [
+      6,
+      7,
+      8
+    ]
+  },
+  "specs": {
+    "cnn": {
+      "name": "CNN-100k",
+      "family": "cnn",
+      "budget": 100000,
+      "window": 128,
+      "arch": {
+        "n_layers": 3,
+        "kernel_size": 7,
+        "dilation": "exp",
+        "dropout": 0.1
+      }
+    },
+    "lstm": {
+      "name": "LSTM-100k",
+      "family": "lstm",
+      "budget": 100000,
+      "window": 128,
+      "arch": {
+        "num_layers": 2,
+        "pooling": "mean",
+        "dropout": 0.0,
+        "bidirectional": false
+      }
+    }
+  },
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "amp": true,
+  "train_n": 5952,
+  "val_n": 1400,
+  "channel_order": [
+    "body_acc_x",
+    "body_acc_y",
+    "body_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z",
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z"
+  ]
+}

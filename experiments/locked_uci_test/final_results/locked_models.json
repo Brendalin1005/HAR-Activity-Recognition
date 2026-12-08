@@ -1,0 +1,255 @@
+[
+  {
+    "name": "V5 CNN",
+    "version": "V5",
+    "source": "HAR_AUTO_results.zip",
+    "entry": {
+      "family": "cnn",
+      "variant": "final_trial_12",
+      "mode": "auto:{\"dilation\":\"exp\",\"dropout\":0.1,\"kernel\":3,\"layers\":3,\"pooling\":\"mean_std\"}",
+      "val_f1_mean": 0.9355473762895549,
+      "previous_f1_mean": 0.9334496244425491,
+      "previous_variant": "v4_reference",
+      "delta_pp": 0.209775184700578,
+      "n_params": 100740,
+      "macs": 12578772,
+      "files": [
+        {
+          "seed": 0,
+          "file": "cnn_seed0.pt",
+          "val_f1": 0.9353102240444541,
+          "best_epoch": 35
+        },
+        {
+          "seed": 1,
+          "file": "cnn_seed1.pt",
+          "val_f1": 0.9366506663571202,
+          "best_epoch": 26
+        },
+        {
+          "seed": 2,
+          "file": "cnn_seed2.pt",
+          "val_f1": 0.9346812384670903,
+          "best_epoch": 51
+        }
+      ]
+    },
+    "normalization": {
+      "mean": [
+        -0.0006571652484126389,
+        -0.0003092437400482595,
+        -0.00037290810723789036,
+        -0.0019746911711990833,
+        -0.0003344336582813412,
+        0.0009364599245600402,
+        0.8035253882408142,
+        0.03392228111624718,
+        0.08728508651256561
+      ],
+      "std": [
+        0.19561953842639923,
+        0.12412697076797485,
+        0.1058875024318695,
+        0.41272369027137756,
+        0.3873503804206848,
+        0.2599216401576996,
+        0.41746985912323,
+        0.39944988489151,
+        0.3474109470844269
+      ]
+    },
+    "channels": [
+      "body_acc_x",
+      "body_acc_y",
+      "body_acc_z",
+      "body_gyro_x",
+      "body_gyro_y",
+      "body_gyro_z",
+      "total_acc_x",
+      "total_acc_y",
+      "total_acc_z"
+    ],
+    "classes": [
+      "WALKING",
+      "WALKING_UPSTAIRS",
+      "WALKING_DOWNSTAIRS",
+      "SITTING",
+      "STANDING",
+      "LAYING"
+    ],
+    "directory": "checkpoints/V5_CNN"
+  },
+  {
+    "name": "V6 CNN",
+    "version": "V6",
+    "source": "HAR_V6_results.zip",
+    "entry": {
+      "family": "cnn",
+      "recipe": "combined_weighted",
+      "config": {
+        "layers": 3,
+        "kernel": 3,
+        "pool": "mean_std",
+        "multi": true,
+        "gravity": true,
+        "residual": true,
+        "dropout": 0.1,
+        "lr": 0.002,
+        "wd": 0.0001,
+        "noise": 0.015,
+        "gain": 0.04,
+        "posture_weight": 1.3
+      },
+      "width": 80,
+      "n_params": 100614,
+      "macs": 12565944,
+      "cv_f1_mean": 0.9471222934972702,
+      "val_f1_mean": 0.9381583035745685,
+      "val_f1_std": 0.004614105487885756,
+      "files": [
+        {
+          "seed": 0,
+          "file": "cnn_seed0.pt",
+          "val_f1": 0.9427286227025579,
+          "best_epoch": 25
+        },
+        {
+          "seed": 1,
+          "file": "cnn_seed1.pt",
+          "val_f1": 0.9382446639355563,
+          "best_epoch": 13
+        },
+        {
+          "seed": 2,
+          "file": "cnn_seed2.pt",
+          "val_f1": 0.9335016240855915,
+          "best_epoch": 45
+        }
+      ]
+    },
+    "normalization": {
+      "mean": [
+        -0.0006571652484126389,
+        -0.0003092437400482595,
+        -0.00037290810723789036,
+        -0.0019746911711990833,
+        -0.0003344336582813412,
+        0.0009364599245600402,
+        0.8035253882408142,
+        0.03392228111624718,
+        0.08728508651256561
+      ],
+      "std": [
+        0.19561953842639923,
+        0.12412697076797485,
+        0.1058875024318695,
+        0.41272369027137756,
+        0.3873503804206848,
+        0.2599216401576996,
+        0.41746985912323,
+        0.39944988489151,
+        0.3474109470844269
+      ]
+    },
+    "channels": [
+      "body_acc_x",
+      "body_acc_y",
+      "body_acc_z",
+      "body_gyro_x",
+      "body_gyro_y",
+      "body_gyro_z",
+      "total_acc_x",
+      "total_acc_y",
+      "total_acc_z"
+    ],
+    "classes": [
+      "WALKING",
+      "WALKING_UPSTAIRS",
+      "WALKING_DOWNSTAIRS",
+      "SITTING",
+      "STANDING",
+      "LAYING"
+    ],
+    "directory": "checkpoints/V6_CNN"
+  },
+  {
+    "name": "V2 LSTM",
+    "version": "V2",
+    "source": "HAR_AUTO_results.zip",
+    "entry": {
+      "family": "lstm",
+      "variant": "v2_reference",
+      "mode": "pair_temporal",
+      "val_f1_mean": 0.9255628391589689,
+      "previous_f1_mean": 0.9255628391589689,
+      "previous_variant": "v4_reference",
+      "delta_pp": 0.0,
+      "n_params": 100364,
+      "macs": 12577445,
+      "files": [
+        {
+          "seed": 0,
+          "file": "lstm_seed0.pt",
+          "val_f1": 0.9286661003663719,
+          "best_epoch": 0
+        },
+        {
+          "seed": 1,
+          "file": "lstm_seed1.pt",
+          "val_f1": 0.9247919884196337,
+          "best_epoch": 0
+        },
+        {
+          "seed": 2,
+          "file": "lstm_seed2.pt",
+          "val_f1": 0.9232304286909009,
+          "best_epoch": 0
+        }
+      ]
+    },
+    "normalization": {
+      "mean": [
+        -0.0006571652484126389,
+        -0.0003092437400482595,
+        -0.00037290810723789036,
+        -0.0019746911711990833,
+        -0.0003344336582813412,
+        0.0009364599245600402,
+        0.8035253882408142,
+        0.03392228111624718,
+        0.08728508651256561
+      ],
+      "std": [
+        0.19561953842639923,
+        0.12412697076797485,
+        0.1058875024318695,
+        0.41272369027137756,
+        0.3873503804206848,
+        0.2599216401576996,
+        0.41746985912323,
+        0.39944988489151,
+        0.3474109470844269
+      ]
+    },
+    "channels": [
+      "body_acc_x",
+      "body_acc_y",
+      "body_acc_z",
+      "body_gyro_x",
+      "body_gyro_y",
+      "body_gyro_z",
+      "total_acc_x",
+      "total_acc_y",
+      "total_acc_z"
+    ],
+    "classes": [
+      "WALKING",
+      "WALKING_UPSTAIRS",
+      "WALKING_DOWNSTAIRS",
+      "SITTING",
+      "STANDING",
+      "LAYING"
+    ],
+    "directory": "checkpoints/V2_LSTM"
+  }
+]

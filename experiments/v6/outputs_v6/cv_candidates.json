@@ -1,0 +1,12 @@
+{
+  "cnn": [
+    "control",
+    "posture_weight",
+    "combined_weighted"
+  ],
+  "lstm": [
+    "control",
+    "combined_regularized",
+    "combined_deeper"
+  ]
+}

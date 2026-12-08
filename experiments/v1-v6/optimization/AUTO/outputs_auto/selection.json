@@ -1,0 +1,64 @@
+[
+  {
+    "family": "cnn",
+    "variant": "final_trial_12",
+    "mode": "auto:{\"dilation\":\"exp\",\"dropout\":0.1,\"kernel\":3,\"layers\":3,\"pooling\":\"mean_std\"}",
+    "val_f1_mean": 0.9355473762895549,
+    "previous_f1_mean": 0.9334496244425491,
+    "previous_variant": "v4_reference",
+    "delta_pp": 0.209775184700578,
+    "n_params": 100740,
+    "macs": 12578772,
+    "files": [
+      {
+        "seed": 0,
+        "file": "cnn_seed0.pt",
+        "val_f1": 0.9353102240444541,
+        "best_epoch": 35
+      },
+      {
+        "seed": 1,
+        "file": "cnn_seed1.pt",
+        "val_f1": 0.9366506663571202,
+        "best_epoch": 26
+      },
+      {
+        "seed": 2,
+        "file": "cnn_seed2.pt",
+        "val_f1": 0.9346812384670903,
+        "best_epoch": 51
+      }
+    ]
+  },
+  {
+    "family": "lstm",
+    "variant": "v2_reference",
+    "mode": "pair_temporal",
+    "val_f1_mean": 0.9255628391589689,
+    "previous_f1_mean": 0.9255628391589689,
+    "previous_variant": "v4_reference",
+    "delta_pp": 0.0,
+    "n_params": 100364,
+    "macs": 12577445,
+    "files": [
+      {
+        "seed": 0,
+        "file": "lstm_seed0.pt",
+        "val_f1": 0.9286661003663719,
+        "best_epoch": 0
+      },
+      {
+        "seed": 1,
+        "file": "lstm_seed1.pt",
+        "val_f1": 0.9247919884196337,
+        "best_epoch": 0
+      },
+      {
+        "seed": 2,
+        "file": "lstm_seed2.pt",
+        "val_f1": 0.9232304286909009,
+        "best_epoch": 0
+      }
+    ]
+  }
+]

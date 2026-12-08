@@ -1,0 +1,182 @@
+[
+  {
+    "name": "V18-Clean-CNN-s0",
+    "file": "V18-Clean-CNN-s0.pt",
+    "seed": 0,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 9,
+      "mode": "rotation"
+    },
+    "window": 128,
+    "width": 20,
+    "n_params": 10026,
+    "test_f1_mean_over_seeds": 0.993392,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V18-Clean-CNN-s1",
+    "file": "V18-Clean-CNN-s1.pt",
+    "seed": 1,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 9,
+      "mode": "rotation"
+    },
+    "window": 128,
+    "width": 20,
+    "n_params": 10026,
+    "test_f1_mean_over_seeds": 0.993392,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V18-Clean-CNN-s2",
+    "file": "V18-Clean-CNN-s2.pt",
+    "seed": 2,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 9,
+      "mode": "rotation"
+    },
+    "window": 128,
+    "width": 20,
+    "n_params": 10026,
+    "test_f1_mean_over_seeds": 0.993392,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V21-Clean-Hybrid-CNN-s0",
+    "file": "V21-Clean-Hybrid-CNN-s0.pt",
+    "seed": 0,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 18,
+      "mode": "hybrid"
+    },
+    "window": 128,
+    "width": 19,
+    "n_params": 10323,
+    "test_f1_mean_over_seeds": 0.99324,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V21-Clean-Hybrid-CNN-s1",
+    "file": "V21-Clean-Hybrid-CNN-s1.pt",
+    "seed": 1,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 18,
+      "mode": "hybrid"
+    },
+    "window": 128,
+    "width": 19,
+    "n_params": 10323,
+    "test_f1_mean_over_seeds": 0.99324,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V21-Clean-Hybrid-CNN-s2",
+    "file": "V21-Clean-Hybrid-CNN-s2.pt",
+    "seed": 2,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 18,
+      "mode": "hybrid"
+    },
+    "window": 128,
+    "width": 19,
+    "n_params": 10323,
+    "test_f1_mean_over_seeds": 0.99324,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V22-Mixed-Rotation-CNN-s0",
+    "file": "V22-Mixed-Rotation-CNN-s0.pt",
+    "seed": 0,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 9,
+      "mode": "rotation"
+    },
+    "window": 128,
+    "width": 20,
+    "n_params": 10026,
+    "test_f1_mean_over_seeds": 0.99324,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V22-Mixed-Rotation-CNN-s1",
+    "file": "V22-Mixed-Rotation-CNN-s1.pt",
+    "seed": 1,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 9,
+      "mode": "rotation"
+    },
+    "window": 128,
+    "width": 20,
+    "n_params": 10026,
+    "test_f1_mean_over_seeds": 0.99324,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V22-Mixed-Rotation-CNN-s2",
+    "file": "V22-Mixed-Rotation-CNN-s2.pt",
+    "seed": 2,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 9,
+      "mode": "rotation"
+    },
+    "window": 128,
+    "width": 20,
+    "n_params": 10026,
+    "test_f1_mean_over_seeds": 0.99324,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V22-Mixed-Hybrid-CNN-s0",
+    "file": "V22-Mixed-Hybrid-CNN-s0.pt",
+    "seed": 0,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 18,
+      "mode": "hybrid"
+    },
+    "window": 128,
+    "width": 19,
+    "n_params": 10323,
+    "test_f1_mean_over_seeds": 0.99254,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V22-Mixed-Hybrid-CNN-s1",
+    "file": "V22-Mixed-Hybrid-CNN-s1.pt",
+    "seed": 1,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 18,
+      "mode": "hybrid"
+    },
+    "window": 128,
+    "width": 19,
+    "n_params": 10323,
+    "test_f1_mean_over_seeds": 0.99254,
+    "source": "teammate phone/mixed CNN"
+  },
+  {
+    "name": "V22-Mixed-Hybrid-CNN-s2",
+    "file": "V22-Mixed-Hybrid-CNN-s2.pt",
+    "seed": 2,
+    "family": "phone_cnn_v22",
+    "arch": {
+      "in_ch": 18,
+      "mode": "hybrid"
+    },
+    "window": 128,
+    "width": 19,
+    "n_params": 10323,
+    "test_f1_mean_over_seeds": 0.99254,
+    "source": "teammate phone/mixed CNN"
+  }
+]

@@ -1,0 +1,150 @@
+{
+  "stage": "validation_only",
+  "cache_version": "v4.1",
+  "recipes": {
+    "scratch_mean": {
+      "start": "scratch",
+      "mode": "v1",
+      "lr": 0.002,
+      "noise": 0.0,
+      "gain": 0.0,
+      "posture_weight": 1.0
+    },
+    "scratch_mean_std": {
+      "start": "scratch",
+      "mode": "pool",
+      "lr": 0.002,
+      "noise": 0.0,
+      "gain": 0.0,
+      "posture_weight": 1.0
+    },
+    "scratch_raw_stats": {
+      "start": "scratch",
+      "mode": "raw",
+      "lr": 0.002,
+      "noise": 0.0,
+      "gain": 0.0,
+      "posture_weight": 1.0
+    },
+    "scratch_combined": {
+      "start": "scratch",
+      "mode": "both",
+      "lr": 0.002,
+      "noise": 0.0,
+      "gain": 0.0,
+      "posture_weight": 1.0
+    }
+  },
+  "max_epochs": 100,
+  "seed_list": [
+    0,
+    1,
+    2
+  ],
+  "normalization": {
+    "mean": [
+      -0.0006571652484126389,
+      -0.0003092437400482595,
+      -0.00037290810723789036,
+      -0.0019746911711990833,
+      -0.0003344336582813412,
+      0.0009364599245600402,
+      0.8035253882408142,
+      0.03392228111624718,
+      0.08728508651256561
+    ],
+    "std": [
+      0.19561953842639923,
+      0.12412697076797485,
+      0.1058875024318695,
+      0.41272369027137756,
+      0.3873503804206848,
+      0.2599216401576996,
+      0.41746985912323,
+      0.39944988489151,
+      0.3474109470844269
+    ]
+  },
+  "channels": [
+    "body_acc_x",
+    "body_acc_y",
+    "body_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z",
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z"
+  ],
+  "activities": [
+    "WALKING",
+    "WALKING_UPSTAIRS",
+    "WALKING_DOWNSTAIRS",
+    "SITTING",
+    "STANDING",
+    "LAYING"
+  ],
+  "window": 128,
+  "models": [
+    {
+      "family": "cnn",
+      "variant": "scratch_mean_std",
+      "mode": "pool",
+      "val_f1_mean": 0.9334496244425491,
+      "v2_f1_mean": 0.9310531529487226,
+      "delta_pp": 0.23964714938264908,
+      "n_params": 100104,
+      "macs": 12607524,
+      "files": [
+        {
+          "seed": 0,
+          "file": "cnn_seed0.pt",
+          "val_f1": 0.9324099531188955,
+          "best_epoch": 25
+        },
+        {
+          "seed": 1,
+          "file": "cnn_seed1.pt",
+          "val_f1": 0.9318442348461783,
+          "best_epoch": 60
+        },
+        {
+          "seed": 2,
+          "file": "cnn_seed2.pt",
+          "val_f1": 0.9360946853625736,
+          "best_epoch": 61
+        }
+      ]
+    },
+    {
+      "family": "lstm",
+      "variant": "v2_reference",
+      "mode": "pair_temporal",
+      "val_f1_mean": 0.9255628391589689,
+      "v2_f1_mean": 0.9255628391589689,
+      "delta_pp": 0.0,
+      "n_params": 100364,
+      "macs": 12577445,
+      "files": [
+        {
+          "seed": 0,
+          "file": "lstm_seed0.pt",
+          "val_f1": 0.9286661003663719,
+          "best_epoch": 0
+        },
+        {
+          "seed": 1,
+          "file": "lstm_seed1.pt",
+          "val_f1": 0.9247919884196337,
+          "best_epoch": 0
+        },
+        {
+          "seed": 2,
+          "file": "lstm_seed2.pt",
+          "val_f1": 0.9232304286909009,
+          "best_epoch": 0
+        }
+      ]
+    }
+  ]
+}

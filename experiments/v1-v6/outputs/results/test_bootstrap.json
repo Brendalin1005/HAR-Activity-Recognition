@@ -1,0 +1,19 @@
+{
+  "margin_pp": -1.0,
+  "diff_mean_pp": 2.0017043687017178,
+  "cnn_f1_mean": 0.9200767437441273,
+  "lstm_f1_mean": 0.9000597000571101,
+  "n_seeds": 5,
+  "ensemble_diff_pp": 1.4292004055217022,
+  "ci_low_pp": -0.8271923366335634,
+  "ci_high_pp": 4.158702383812342,
+  "n_boot": 1000,
+  "non_inferior": true,
+  "budget_30k": {
+    "diff_mean_pp": 3.3944503231874146,
+    "cnn_f1_mean": 0.9191886079995831,
+    "lstm_f1_mean": 0.885244104767709,
+    "n_seeds": 3,
+    "non_inferior": true
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "created": "2026-11-27 01:04:32",
+  "cache_version": "v1",
+  "train_cfg": {
+    "batch_size": 256,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "max_epochs": 150,
+    "patience": 25,
+    "label_smoothing": 0.05,
+    "grad_clip": 1.0,
+    "sched_factor": 0.5,
+    "sched_patience": 8
+  },
+  "quick": false,
+  "channels": [
+    "body_acc_x",
+    "body_acc_y",
+    "body_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z",
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z"
+  ],
+  "activities": [
+    "WALKING",
+    "WALKING_UPSTAIRS",
+    "WALKING_DOWNSTAIRS",
+    "SITTING",
+    "STANDING",
+    "LAYING"
+  ],
+  "fs": 50,
+  "win": 128,
+  "norm_mean": [
+    -0.0006571652484126389,
+    -0.0003092437400482595,
+    -0.00037290810723789036,
+    -0.0019746911711990833,
+    -0.0003344336582813412,
+    0.0009364599245600402,
+    0.8035253882408142,
+    0.03392228111624718,
+    0.08728508651256561
+  ],
+  "norm_std": [
+    0.19561953842639923,
+    0.12412697076797485,
+    0.1058875024318695,
+    0.41272369027137756,
+    0.3873503804206848,
+    0.2599216401576996,
+    0.41746985912323,
+    0.39944988489151,
+    0.3474109470844269
+  ],
+  "target_gravity_standing": [
+    1.0020291805267334,
+    -0.16696299612522125,
+    -0.016918523237109184
+  ],
+  "class_gravity": {
+    "WALKING": [
+      0.9952943325042725,
+      -0.1840669810771942,
+      -0.05614769458770752
+    ],
+    "WALKING_UPSTAIRS": [
+      0.9517707228660583,
+      -0.28089308738708496,
+      -0.1316230744123459
+    ],
+    "WALKING_DOWNSTAIRS": [
+      0.9912024736404419,
+      -0.15215779840946198,
+      -0.040055252611637115
+    ],
+    "SITTING": [
+      0.9446634650230408,
+      0.15171118080615997,
+      0.15705592930316925
+    ],
+    "STANDING": [
+      1.0020291805267334,
+      -0.16696299612522125,
+      -0.016918523237109184
+    ],
+    "LAYING": [
+      0.06226027011871338,
+      0.6910349130630493,
+      0.5119598507881165
+    ]
+  },
+  "models": [
+    {
+      "name": "CNN-100k",
+      "file": "CNN-100k_seed0.pt",
+      "seed": 0,
+      "family": "cnn",
+      "arch": {
+        "dilation": "exp",
+        "n_layers": 3,
+        "kernel_size": 7,
+        "dropout": 0.1
+      },
+      "window": 128,
+      "width": 67,
+      "n_params": 99702,
+      "macs": 12607122,
+      "val_f1": 0.9375150041557782,
+      "test_f1_mean_over_seeds": 0.9200767437441273,
+      "test_f1_std_over_seeds": 0.0042336626198628
+    },
+    {
+      "name": "LSTM-100k",
+      "file": "LSTM-100k_seed0.pt",
+      "seed": 0,
+      "family": "lstm",
+      "arch": {
+        "num_layers": 2,
+        "pooling": "mean",
+        "dropout": 0.0,
+        "bidirectional": false
+      },
+      "window": 128,
+      "width": 89,
+      "n_params": 100220,
+      "macs": 12577302,
+      "val_f1": 0.9219241340023309,
+      "test_f1_mean_over_seeds": 0.9000597000571101,
+      "test_f1_std_over_seeds": 0.009985117007420514
+    },
+    {
+      "name": "V18-Clean-CNN-s0",
+      "file": "V18-Clean-CNN-s0.pt",
+      "seed": 0,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 9,
+        "mode": "rotation"
+      },
+      "window": 128,
+      "width": 20,
+      "n_params": 10026,
+      "test_f1_mean_over_seeds": 0.993392,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V18-Clean-CNN-s1",
+      "file": "V18-Clean-CNN-s1.pt",
+      "seed": 1,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 9,
+        "mode": "rotation"
+      },
+      "window": 128,
+      "width": 20,
+      "n_params": 10026,
+      "test_f1_mean_over_seeds": 0.993392,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V18-Clean-CNN-s2",
+      "file": "V18-Clean-CNN-s2.pt",
+      "seed": 2,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 9,
+        "mode": "rotation"
+      },
+      "window": 128,
+      "width": 20,
+      "n_params": 10026,
+      "test_f1_mean_over_seeds": 0.993392,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V21-Clean-Hybrid-CNN-s0",
+      "file": "V21-Clean-Hybrid-CNN-s0.pt",
+      "seed": 0,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 18,
+        "mode": "hybrid"
+      },
+      "window": 128,
+      "width": 19,
+      "n_params": 10323,
+      "test_f1_mean_over_seeds": 0.99324,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V21-Clean-Hybrid-CNN-s1",
+      "file": "V21-Clean-Hybrid-CNN-s1.pt",
+      "seed": 1,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 18,
+        "mode": "hybrid"
+      },
+      "window": 128,
+      "width": 19,
+      "n_params": 10323,
+      "test_f1_mean_over_seeds": 0.99324,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V21-Clean-Hybrid-CNN-s2",
+      "file": "V21-Clean-Hybrid-CNN-s2.pt",
+      "seed": 2,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 18,
+        "mode": "hybrid"
+      },
+      "window": 128,
+      "width": 19,
+      "n_params": 10323,
+      "test_f1_mean_over_seeds": 0.99324,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V22-Mixed-Rotation-CNN-s0",
+      "file": "V22-Mixed-Rotation-CNN-s0.pt",
+      "seed": 0,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 9,
+        "mode": "rotation"
+      },
+      "window": 128,
+      "width": 20,
+      "n_params": 10026,
+      "test_f1_mean_over_seeds": 0.99324,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V22-Mixed-Rotation-CNN-s1",
+      "file": "V22-Mixed-Rotation-CNN-s1.pt",
+      "seed": 1,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 9,
+        "mode": "rotation"
+      },
+      "window": 128,
+      "width": 20,
+      "n_params": 10026,
+      "test_f1_mean_over_seeds": 0.99324,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V22-Mixed-Rotation-CNN-s2",
+      "file": "V22-Mixed-Rotation-CNN-s2.pt",
+      "seed": 2,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 9,
+        "mode": "rotation"
+      },
+      "window": 128,
+      "width": 20,
+      "n_params": 10026,
+      "test_f1_mean_over_seeds": 0.99324,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V22-Mixed-Hybrid-CNN-s0",
+      "file": "V22-Mixed-Hybrid-CNN-s0.pt",
+      "seed": 0,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 18,
+        "mode": "hybrid"
+      },
+      "window": 128,
+      "width": 19,
+      "n_params": 10323,
+      "test_f1_mean_over_seeds": 0.99254,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V22-Mixed-Hybrid-CNN-s1",
+      "file": "V22-Mixed-Hybrid-CNN-s1.pt",
+      "seed": 1,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 18,
+        "mode": "hybrid"
+      },
+      "window": 128,
+      "width": 19,
+      "n_params": 10323,
+      "test_f1_mean_over_seeds": 0.99254,
+      "source": "teammate phone/mixed CNN"
+    },
+    {
+      "name": "V22-Mixed-Hybrid-CNN-s2",
+      "file": "V22-Mixed-Hybrid-CNN-s2.pt",
+      "seed": 2,
+      "family": "phone_cnn_v22",
+      "arch": {
+        "in_ch": 18,
+        "mode": "hybrid"
+      },
+      "window": 128,
+      "width": 19,
+      "n_params": 10323,
+      "test_f1_mean_over_seeds": 0.99254,
+      "source": "teammate phone/mixed CNN"
+    }
+  ]
+}

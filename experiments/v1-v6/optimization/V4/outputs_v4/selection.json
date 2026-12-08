@@ -1,0 +1,62 @@
+[
+  {
+    "family": "cnn",
+    "variant": "scratch_mean_std",
+    "mode": "pool",
+    "val_f1_mean": 0.9334496244425491,
+    "v2_f1_mean": 0.9310531529487226,
+    "delta_pp": 0.23964714938264908,
+    "n_params": 100104,
+    "macs": 12607524,
+    "files": [
+      {
+        "seed": 0,
+        "file": "cnn_seed0.pt",
+        "val_f1": 0.9324099531188955,
+        "best_epoch": 25
+      },
+      {
+        "seed": 1,
+        "file": "cnn_seed1.pt",
+        "val_f1": 0.9318442348461783,
+        "best_epoch": 60
+      },
+      {
+        "seed": 2,
+        "file": "cnn_seed2.pt",
+        "val_f1": 0.9360946853625736,
+        "best_epoch": 61
+      }
+    ]
+  },
+  {
+    "family": "lstm",
+    "variant": "v2_reference",
+    "mode": "pair_temporal",
+    "val_f1_mean": 0.9255628391589689,
+    "v2_f1_mean": 0.9255628391589689,
+    "delta_pp": 0.0,
+    "n_params": 100364,
+    "macs": 12577445,
+    "files": [
+      {
+        "seed": 0,
+        "file": "lstm_seed0.pt",
+        "val_f1": 0.9286661003663719,
+        "best_epoch": 0
+      },
+      {
+        "seed": 1,
+        "file": "lstm_seed1.pt",
+        "val_f1": 0.9247919884196337,
+        "best_epoch": 0
+      },
+      {
+        "seed": 2,
+        "file": "lstm_seed2.pt",
+        "val_f1": 0.9232304286909009,
+        "best_epoch": 0
+      }
+    ]
+  }
+]

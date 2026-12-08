@@ -1,0 +1,4 @@
+start_s,end_s,activity
+0.0,20.0,STANDING
+20.0,40.0,WALKING
+40.0,60.0,LAYING

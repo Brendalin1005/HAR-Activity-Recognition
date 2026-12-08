@@ -1,0 +1,18 @@
+{
+  "family": "cnn",
+  "group": "no_total_acc",
+  "seed": 0,
+  "n_params": 99702,
+  "macs": 12607122,
+  "val_f1": 0.9222640880612861,
+  "val_acc": 0.9164285714285715,
+  "best_epoch": 72,
+  "epochs_run": 97,
+  "train_time_s": 22.708866119384766,
+  "f1_WALKING": 0.9787234042553191,
+  "f1_WALKING_UPSTAIRS": 0.964824120603015,
+  "f1_WALKING_DOWNSTAIRS": 0.9533678756476683,
+  "f1_SITTING": 0.8669201520912547,
+  "f1_STANDING": 0.8884540117416829,
+  "f1_LAYING": 0.8812949640287769
+}

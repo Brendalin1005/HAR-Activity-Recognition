@@ -1,0 +1,200 @@
+[
+  {
+    "name": "CNN-100k",
+    "family": "cnn",
+    "budget": 100000,
+    "arch": {
+      "dilation": "exp",
+      "n_layers": 3,
+      "kernel_size": 7
+    },
+    "window": 128,
+    "role": "main",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "LSTM-100k",
+    "family": "lstm",
+    "budget": 100000,
+    "arch": {
+      "num_layers": 2,
+      "pooling": "mean",
+      "dropout": 0.0,
+      "bidirectional": false
+    },
+    "window": 128,
+    "role": "main",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "CNN-30k",
+    "family": "cnn",
+    "budget": 30000,
+    "arch": {
+      "dilation": "exp",
+      "n_layers": 3,
+      "kernel_size": 7
+    },
+    "window": 128,
+    "role": "budget",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "LSTM-30k",
+    "family": "lstm",
+    "budget": 30000,
+    "arch": {
+      "num_layers": 2,
+      "pooling": "mean",
+      "dropout": 0.0,
+      "bidirectional": false
+    },
+    "window": 128,
+    "role": "budget",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "CNN-10k",
+    "family": "cnn",
+    "budget": 10000,
+    "arch": {
+      "dilation": "exp",
+      "n_layers": 3,
+      "kernel_size": 7
+    },
+    "window": 128,
+    "role": "curve",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "LSTM-10k",
+    "family": "lstm",
+    "budget": 10000,
+    "arch": {
+      "num_layers": 2,
+      "pooling": "mean",
+      "dropout": 0.0,
+      "bidirectional": false
+    },
+    "window": 128,
+    "role": "curve",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "CNN-300k",
+    "family": "cnn",
+    "budget": 300000,
+    "arch": {
+      "dilation": "exp",
+      "n_layers": 3,
+      "kernel_size": 7
+    },
+    "window": 128,
+    "role": "curve",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "LSTM-300k",
+    "family": "lstm",
+    "budget": 300000,
+    "arch": {
+      "num_layers": 2,
+      "pooling": "mean",
+      "dropout": 0.0,
+      "bidirectional": false
+    },
+    "window": 128,
+    "role": "curve",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "GRU-100k",
+    "family": "gru",
+    "budget": 100000,
+    "arch": {
+      "num_layers": 2,
+      "pooling": "mean",
+      "dropout": 0.0,
+      "bidirectional": false
+    },
+    "window": 128,
+    "role": "optional",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "RNN-100k",
+    "family": "rnn",
+    "budget": 100000,
+    "arch": {
+      "num_layers": 2,
+      "pooling": "mean",
+      "dropout": 0.0,
+      "bidirectional": false
+    },
+    "window": 128,
+    "role": "optional",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "name": "BiLSTM-100k",
+    "family": "lstm",
+    "budget": 100000,
+    "arch": {
+      "num_layers": 2,
+      "pooling": "mean",
+      "dropout": 0.0,
+      "bidirectional": true
+    },
+    "window": 128,
+    "role": "optional",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  }
+]
