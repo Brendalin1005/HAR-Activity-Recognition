@@ -72,8 +72,9 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-The CPU build of PyTorch is enough and a smaller download:
-`pip install torch --index-url https://download.pytorch.org/whl/cpu`. With conda, create an environment with
+The demo and the dashboard run on the CPU build of PyTorch, which is a smaller download:
+`pip install torch --index-url https://download.pytorch.org/whl/cpu`. The models in this repo were trained on a GPU
+(see Reproducibility); install a CUDA build of PyTorch if you want to retrain at the same speed. With conda, create an environment with
 `conda create -n har python=3.12`, activate it, and run the same `pip install`.
 
 ## How to run
@@ -102,9 +103,9 @@ python src/main.py train --model lstm --seed 0
 python src/main.py train --model cnn --quick      # 3-epoch smoke test, about a minute, numbers are meaningless
 ```
 
-Training prints validation Macro-F1 and writes `checkpoints/<model>_seed<N>.pt` and `results/train_*`. It never
-reads the 9 official test subjects; the test set is evaluated once, in the notebook (Section 12). A full run takes a
-few minutes on a GPU and longer on a CPU.
+Training uses a CUDA GPU when one is available and falls back to the CPU. It prints validation Macro-F1 and writes
+`checkpoints/<model>_seed<N>.pt` and `results/train_*`. It never reads the 9 official test subjects; the test set is
+evaluated once, in the notebook (Section 12). A full run takes a few minutes on a GPU and longer on a CPU.
 
 ### Tests and the full experiment
 
@@ -161,6 +162,11 @@ checksums in `SHA256SUMS`.
   `python src/main.py info` prints the result: CNN width 67 (99,702 parameters), LSTM hidden size 89 (100,220).
 - Splits are by subject and fixed (seed 42): 17 train, 4 validation, 9 test. Windows overlap by 50%, so a split by
   window would leak. Normalization statistics come from the 17 training subjects only.
+- Training hardware: the first full run (CNN and LSTM grids, ablations, final models) was trained on a Google Colab
+  NVIDIA L4 GPU with mixed precision (AMP); the environment is saved in `outputs/results/env.json`. The locked
+  optimized models (V5, V6, V2) were evaluated on a Tesla T4
+  (`experiments/locked_uci_test/final_results/environment.json`). `python src/main.py train` trains in full fp32
+  without AMP, so a rerun gives close but not identical numbers. Latency is measured separately on a single CPU thread.
 - Seeds: model selection used seed 0, the top configurations were rerun with 3 seeds, and the final models used up to 5.
 - Models were chosen on validation Macro-F1 only, and the test set was evaluated once.
 - The notebook, `outputs/results/` and `docs/` have the full grids, ablations and latency measurements.
