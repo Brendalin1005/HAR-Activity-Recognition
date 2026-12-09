@@ -109,19 +109,24 @@ y_mid2 = LANES["infer"][0] + LANE_H / 2 - 0.2
 y_mid3 = LANES["app"][0] + LANE_H / 2 - 0.2
 bottom2, top3 = y_mid2 - BH / 2 - 0.03, y_mid3 + BH / 2 + 0.03
 GREY = "#7A7A7A"
-# one shared link: the same preprocessing and the same models sit behind both lanes (kept identical by tests)
-x0, x1 = XS[1] - BW / 2, XS[2] + BW / 2
-for yb in (bottom2 - 0.1, top3 + 0.03):
-    ax.add_patch(FancyBboxPatch((x0, yb), x1 - x0, 0.1, boxstyle="round,pad=0,rounding_size=0.05", fc="#BDBDBD", ec="none"))
-x_mid = (XS[1] + XS[2]) / 2
-arrow((x_mid, bottom2 - 0.13), (x_mid, top3 + 0.16), style="<|-|>", ls="--", color=GREY)
+# the two lanes run the same code path: group each pair of boxes into one block, join the blocks with one arrow
+PAD = 0.16
+x0, x1 = XS[1] - BW / 2 - PAD, XS[2] + BW / 2 + PAD
+frames = {}
+for key, ymid in (("infer", y_mid2), ("app", y_mid3)):
+    yb, yt = ymid - BH / 2 - PAD, ymid + BH / 2 + PAD
+    ax.add_patch(FancyBboxPatch((x0, yb), x1 - x0, yt - yb, boxstyle="round,pad=0,rounding_size=0.2",
+                                fc="none", ec=GREY, lw=1.6, ls=(0, (5, 3))))
+    frames[key] = (yb, yt)
+x_mid = (x0 + x1) / 2
+arrow((x_mid, frames["infer"][0] - 0.03), (x_mid, frames["app"][1] + 0.03), style="<|-|>", ls="--", color=GREY)
 ax.text(x_mid - 0.2, gap2_y, "same preprocessing and models", ha="right", va="center", fontsize=9, color=GREY)
 # checkpoints -> deployed models, around the right side of the Results box (sync_model.py)
 x_side = 12.6
 ax.plot([x_ck, x_side], [gap_y, gap_y], color="#E08A1E", lw=1.8)
 ax.plot([x_side, x_side], [gap_y, gap2_y], color="#E08A1E", lw=1.8)
 ax.plot([x_side, XS[2] + 0.5], [gap2_y, gap2_y], color="#E08A1E", lw=1.8)
-arrow((XS[2] + 0.5, gap2_y), (XS[2] + 0.5, top3 + 0.16), color="#E08A1E")
+arrow((XS[2] + 0.5, gap2_y), (XS[2] + 0.5, top3 + 0.03), color="#E08A1E")
 ax.text(x_side + 0.2, y_mid2, "sync_model.py\ncopies the weights\ninto the dashboard", ha="left", va="center", fontsize=9, color="#E08A1E", style="italic")
 
 fig.savefig(OUT, bbox_inches="tight", pad_inches=0.15, facecolor="white")
