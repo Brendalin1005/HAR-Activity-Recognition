@@ -1,0 +1,2 @@
+# Exported model files are reproducible from the checkpoints; keep only the summary CSV and environment.
+results/onnx/

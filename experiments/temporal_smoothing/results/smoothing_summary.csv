@@ -1,0 +1,51 @@
+set,family,method,n_windows,acc_mean,acc_min,macro_f1_mean,macro_f1_min,walk_recall_mean,walk_recall_min,flips_mean,flips_min
+"Dec 3, all 10 sessions",V1 CNN-100k,none,1640,59.45,59.45,54.91,54.91,9.4,9.4,436.0,436
+"Dec 3, all 10 sessions",V1 CNN-100k,avg3,1640,58.41,58.41,53.54,53.54,6.9,6.9,262.0,262
+"Dec 3, all 10 sessions",V1 CNN-100k,avg5,1640,56.95,56.95,51.5,51.5,4.39,4.39,204.0,204
+"Dec 3, all 10 sessions",V1 CNN-100k,vote3,1640,59.09,59.09,54.37,54.37,8.78,8.78,279.0,279
+"Dec 3, all 10 sessions",V1 CNN-100k,vote5,1640,57.62,57.62,52.63,52.63,6.58,6.58,226.0,226
+"Dec 3, V22 test sessions",V1 CNN-100k,none,328,54.57,54.57,50.37,50.37,9.38,9.38,86.0,86
+"Dec 3, V22 test sessions",V1 CNN-100k,avg3,328,51.83,51.83,46.46,46.46,3.12,3.12,63.0,63
+"Dec 3, V22 test sessions",V1 CNN-100k,avg5,328,50.61,50.61,44.52,44.52,1.56,1.56,47.0,47
+"Dec 3, V22 test sessions",V1 CNN-100k,vote3,328,53.66,53.66,49.48,49.48,9.38,9.38,59.0,59
+"Dec 3, V22 test sessions",V1 CNN-100k,vote5,328,51.52,51.52,46.32,46.32,3.12,3.12,50.0,50
+Nov 30 clean sessions,V1 CNN-100k,none,320,91.88,91.88,94.29,94.29,75.82,75.82,55.0,55
+Nov 30 clean sessions,V1 CNN-100k,avg3,320,92.81,92.81,94.9,94.9,81.32,81.32,31.0,31
+Nov 30 clean sessions,V1 CNN-100k,avg5,320,94.69,94.69,95.27,95.27,91.21,91.21,14.0,14
+Nov 30 clean sessions,V1 CNN-100k,vote3,320,91.88,91.88,94.16,94.16,79.12,79.12,35.0,35
+Nov 30 clean sessions,V1 CNN-100k,vote5,320,93.75,93.75,94.89,94.89,86.81,86.81,24.0,24
+Dec 2 stress (phone moving),V1 CNN-100k,none,558,40.86,40.86,37.76,37.76,7.94,7.94,117.0,117
+Dec 2 stress (phone moving),V1 CNN-100k,avg3,558,40.5,40.5,37.4,37.4,7.14,7.14,75.0,75
+Dec 2 stress (phone moving),V1 CNN-100k,avg5,558,39.43,39.43,35.87,35.87,5.56,5.56,57.0,57
+Dec 2 stress (phone moving),V1 CNN-100k,vote3,558,39.96,39.96,36.73,36.73,5.56,5.56,71.0,71
+Dec 2 stress (phone moving),V1 CNN-100k,vote5,558,39.43,39.43,36.08,36.08,5.56,5.56,69.0,69
+"Dec 3, V22 test sessions",V22 Rotation,none,328,99.19,99.09,99.32,99.29,96.35,95.31,37.67,34
+"Dec 3, V22 test sessions",V22 Rotation,avg3,328,98.78,98.48,99.03,98.76,94.27,93.75,27.67,27
+"Dec 3, V22 test sessions",V22 Rotation,avg5,328,97.87,97.87,98.19,98.18,92.19,92.19,22.0,21
+"Dec 3, V22 test sessions",V22 Rotation,vote3,328,98.68,98.48,98.94,98.76,94.27,93.75,26.0,24
+"Dec 3, V22 test sessions",V22 Rotation,vote5,328,97.76,97.56,98.14,97.97,91.15,90.62,22.33,21
+Nov 30 clean sessions,V22 Rotation,none,320,92.81,89.38,94.1,91.31,79.12,68.13,41.0,27
+Nov 30 clean sessions,V22 Rotation,avg3,320,92.5,90.0,93.65,91.55,81.68,71.43,28.33,18
+Nov 30 clean sessions,V22 Rotation,avg5,320,90.62,87.19,91.98,88.9,80.22,69.23,18.33,16
+Nov 30 clean sessions,V22 Rotation,vote3,320,92.81,90.31,93.96,91.74,82.05,73.63,27.67,21
+Nov 30 clean sessions,V22 Rotation,vote5,320,91.46,88.44,92.72,90.19,80.59,69.23,20.33,17
+Dec 2 stress (phone moving),V22 Rotation,none,558,66.37,64.16,62.91,58.65,84.66,75.4,138.33,130
+Dec 2 stress (phone moving),V22 Rotation,avg3,558,67.5,66.67,63.55,61.37,88.1,77.78,74.33,65
+Dec 2 stress (phone moving),V22 Rotation,avg5,558,66.37,65.95,62.22,60.57,86.51,76.98,53.33,42
+Dec 2 stress (phone moving),V22 Rotation,vote3,558,67.14,65.05,63.5,59.63,85.71,75.4,80.33,64
+Dec 2 stress (phone moving),V22 Rotation,vote5,558,67.26,65.41,63.33,59.72,85.71,75.4,62.33,52
+"Dec 3, V22 test sessions",V22 Hybrid,none,328,99.09,99.09,99.25,99.24,96.35,95.31,37.33,33
+"Dec 3, V22 test sessions",V22 Hybrid,avg3,328,98.48,98.17,98.73,98.43,94.79,93.75,28.33,25
+"Dec 3, V22 test sessions",V22 Hybrid,avg5,328,97.76,97.56,98.12,97.95,92.19,92.19,22.0,19
+"Dec 3, V22 test sessions",V22 Hybrid,vote3,328,98.37,97.87,98.63,98.14,94.79,93.75,28.0,24
+"Dec 3, V22 test sessions",V22 Hybrid,vote5,328,98.07,97.56,98.41,98.0,92.71,90.62,23.67,20
+Nov 30 clean sessions,V22 Hybrid,none,320,89.58,83.44,92.0,86.7,67.77,48.35,46.33,31
+Nov 30 clean sessions,V22 Hybrid,avg3,320,89.69,84.69,92.26,88.25,72.16,57.14,33.0,24
+Nov 30 clean sessions,V22 Hybrid,avg5,320,88.44,84.69,90.52,87.76,72.16,61.54,19.67,13
+Nov 30 clean sessions,V22 Hybrid,vote3,320,89.06,83.75,91.78,87.4,69.6,51.65,33.0,23
+Nov 30 clean sessions,V22 Hybrid,vote5,320,88.85,84.38,91.6,88.24,71.79,58.24,25.0,17
+Dec 2 stress (phone moving),V22 Hybrid,none,558,66.67,61.47,64.5,59.88,71.69,55.56,125.67,118
+Dec 2 stress (phone moving),V22 Hybrid,avg3,558,66.49,62.37,64.3,60.51,69.84,57.14,72.67,68
+Dec 2 stress (phone moving),V22 Hybrid,avg5,558,65.89,62.54,63.3,60.01,67.99,55.56,50.33,48
+Dec 2 stress (phone moving),V22 Hybrid,vote3,558,66.49,62.01,64.21,60.19,70.9,55.56,72.33,66
+Dec 2 stress (phone moving),V22 Hybrid,vote5,558,66.37,62.72,63.71,60.42,68.25,53.97,56.33,53
