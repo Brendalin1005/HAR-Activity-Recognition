@@ -116,12 +116,17 @@ T4 (see `TEAM_HANDOFF.md`).
 CNN   45 labelled windows: accuracy 0.644, Macro-F1 0.491
 LSTM  45 labelled windows: accuracy 0.667, Macro-F1 0.513
 wrote results/demo_predictions.csv (45 windows)
- window  t_start_s  t_end_s     true pred_cnn  conf_cnn pred_lstm  conf_lstm
-      0       0.01     2.57 STANDING STANDING    0.9230  STANDING     0.9423
 ```
 
-It also saves `results/demo_predictions.csv`, `results/demo_timeline_cnn.png` and
-`results/demo_timeline_lstm.png`.
+`results/demo_predictions.csv` has one row per 2.56 s window. An excerpt (windows 0, 1 and 16):
+
+| window | t_start_s | t_end_s | true | pred_cnn | conf_cnn | pred_lstm | conf_lstm |
+|---:|---:|---:|---|---|---:|---|---:|
+| 0 | 0.01 | 2.57 | STANDING | STANDING | 0.9230 | STANDING | 0.9423 |
+| 1 | 1.29 | 3.85 | STANDING | STANDING | 0.9250 | STANDING | 0.9422 |
+| 16 | 20.49 | 23.05 | WALKING | WALKING_UPSTAIRS | 0.7066 | WALKING_UPSTAIRS | 0.8421 |
+
+The demo also saves `results/demo_timeline_cnn.png` and `results/demo_timeline_lstm.png`.
 
 The sample recording is synthetic: a generated sequence of standing, walking and laying. Both models get every
 STANDING and LAYING window right. The synthetic walking is mostly labelled WALKING_UPSTAIRS, and that is what pulls
