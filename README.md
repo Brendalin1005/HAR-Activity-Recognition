@@ -48,13 +48,14 @@ both.
 
 ## Architecture
 
-The code has three parts that share one model contract: `forward(x)` takes a `(batch, 9, 128)` window and returns 6 logits.
+The code has three parts (training, the demo, and the phone dashboard) that share one model contract: `forward(x)` takes a `(batch, 9, 128)` window and returns 6 logits.
 
 ![Architecture: training, inference and dashboard](docs/architecture.png)
 
 - `har_project.ipynb` is where models are chosen and the sealed test set is evaluated once. It exports the deployed models.
 - `src/` retrains and runs those models without the notebook. Its `train` command never reads the test subjects.
-- `hf_space/` is the same preprocessing and model code behind a browser recorder, for real phone recordings with arbitrary orientation.
+- `hf_space/` runs on a computer. The phone only records the motion sensors in a browser page and shows the result. The server on the computer preprocesses the upload, runs the 14 deployed models and sends the result back to the phone and to the live dashboard.
+- `demo/demo.py` runs the same preprocessing and models on the sample recording and writes files to `results/`.
 
 ## Setup
 
