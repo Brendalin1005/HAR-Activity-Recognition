@@ -3,7 +3,7 @@
 Deep-learning course project: human activity recognition on UCI HAR (waist-worn phone, 9 inertial
 channels, 128-step windows at 50 Hz, 6 classes). Research question: at a **matched parameter budget**,
 is a 1D dilated CNN as accurate as an LSTM, and faster per window? The full experiment is
-`har_project.ipynb` (Colab GPU, see `README.md`); the course-submission entry points are in `src/`.
+`research/har_project.ipynb` (Colab GPU, see `README.md`); the course-submission entry points are in `src/`.
 
 **To run the phone data-collection app** (install, launch with a share link, hand out the recorder and
 dashboard links), follow `demo/START_APP.md`.
@@ -17,20 +17,20 @@ dashboard links), follow `demo/START_APP.md`.
 - Selected: CNN `cnn_L3_k7_exp` (3 blocks, kernel 7, exponential dilation, 67 channels) and LSTM
   `lstm_n2_mean_do0.0` (2 layers, hidden 89, mean pooling).
 - v1 reference scores (validation Macro-F1, 3-seed mean): CNN 0.9300, LSTM 0.9158. Test-set results and
-  latency are in `outputs/results/final_summary.csv`; the test set has already been evaluated once, so
+  latency are in `research/outputs/results/final_summary.csv`; the test set has already been evaluated once, so
   treat those numbers as the v1 reference only.
 - Self-collected-data pipeline (Section 14) and the phone recorder app (`demo/hf_space/`) are built and tested;
   they use the models exported in Section 12.4.
 
 **Done: round 2 (teammate).** The V2–V22 experiments (optimized CNN/LSTM search, augmentation, channel
-ablation, phone and mixed training) are recorded in `docs/EXPERIMENTS.md` and `experiments/`.
+ablation, phone and mixed training) are recorded in `research/docs/EXPERIMENTS.md` and `research/experiments/`.
 
 **Current: real-phone evaluation.** The app runs 14 models (2026-12-07: CNN-100k, LSTM-100k and the
 teammate's V18/V21/V22 phone CNNs; the full set of 39 is in `assets/manifest_all39.json`). Earlier it ran
 the owner's round-1 models, the teammate's locked V5-CNN / V6-CNN / V2-LSTM and the V9 candidates (V9 A =
 walking amplitude augmentation, C0 = matched controls, V7 E0 = older controls). On the owner's 3 clean
 recordings (one person, no stairs) static postures are ≥ 96% for nearly all models; walking is the weak,
-seed-dependent class (results in `outputs/results/real_data_*.csv`). V9 A mainly reduces the seed spread on
+seed-dependent class (results in `research/outputs/results/real_data_*.csv`). V9 A mainly reduces the seed spread on
 walking. Those recordings informed the V7–V9 design, so V9 needs new independent recordings (more people,
 stairs, normal and slow walking) to confirm it: collect them with the app (`demo/START_APP.md`) and score with
 `demo/hf_space/evaluate_real_data.py`, comparing all five A seeds with all five C0 seeds (mean, SD, worst
@@ -45,16 +45,16 @@ seed), never a hand-picked seed. Raw recordings never go into Git (`SECURITY.md`
 **When changing a model**
 1. Judge on validation Macro-F1 and keep the invariants below. While iterating, execute only up to Section 11.
 2. Record every idea tried with its validation score (short table) for the report.
-3. One final full run on a GPU evaluates the test set once and re-exports `outputs/models/`.
+3. One final full run on a GPU evaluates the test set once and re-exports `research/outputs/models/`.
 4. Then `python demo/hf_space/sync_model.py <outputs>/models`, refresh `checkpoints/`, restart the app.
 
 ## Layout
 
 - `src/` (`main.py`, `utils.py`, `model.py`, `config.py`), `demo/`, `checkpoints/`, `results/`, `data/`, `tests/`: course-submission structure (EE P 596 "Project Codebase"); see `README.md`. `src/model.py` duplicates the model classes of notebook Section 5.1 and `demo/hf_space/har_core.py`: keep all three in sync, and refresh `checkpoints/` when the deployed `CNN-100k`/`LSTM-100k` change (`tests/test_src.py` checks they match `demo/hf_space/assets/`).
-- `har_project.ipynb`: the single deliverable; all experiment code lives here. Sections 1–15; every
+- `research/har_project.ipynb`: the single deliverable; all experiment code lives here. Sections 1–15; every
   code cell starts with `# @title N.M …` followed by a `# WHAT:` comment block.
-- `outputs/`: results of the latest full run (`results/`, `figures/`, `models/` = deployed models +
-  `manifest.json`). `outputs/runs/` is the training cache (gitignored).
+- `research/outputs/`: results of the latest full run (`results/`, `figures/`, `models/` = deployed models +
+  `manifest.json`). `research/outputs/runs/` is the training cache (gitignored).
 - `demo/hf_space/`: Gradio app + phone-browser recorder that runs the deployed models on phone recordings.
 - `../materials/design-notes/` (`plan.md`, `tasks/`): original design notes (historical; the notebook is authoritative).
 
@@ -83,7 +83,7 @@ These keep the results valid. Hold every one of them in every change:
   increment `CACHE_VERSION` (Section 1.3), otherwise stale runs are reused.
 - **New model family**: register it in `_build_fn` (Section 5.2) so the export in 12.4 can rebuild it,
   and add the same class plus a branch in `_builder()` in `demo/hf_space/har_core.py`.
-- **Deployment path**: Section 12.4 writes `outputs/models/` (`DEPLOY_MODELS`, `DEPLOY_SEED`);
+- **Deployment path**: Section 12.4 writes `research/outputs/models/` (`DEPLOY_MODELS`, `DEPLOY_SEED`);
   Section 14 loads only that export; `python demo/hf_space/sync_model.py` copies it into the app (it rejects
   QUICK exports). Keep the manifest fields that `har_core.py` reads.
 - **Results in prose come from code.** The Section 15 summary is generated from result variables; write
@@ -95,7 +95,7 @@ These keep the results valid. Hold every one of them in every change:
 
 1. Smoke run (≈1 min, numbers meaningless). In Colab set `FORCE_QUICK = True` in cell 1.1, or locally:
    ```bash
-   HAR_QUICK=1 HAR_OUTPUT_DIR=/tmp/har_quick python -c "import nbformat, nbclient; nb = nbformat.read('har_project.ipynb', 4); nbclient.NotebookClient(nb, timeout=1800).execute(); nbformat.write(nb, '/tmp/har_quick.ipynb')"
+   HAR_QUICK=1 HAR_OUTPUT_DIR=/tmp/har_quick python -c "import nbformat, nbclient; nb = nbformat.read('research/har_project.ipynb', 4); nbclient.NotebookClient(nb, timeout=1800).execute(); nbformat.write(nb, '/tmp/har_quick.ipynb')"
    ```
    Done when it finishes with zero error outputs.
 2. If `demo/hf_space/` or the export format changed: `cd demo/hf_space && python -m pytest -q tests`. Done when

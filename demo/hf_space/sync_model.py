@@ -23,7 +23,7 @@ ASSETS = HERE / "assets"
 
 
 def main() -> None:
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[1] / "outputs" / "models"
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[1] / "research" / "outputs" / "models"
     manifest_path = src / "manifest.json"
     if not manifest_path.exists():
         sys.exit(f"{manifest_path} not found - run the notebook (Section 12.4 exports the models) first")

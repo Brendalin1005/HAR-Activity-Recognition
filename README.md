@@ -17,8 +17,8 @@ The repo contains:
 - A phone recorder and Gradio dashboard (`demo/hf_space/`) for trying the models on real phone recordings.
 
 The selected models score 0.938 (CNN) and 0.922 (LSTM) validation Macro-F1, and 0.920 and 0.900 on the test set in
-the first full run. See [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) and
-[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) for the full results and their caveats.
+the first full run. See [research/docs/PROJECT_OVERVIEW.md](research/docs/PROJECT_OVERVIEW.md) and
+[research/docs/EXPERIMENTS.md](research/docs/EXPERIMENTS.md) for the full results and their caveats.
 
 ## Repository layout
 
@@ -39,13 +39,18 @@ the first full run. See [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) and
 │   └── START_APP.md       # how to start the web demo
 ├── results/           # demo output (committed) and training output
 ├── tests/             # pytest tests for src/ and the demo
-├── har_project.ipynb  # the full experiment: grids, ablations, test evaluation, latency
-├── outputs/           # results, figures and exported models of the notebook run
-├── experiments/       # later experiments (V5 to V22), recovered sources, result archives
-└── docs/              # project overview and results, data and evaluation rules, experiment registry
+├── research/          # the research record behind the project
+│   ├── har_project.ipynb  # the full experiment: grids, ablations, test evaluation, latency
+│   ├── outputs/           # results, figures and exported models of the notebook run
+│   ├── experiments/       # later experiments (V5 to V22), recovered sources, result archives
+│   ├── docs/              # project overview and results, data and evaluation rules, experiment registry
+│   ├── scripts/           # asset check and the script that draws the architecture figure
+│   └── SECURITY.md        # data handling rules
+├── AGENTS.md          # rules for coding assistants working in this repo
+└── .github/           # CI
 ```
 
-`src/` is the small entry point for running and retraining the models. The notebook and `experiments/` hold the
+`src/` is the small entry point for running and retraining the models. The notebook and `research/experiments/` hold the
 full research history. `src/model.py` has the same model classes as notebook Section 5.1, so checkpoints work in
 both.
 
@@ -53,9 +58,9 @@ both.
 
 The code has three parts (training, the demo, and the phone dashboard) that share one model contract: `forward(x)` takes a `(batch, 9, 128)` window and returns 6 logits.
 
-![Architecture: training, inference and dashboard](docs/architecture.png)
+![Architecture: training, inference and dashboard](research/docs/architecture.png)
 
-- `har_project.ipynb` is where models are chosen and the sealed test set is evaluated once. It exports the deployed models.
+- `research/har_project.ipynb` is where models are chosen and the sealed test set is evaluated once. It exports the deployed models.
 - `src/` retrains and runs those models without the notebook. Its `train` command never reads the test subjects.
 - `demo/hf_space/` runs on a computer. The phone only records the motion sensors in a browser page and shows the result. The server on the computer preprocesses the upload, runs the 14 deployed models and sends the result back to the phone and to the live dashboard.
 - `demo/demo.py` runs the same preprocessing and models on the sample recording and writes files to `results/`.
@@ -110,7 +115,7 @@ evaluated once, in the notebook (Section 12). A full run takes a few minutes on 
 ### Tests and the full experiment
 
 `pip install pytest && python -m pytest -q tests` runs the tests for `src/`. `python -m pytest -q demo/hf_space/tests`
-runs the dashboard tests. The full experiment is `har_project.ipynb`, which takes about 20 minutes on a Colab L4 or
+runs the dashboard tests. The full experiment is `research/har_project.ipynb`, which takes about 20 minutes on a Colab L4 or
 T4 (see `AGENTS.md` for the rules to keep).
 
 ## Expected output
@@ -136,7 +141,7 @@ The demo also saves `results/demo_timeline_cnn.png` and `results/demo_timeline_l
 The sample recording is synthetic: a generated sequence of standing, walking and laying. Both models get every
 STANDING and LAYING window right. The synthetic walking is mostly labelled WALKING_UPSTAIRS, and that is what pulls
 the Macro-F1 down. It says little about accuracy on real data, which is reported in
-[docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md).
+[research/docs/PROJECT_OVERVIEW.md](research/docs/PROJECT_OVERVIEW.md).
 
 ## Pre-trained models
 
@@ -163,13 +168,13 @@ checksums in `SHA256SUMS`.
 - Splits are by subject and fixed (seed 42): 17 train, 4 validation, 9 test. Windows overlap by 50%, so a split by
   window would leak. Normalization statistics come from the 17 training subjects only.
 - Training hardware: the first full run (CNN and LSTM grids, ablations, final models) was trained on a Google Colab
-  NVIDIA L4 GPU with mixed precision (AMP); the environment is saved in `outputs/results/env.json`. The locked
+  NVIDIA L4 GPU with mixed precision (AMP); the environment is saved in `research/outputs/results/env.json`. The locked
   optimized models (V5, V6, V2) were evaluated on a Tesla T4
-  (`experiments/locked_uci_test/final_results/environment.json`). `python src/main.py train` trains in full fp32
+  (`research/experiments/locked_uci_test/final_results/environment.json`). `python src/main.py train` trains in full fp32
   without AMP, so a rerun gives close but not identical numbers. Latency is measured separately on a single CPU thread.
 - Seeds: model selection used seed 0, the top configurations were rerun with 3 seeds, and the final models used up to 5.
 - Models were chosen on validation Macro-F1 only, and the test set was evaluated once.
-- The notebook, `outputs/results/` and `docs/` have the full grids, ablations and latency measurements.
+- The notebook, `research/outputs/results/` and `research/docs/` have the full grids, ablations and latency measurements.
 
 ## Acknowledgments
 

@@ -1,7 +1,7 @@
 """Model definitions: 1D dilated residual CNN and recurrent classifiers, plus parameter matching.
 
 Contract (invariant 6 in AGENTS.md): ``forward(x)`` takes ``(batch, 9, T)`` and returns 6 logits.
-The classes are identical to the ones in ``har_project.ipynb`` Section 5.1 and
+The classes are identical to the ones in ``research/har_project.ipynb`` Section 5.1 and
 ``demo/hf_space/har_core.py`` so checkpoints are interchangeable.
 """
 from __future__ import annotations
