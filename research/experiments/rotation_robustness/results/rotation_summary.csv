@@ -1,0 +1,28 @@
+group,angle,mean,min,max
+Original CNN (UCI only),0,91.8,91.8,91.8
+Original CNN (UCI only),15,87.1,86.8,87.6
+Original CNN (UCI only),30,71.9,71.7,72.1
+Original CNN (UCI only),45,58.0,57.8,58.3
+Original CNN (UCI only),60,47.2,46.8,47.6
+Original CNN (UCI only),75,34.8,33.8,35.5
+Original CNN (UCI only),90,26.4,26.3,26.7
+Original CNN (UCI only),135,18.9,18.6,19.2
+Original CNN (UCI only),180,17.3,17.0,17.5
+V22 Hybrid,0,92.0,91.5,92.9
+V22 Hybrid,15,89.9,88.9,91.0
+V22 Hybrid,30,85.9,83.8,87.1
+V22 Hybrid,45,82.1,80.2,83.7
+V22 Hybrid,60,80.6,79.5,81.6
+V22 Hybrid,75,77.9,76.6,79.4
+V22 Hybrid,90,74.6,73.4,75.9
+V22 Hybrid,135,62.7,61.9,63.6
+V22 Hybrid,180,58.3,57.3,59.3
+V22 Rotation,0,89.3,88.2,90.7
+V22 Rotation,15,86.7,85.7,88.1
+V22 Rotation,30,81.7,80.6,83.2
+V22 Rotation,45,75.3,72.6,76.7
+V22 Rotation,60,71.8,68.7,73.8
+V22 Rotation,75,64.8,61.3,67.5
+V22 Rotation,90,58.7,55.1,62.1
+V22 Rotation,135,39.1,35.4,44.1
+V22 Rotation,180,32.1,27.7,35.9

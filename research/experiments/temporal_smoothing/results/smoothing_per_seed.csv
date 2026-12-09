@@ -1,0 +1,111 @@
+model,set,method,n,acc,macro_f1,walk_recall,flips
+CNN-100k,"Dec 3, all 10 sessions",none,1640,59.451,54.908,9.404,436
+CNN-100k,"Dec 3, all 10 sessions",avg3,1640,58.415,53.536,6.897,262
+CNN-100k,"Dec 3, all 10 sessions",avg5,1640,56.951,51.497,4.389,204
+CNN-100k,"Dec 3, all 10 sessions",vote3,1640,59.085,54.374,8.777,279
+CNN-100k,"Dec 3, all 10 sessions",vote5,1640,57.622,52.635,6.583,226
+CNN-100k,"Dec 3, V22 test sessions",none,328,54.573,50.37,9.375,86
+CNN-100k,"Dec 3, V22 test sessions",avg3,328,51.829,46.464,3.125,63
+CNN-100k,"Dec 3, V22 test sessions",avg5,328,50.61,44.523,1.562,47
+CNN-100k,"Dec 3, V22 test sessions",vote3,328,53.659,49.476,9.375,59
+CNN-100k,"Dec 3, V22 test sessions",vote5,328,51.524,46.321,3.125,50
+CNN-100k,Nov 30 clean sessions,none,320,91.875,94.295,75.824,55
+CNN-100k,Nov 30 clean sessions,avg3,320,92.812,94.901,81.319,31
+CNN-100k,Nov 30 clean sessions,avg5,320,94.688,95.269,91.209,14
+CNN-100k,Nov 30 clean sessions,vote3,320,91.875,94.165,79.121,35
+CNN-100k,Nov 30 clean sessions,vote5,320,93.75,94.893,86.813,24
+CNN-100k,Dec 2 stress (phone moving),none,558,40.86,37.761,7.937,117
+CNN-100k,Dec 2 stress (phone moving),avg3,558,40.502,37.397,7.143,75
+CNN-100k,Dec 2 stress (phone moving),avg5,558,39.427,35.871,5.556,57
+CNN-100k,Dec 2 stress (phone moving),vote3,558,39.964,36.729,5.556,71
+CNN-100k,Dec 2 stress (phone moving),vote5,558,39.427,36.078,5.556,69
+V22-Mixed-Rotation-CNN-s0,"Dec 3, V22 test sessions",none,328,99.085,99.286,95.312,38
+V22-Mixed-Rotation-CNN-s0,"Dec 3, V22 test sessions",avg3,328,98.476,98.762,93.75,27
+V22-Mixed-Rotation-CNN-s0,"Dec 3, V22 test sessions",avg5,328,97.866,98.179,92.188,22
+V22-Mixed-Rotation-CNN-s0,"Dec 3, V22 test sessions",vote3,328,98.476,98.762,93.75,27
+V22-Mixed-Rotation-CNN-s0,"Dec 3, V22 test sessions",vote5,328,97.561,97.965,90.625,22
+V22-Mixed-Rotation-CNN-s0,Nov 30 clean sessions,none,320,90.625,92.155,69.231,42
+V22-Mixed-Rotation-CNN-s0,Nov 30 clean sessions,avg3,320,90.0,91.554,71.429,29
+V22-Mixed-Rotation-CNN-s0,Nov 30 clean sessions,avg5,320,89.062,90.726,73.626,20
+V22-Mixed-Rotation-CNN-s0,Nov 30 clean sessions,vote3,320,90.938,92.419,73.626,27
+V22-Mixed-Rotation-CNN-s0,Nov 30 clean sessions,vote5,320,88.438,90.19,69.231,22
+V22-Mixed-Rotation-CNN-s0,Dec 2 stress (phone moving),none,558,64.158,58.648,93.651,131
+V22-Mixed-Rotation-CNN-s0,Dec 2 stress (phone moving),avg3,558,66.846,61.371,95.238,65
+V22-Mixed-Rotation-CNN-s0,Dec 2 stress (phone moving),avg5,558,65.95,60.575,92.857,42
+V22-Mixed-Rotation-CNN-s0,Dec 2 stress (phone moving),vote3,558,65.054,59.626,94.444,64
+V22-Mixed-Rotation-CNN-s0,Dec 2 stress (phone moving),vote5,558,65.412,59.722,93.651,52
+V22-Mixed-Rotation-CNN-s1,"Dec 3, V22 test sessions",none,328,99.39,99.4,98.438,41
+V22-Mixed-Rotation-CNN-s1,"Dec 3, V22 test sessions",avg3,328,99.085,99.286,95.312,29
+V22-Mixed-Rotation-CNN-s1,"Dec 3, V22 test sessions",avg5,328,97.866,98.179,92.188,23
+V22-Mixed-Rotation-CNN-s1,"Dec 3, V22 test sessions",vote3,328,99.085,99.286,95.312,27
+V22-Mixed-Rotation-CNN-s1,"Dec 3, V22 test sessions",vote5,328,97.866,98.179,92.188,24
+V22-Mixed-Rotation-CNN-s1,Nov 30 clean sessions,none,320,98.438,98.841,100.0,27
+V22-Mixed-Rotation-CNN-s1,Nov 30 clean sessions,avg3,320,97.188,97.677,98.901,18
+V22-Mixed-Rotation-CNN-s1,Nov 30 clean sessions,avg5,320,95.625,96.307,97.802,16
+V22-Mixed-Rotation-CNN-s1,Nov 30 clean sessions,vote3,320,97.188,97.728,98.901,21
+V22-Mixed-Rotation-CNN-s1,Nov 30 clean sessions,vote5,320,96.25,96.946,97.802,17
+V22-Mixed-Rotation-CNN-s1,Dec 2 stress (phone moving),none,558,65.95,62.787,84.921,130
+V22-Mixed-Rotation-CNN-s1,Dec 2 stress (phone moving),avg3,558,66.667,62.669,91.27,75
+V22-Mixed-Rotation-CNN-s1,Dec 2 stress (phone moving),avg5,558,66.487,62.279,89.683,62
+V22-Mixed-Rotation-CNN-s1,Dec 2 stress (phone moving),vote3,558,66.846,63.414,87.302,83
+V22-Mixed-Rotation-CNN-s1,Dec 2 stress (phone moving),vote5,558,66.846,62.949,88.095,63
+V22-Mixed-Rotation-CNN-s2,"Dec 3, V22 test sessions",none,328,99.085,99.286,95.312,34
+V22-Mixed-Rotation-CNN-s2,"Dec 3, V22 test sessions",avg3,328,98.78,99.046,93.75,27
+V22-Mixed-Rotation-CNN-s2,"Dec 3, V22 test sessions",avg5,328,97.866,98.206,92.188,21
+V22-Mixed-Rotation-CNN-s2,"Dec 3, V22 test sessions",vote3,328,98.476,98.762,93.75,24
+V22-Mixed-Rotation-CNN-s2,"Dec 3, V22 test sessions",vote5,328,97.866,98.281,90.625,21
+V22-Mixed-Rotation-CNN-s2,Nov 30 clean sessions,none,320,89.375,91.311,68.132,54
+V22-Mixed-Rotation-CNN-s2,Nov 30 clean sessions,avg3,320,90.312,91.73,74.725,38
+V22-Mixed-Rotation-CNN-s2,Nov 30 clean sessions,avg5,320,87.188,88.903,69.231,19
+V22-Mixed-Rotation-CNN-s2,Nov 30 clean sessions,vote3,320,90.312,91.743,73.626,35
+V22-Mixed-Rotation-CNN-s2,Nov 30 clean sessions,vote5,320,89.688,91.025,74.725,22
+V22-Mixed-Rotation-CNN-s2,Dec 2 stress (phone moving),none,558,68.996,67.301,75.397,154
+V22-Mixed-Rotation-CNN-s2,Dec 2 stress (phone moving),avg3,558,68.996,66.6,77.778,83
+V22-Mixed-Rotation-CNN-s2,Dec 2 stress (phone moving),avg5,558,66.667,63.793,76.984,56
+V22-Mixed-Rotation-CNN-s2,Dec 2 stress (phone moving),vote3,558,69.534,67.456,75.397,94
+V22-Mixed-Rotation-CNN-s2,Dec 2 stress (phone moving),vote5,558,69.534,67.307,75.397,72
+V22-Mixed-Hybrid-CNN-s0,"Dec 3, V22 test sessions",none,328,99.085,99.238,96.875,39
+V22-Mixed-Hybrid-CNN-s0,"Dec 3, V22 test sessions",avg3,328,98.171,98.425,95.312,31
+V22-Mixed-Hybrid-CNN-s0,"Dec 3, V22 test sessions",avg5,328,97.866,98.206,92.188,23
+V22-Mixed-Hybrid-CNN-s0,"Dec 3, V22 test sessions",vote3,328,97.866,98.141,95.312,31
+V22-Mixed-Hybrid-CNN-s0,"Dec 3, V22 test sessions",vote5,328,98.476,98.712,95.312,24
+V22-Mixed-Hybrid-CNN-s0,Nov 30 clean sessions,none,320,95.625,96.475,89.011,31
+V22-Mixed-Hybrid-CNN-s0,Nov 30 clean sessions,avg3,320,95.312,96.167,91.209,24
+V22-Mixed-Hybrid-CNN-s0,Nov 30 clean sessions,avg5,320,93.438,94.347,89.011,17
+V22-Mixed-Hybrid-CNN-s0,Nov 30 clean sessions,vote3,320,94.688,95.682,90.11,23
+V22-Mixed-Hybrid-CNN-s0,Nov 30 clean sessions,vote5,320,94.062,95.055,91.209,17
+V22-Mixed-Hybrid-CNN-s0,Dec 2 stress (phone moving),none,558,69.534,67.052,82.54,134
+V22-Mixed-Hybrid-CNN-s0,Dec 2 stress (phone moving),avg3,558,68.996,66.496,79.365,73
+V22-Mixed-Hybrid-CNN-s0,Dec 2 stress (phone moving),avg5,558,68.817,65.927,78.571,52
+V22-Mixed-Hybrid-CNN-s0,Dec 2 stress (phone moving),vote3,558,69.713,67.077,82.54,78
+V22-Mixed-Hybrid-CNN-s0,Dec 2 stress (phone moving),vote5,558,69.355,66.375,78.571,58
+V22-Mixed-Hybrid-CNN-s1,"Dec 3, V22 test sessions",none,328,99.085,99.238,96.875,40
+V22-Mixed-Hybrid-CNN-s1,"Dec 3, V22 test sessions",avg3,328,98.78,99.0,95.312,29
+V22-Mixed-Hybrid-CNN-s1,"Dec 3, V22 test sessions",avg5,328,97.866,98.206,92.188,24
+V22-Mixed-Hybrid-CNN-s1,"Dec 3, V22 test sessions",vote3,328,98.78,99.0,95.312,29
+V22-Mixed-Hybrid-CNN-s1,"Dec 3, V22 test sessions",vote5,328,98.171,98.522,92.188,27
+V22-Mixed-Hybrid-CNN-s1,Nov 30 clean sessions,none,320,83.438,86.698,48.352,66
+V22-Mixed-Hybrid-CNN-s1,Nov 30 clean sessions,avg3,320,84.688,88.246,57.143,44
+V22-Mixed-Hybrid-CNN-s1,Nov 30 clean sessions,avg5,320,84.688,87.764,61.538,29
+V22-Mixed-Hybrid-CNN-s1,Nov 30 clean sessions,vote3,320,83.75,87.401,51.648,47
+V22-Mixed-Hybrid-CNN-s1,Nov 30 clean sessions,vote5,320,84.375,88.242,58.242,37
+V22-Mixed-Hybrid-CNN-s1,Dec 2 stress (phone moving),none,558,61.47,59.879,55.556,118
+V22-Mixed-Hybrid-CNN-s1,Dec 2 stress (phone moving),avg3,558,62.366,60.514,57.143,77
+V22-Mixed-Hybrid-CNN-s1,Dec 2 stress (phone moving),avg5,558,62.545,60.013,55.556,48
+V22-Mixed-Hybrid-CNN-s1,Dec 2 stress (phone moving),vote3,558,62.007,60.193,55.556,73
+V22-Mixed-Hybrid-CNN-s1,Dec 2 stress (phone moving),vote5,558,62.724,60.419,53.968,53
+V22-Mixed-Hybrid-CNN-s2,"Dec 3, V22 test sessions",none,328,99.085,99.286,95.312,33
+V22-Mixed-Hybrid-CNN-s2,"Dec 3, V22 test sessions",avg3,328,98.476,98.762,93.75,25
+V22-Mixed-Hybrid-CNN-s2,"Dec 3, V22 test sessions",avg5,328,97.561,97.948,92.188,19
+V22-Mixed-Hybrid-CNN-s2,"Dec 3, V22 test sessions",vote3,328,98.476,98.762,93.75,24
+V22-Mixed-Hybrid-CNN-s2,"Dec 3, V22 test sessions",vote5,328,97.561,97.997,90.625,20
+V22-Mixed-Hybrid-CNN-s2,Nov 30 clean sessions,none,320,89.688,92.826,65.934,42
+V22-Mixed-Hybrid-CNN-s2,Nov 30 clean sessions,avg3,320,89.062,92.371,68.132,31
+V22-Mixed-Hybrid-CNN-s2,Nov 30 clean sessions,avg5,320,87.188,89.437,65.934,13
+V22-Mixed-Hybrid-CNN-s2,Nov 30 clean sessions,vote3,320,88.75,92.27,67.033,29
+V22-Mixed-Hybrid-CNN-s2,Nov 30 clean sessions,vote5,320,88.125,91.512,65.934,21
+V22-Mixed-Hybrid-CNN-s2,Dec 2 stress (phone moving),none,558,68.996,66.571,76.984,125
+V22-Mixed-Hybrid-CNN-s2,Dec 2 stress (phone moving),avg3,558,68.1,65.892,73.016,68
+V22-Mixed-Hybrid-CNN-s2,Dec 2 stress (phone moving),avg5,558,66.308,63.947,69.841,51
+V22-Mixed-Hybrid-CNN-s2,Dec 2 stress (phone moving),vote3,558,67.742,65.35,74.603,66
+V22-Mixed-Hybrid-CNN-s2,Dec 2 stress (phone moving),vote5,558,67.025,64.342,72.222,58

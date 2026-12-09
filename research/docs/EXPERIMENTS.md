@@ -18,6 +18,9 @@ Research identifiers are retained exactly as assigned during development. These 
 | V21 | Clean December 3 phone-only models, incl. hybrid features | [Code and metrics](../experiments/v21_clean/) |
 | V22 | UCI + clean phone recordings with rotation or hybrid features | [Training protocol and evidence](../experiments/v22_mixed/) |
 | External Dec 7 | No retraining; new participant, all 14 active models | [Evaluator and aggregate results](../experiments/external_20261207/) |
+| Edge deployment | No retraining; ONNX export and INT8 quantization of the 14 active models: size, latency, agreement with PyTorch | [Script and results](../experiments/edge_deployment/) |
+| Temporal smoothing | No retraining; causal averaging/voting over consecutive windows on real phone recordings: accuracy, walking recall, label flicker | [Script and results](../experiments/temporal_smoothing/) |
+| Rotation robustness | No retraining; official UCI test windows rotated 0–180° in software: accuracy of the original CNN vs V22 Rotation/Hybrid | [Script and results](../experiments/rotation_robustness/) |
 
 ## Run record template
 
