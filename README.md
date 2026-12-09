@@ -1,102 +1,146 @@
-# Human Activity Recognition (HAR)
+# Human Activity Recognition: 1D dilated CNN vs LSTM at a matched parameter budget
 
-**Research preview v0.1.0** · Deep learning course project · Python / PyTorch / Gradio
+Deep-learning course project (EE P 596) · Python / PyTorch · UCI HAR (waist-worn phone, 6 activities)
 
-![Maturity](https://img.shields.io/badge/status-research%20preview-orange) ![Release](https://img.shields.io/badge/version-0.1.0-blue)
+## Project overview
 
-[Architecture](docs/ARCHITECTURE.md) · [Experiment registry](docs/EXPERIMENTS.md) · [Data & evaluation](docs/DATA_AND_EVALUATION.md) · [Changelog](CHANGELOG.md) · [Candidate model card](docs/MODEL_CARD.md)
+**Question.** At the same number of trainable parameters (~100k), is a 1D dilated CNN as accurate as an LSTM, and
+faster per window? The input is a 2.56 s window (128 steps at 50 Hz) of 9 inertial channels
+(body acceleration, gyroscope, total acceleration); the output is one of six activities: walking, walking upstairs,
+walking downstairs, sitting, standing, laying.
 
-This project compares parameter-matched 1D dilated CNNs and recurrent models (LSTM, plus SVM and other baselines) for six activities from smartphone inertial sensors. It then investigates domain shift between UCI HAR and real phone recordings, input feature ablation, rotation augmentation and mixed-domain training.
+**What is in the repo**
 
-## Research questions and contributions
+- A parameter-matched comparison (CNN and LSTM each sized to ~100k parameters by a width solver) with subject-wise
+  splits (17 train / 4 validation / 9 test subjects) and one shared training recipe.
+- Follow-up experiments: input-channel ablation, rotation augmentation, mixed UCI + phone training, and a phone
+  recorder + dashboard (`hf_space/`) for testing the models on real phone recordings.
+- Selected models (validation Macro-F1 / test Macro-F1, v1 run): CNN 0.938 / 0.920, LSTM 0.922 / 0.900.
+  Details and caveats: [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md), [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
 
-1. At comparable trainable parameter counts, can a 1D dilated CNN match recurrent models in accuracy while reducing inference latency?
-2. Which IMU channel groups matter most, and which activities remain difficult for engineered features and learned models?
-3. Can augmentation and mixed-domain training improve robustness to the distribution shift from public UCI data to real phone recordings?
+## Repository layout
 
-We evaluate these questions with subject-wise comparisons, seed-repeated ablations, controlled model budgets and a real-phone data collection pipeline. The repo contains historical results, including methods that did not improve robustness. It is not a production deployment.
-
-## Quick start: phone recording and dashboard
-- Python 3.11–3.13; follow [START_APP.md](START_APP.md).
-From the repository root:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r hf_space/requirements-test.txt
-python scripts/verify_assets.py
-python -m pytest -q -rs hf_space/tests
-cd hf_space
-python app.py
+```
+├── README.md
+├── requirements.txt
+├── src/
+│   ├── main.py        # Entry point: predict / train / info
+│   ├── utils.py       # Data loading, split, training loop, metrics, phone-recording preprocessing
+│   ├── model.py       # DilatedResCNN, RNNClassifier, parameter matching, checkpoint loading
+│   └── config.py      # All hyperparameters, paths and constants
+├── data/              # Placeholder; UCI HAR is downloaded here by `main.py train` (see data/README.md)
+├── checkpoints/       # Pre-trained CNN and LSTM weights + manifest.json
+├── demo/              # demo.py and a sample phone recording (demo/sample_recording/)
+├── results/           # Demo output (committed) and training output
+├── tests/             # pytest tests for src/ and the demo
+├── har_project.ipynb  # The full experiment (grids, ablations, test evaluation, latency); authoritative record
+├── hf_space/          # Gradio dashboard + phone-browser recorder (see START_APP.md)
+├── outputs/           # Results, figures and exported models of the full notebook run
+├── experiments/       # Later experiments (V5-V22), recovered sources and result archives
+└── docs/              # Architecture, data and evaluation, experiment registry, model card
 ```
 
-Windows activation: `.venv\Scripts\activate`. For HTTPS phone recording follow START_APP.md and set your own credentials. Never commit secrets or share recorder tokens publicly.
-- The active manifest loads 14 models (two V1 baselines and all three seeds of V18, V21, V22 Rotation and V22 Hybrid). The optional full 39-model manifest is also preserved.
+`src/` is the clean, self-contained entry point for this submission. The notebook and `experiments/` hold the
+complete research history; `src/model.py` contains the same model classes as the notebook (Section 5.1), so
+checkpoints are interchangeable.
 
-## Repository map
+## Setup
 
-| Path | Contents |
-|---|---|
-| `har_project.ipynb`, `outputs/` | Original baseline notebook, SVM/CNN/LSTM architecture sweeps, metrics, figures and exported models |
-| `hf_space/` | Current dashboard, mobile recorder, preprocessing, inference and tests |
-| `experiments/v1-v6/` | Recovered original training notebooks, V2–V6 optimization source, run metadata, reports |
-| `experiments/v5_auto/`, `v6/`, `locked_models/`, `locked_uci_test/` | Original search and locked model evaluation artifacts |
-| `experiments/v7/`, `v8/`, `v9/` | Original augmentation, hierarchical classifier, and targeted walking training scripts; configurations, results, and historical checkpoints |
-| `experiments/v9_phone_test/` | Independent phone-evaluation handoff, all five candidate and control seeds; historical summaries |
-| `experiments/v13-v14_mixed/` | Mixed-domain head training and bounded adaptation, selection results, prior UCI validation comparison including V10/V12, V14 checkpoints |
-| `experiments/RECOVERED_ARCHIVES.md` | Additional archive provenance and exclusions |
-| `experiments/uci_ablation/`, `ablation_protocol/` | UCI channel-ablation retraining results and training protocol (the latter also records preliminary diagnostics) |
-| `experiments/v17/`, `v18-v20/` | Phone-domain training, ablation, rotation and invariant features |
-| `experiments/v21_clean/` | Clean December 3 phone-only training (CNN/LSTM, 3 seeds) |
-| `experiments/phone_to_uci/` | Reverse cross-domain evaluation |
-| `experiments/v22_mixed/` | UCI + phone mixed training, rotation and hybrid architectures, checkpoints and summary |
-| `experiments/dashboard_integration/` | Integration package source and checkpoint adapter |
-| `experiments/external_20261207/` | Independent phone test metrics and evaluator; no raw participant data |
+Python 3.11-3.13.
 
-## Results snapshot
+```bash
+git clone https://github.com/Brendalin1005/HAR-Activity-Recognition.git
+cd HAR-Activity-Recognition
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-### Controlled UCI comparison (~100k parameters)
+CPU-only PyTorch is enough (`pip install torch --index-url https://download.pytorch.org/whl/cpu` keeps the download
+small). Optional conda users: `conda create -n har python=3.12 && conda activate har`, then the same `pip install`.
 
-| Model | Parameters | Test Macro-F1 (mean ± seed SD) | CPU median | T4 median |
-|---|---:|---:|---:|---:|
-| V5 CNN | 100,740 | 92.92 ± 0.71% | 1.734 ms | 0.781 ms |
-| V6 CNN | 100,614 | 93.61 ± 1.48% | 2.351 ms | 1.342 ms |
-| V2 LSTM | 100,364 | 92.20 ± 1.08% | 2.612 ms | 1.001 ms |
+## How to run
 
-Three locked seeds; historical [test metrics](experiments/locked_uci_test/final_results/test_summary.csv) and [timing](experiments/locked_uci_test/final_results/latency_summary.csv). SVM achieved 94.37% historical UCI test Macro-F1 with 561 engineered features. V5 was faster than V2 LSTM on these measurements; V6 traded latency for accuracy. The paired confidence intervals include zero; this does not establish statistical superiority. See [optimization report](experiments/recovered_source/HAR_Optimization_Report.md).
+**Demo (no dataset or GPU needed, a few seconds on a laptop):**
 
-### Channel-group ablation (UCI validation Macro-F1, three seeds)
+```bash
+python demo/demo.py
+```
 
-| Model | Full | No body acc | No gyro | No total acc |
-|---|---:|---:|---:|---:|
-| CNN | 93.28% | 92.98% | 91.48% | 92.29% |
-| LSTM | 90.69% | 89.74% | 89.19% | 90.26% |
+This loads the pre-trained CNN and LSTM from `checkpoints/`, classifies the 60 s sample recording in
+`demo/sample_recording/` (`acc.csv`, `gyro.csv`, `labels.csv`) and writes to `results/`. Equivalent:
+`python src/main.py predict --recording <folder with acc.csv, gyro.csv>`.
+Your own recording needs `acc.csv` (accelerometer **including gravity**, m/s²) and `gyro.csv` (deg/s), both with
+columns `t,x,y,z` (t in seconds), recorded with the phone in the UCI orientation; `labels.csv`
+(`start_s,end_s,activity`) is optional. For arbitrary phone orientations and formats (Sensor Logger, phyphox), use
+the dashboard in `hf_space/`, which calibrates the axes ([START_APP.md](START_APP.md)).
 
-Source: [24-run ablation results](experiments/uci_ablation/summary.csv). Gyro removal produced the largest mean decrease for both families in this protocol.
+**Training (reproduces the training recipe on the UCI HAR training subjects):**
 
-### Cross-domain generalization
+```bash
+python src/main.py info                              # parameter-matched widths and the training recipe
+python src/main.py train --model cnn --seed 0        # downloads UCI HAR (~60 MB) into data/ on first run
+python src/main.py train --model lstm --seed 0
+python src/main.py train --model cnn --quick         # 3-epoch smoke test (~1 min), numbers are meaningless
+```
 
-| Model | UCI test Macro-F1 | Dec 3 phone benchmark Macro-F1 | Dec 7 phone external Macro-F1 |
-|---|---:|---:|---:|
-| V1 CNN | 92.01% (historical, 5 seeds) | — | 62.45% (deployed seed) |
-| V1 LSTM | 90.01% (historical, 5 seeds) | — | 72.73% (deployed seed) |
-| V18 clean rotation CNN | 29.38% | 99.34% | 83.71% |
-| V21 clean hybrid CNN | 39.75% | 99.32% | 70.98% |
-| V22 mixed rotation CNN | 89.37% | 99.32% | 93.26% |
-| V22 mixed hybrid CNN | 92.22% | 99.25% | 76.40% |
+Training reports **validation** Macro-F1 only and writes `checkpoints/<model>_seed<N>.pt` and
+`results/train_*`. It never reads the 9 official test subjects (the test set is evaluated once, in the notebook,
+Section 12). A full run takes a few minutes on a GPU and longer on CPU.
 
-New CNN variants use three seeds and approximately 10k parameters. Original V1 comparisons use ~100k parameters; the newer variants have different training data and must not be presented as a controlled matched-parameter result. The December 7 test is preliminary (one new participant, two recordings, 178 overlapping labeled windows, orientation-drift warnings in both sessions), not an estimate of population-level performance. No retraining used those recordings.
+**Tests:** `pip install pytest && python -m pytest -q tests` (and `python -m pytest -q hf_space/tests` for the dashboard).
 
-## Data and reproducibility
-UCI HAR: https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones . Follow the original notebook to obtain the dataset. UCI subject split: 17 training, 4 validation and 9 official test. The December 3 phone data uses session-disjoint train/validation/development-test splits from one person; see experiment READMEs. The official UCI test and earlier phone test have already been inspected and should be treated as development benchmarks when comparing new variants. Reproduce phone experiments with the authorized data export (not included in Git). See the experiment-specific READMEs. The raw accelerometer and gyro recordings and raw uploads are deliberately excluded for privacy.
+**Full experiment:** `har_project.ipynb` (Colab L4/T4, ~20 min from scratch; see `TEAM_HANDOFF.md` and `AGENTS.md`).
 
-## Engineering quality and release policy
+## Expected output
 
-- GitHub Actions: [CI workflow](.github/workflows/ci.yml) runs asset checks and the CPU software tests on pushes to main and pull requests.
-- Unit and integration tests cover input formats, 14 active model loads, orientation, invalid payloads, API authorization, monitor lifecycle and recording storage. See [local verification](docs/VERIFICATION.md).
-- SHA-256 integrity checks cover all 39 checkpoint assets; the three model manifests are validated for reference integrity.
-- [Versioning and release gates](docs/VERSIONING.md): software releases use semantic versioning; experiment IDs (V1–V22) are immutable historical IDs, not software release versions.
-- [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md).
+`python demo/demo.py` prints per-model accuracy on the labelled windows and the first windows of the prediction table:
 
-## History and attribution
-This repository consolidates recovered project snapshots, not an exact chronological Git history. Older experiments are kept in their original source form wherever available; the original notebook and app were developed by the project team. The additional archives restore standalone V7–V9 and V13–V14 training scripts and results, including the V7/V9 run checkpoints; see the archive recovery manifest. V10/V12 have previous UCI validation results but no recovered standalone training source in these archives; V11/V15/V16 are not independently reconstructed. Some earlier training caches are represented by run metadata rather than every intermediate checkpoint. Per-window real-phone predictions are excluded alongside raw recordings. Do not infer undocumented experiments or claim backdated commits. Final model choice requires more independently recorded data. 
+```
+CNN   45 labelled windows: accuracy 0.644, Macro-F1 0.491
+LSTM  45 labelled windows: accuracy 0.667, Macro-F1 0.513
+wrote results/demo_predictions.csv (45 windows)
+ window  t_start_s  t_end_s     true pred_cnn  conf_cnn pred_lstm  conf_lstm
+      0       0.01     2.57 STANDING STANDING    0.9230  STANDING     0.9423
+```
+
+and creates `results/demo_predictions.csv`, `results/demo_timeline_cnn.png` and `results/demo_timeline_lstm.png`.
+The sample recording is **synthetic** (a generated standing / walking / laying sequence). Both models classify
+STANDING and LAYING correctly; the synthetic WALKING segment is mostly predicted as WALKING_UPSTAIRS, so the
+low Macro-F1 above reflects the crude synthetic walking signal, not the models' accuracy on real data. Real-phone
+results are in [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md).
+
+## Pre-trained models
+
+The trained weights are small (< 0.5 MB each) and are stored in this repository:
+
+| Model | Link | Parameters |
+|---|---|---|
+| CNN (3 dilated residual blocks, kernel 7) | [checkpoints/CNN-100k_seed0.pt](https://github.com/Brendalin1005/HAR-Activity-Recognition/raw/main/checkpoints/CNN-100k_seed0.pt) | 99,702 |
+| LSTM (2 layers, hidden 89, mean pooling) | [checkpoints/LSTM-100k_seed0.pt](https://github.com/Brendalin1005/HAR-Activity-Recognition/raw/main/checkpoints/LSTM-100k_seed0.pt) | 100,220 |
+
+Folder: https://github.com/Brendalin1005/HAR-Activity-Recognition/tree/main/checkpoints. A clone already contains
+them, so the demo works out of the box. Format: PyTorch `state_dict`; load as in `src/model.py:load_pretrained`.
+The checkpoint folder is also served by the dashboard (`hf_space/assets/`, SHA-256 in `SHA256SUMS`).
+
+## Reproducibility
+
+- **Hyperparameters and training setup:** everything is in [`src/config.py`](src/config.py): AdamW, lr 2e-3, weight
+  decay 1e-4, batch 256, label smoothing 0.05, gradient clipping 1.0, ReduceLROnPlateau on validation Macro-F1
+  (factor 0.5, patience 8), early stopping (patience 25, max 150 epochs, best weights restored).
+  One recipe is shared by every deep model; no per-model tuning.
+- **Parameter matching:** CNN and LSTM widths are solved by bisection to ~100k trainable parameters (±5%);
+  `python src/main.py info` prints them (CNN width 67 = 99,702; LSTM hidden 89 = 100,220).
+- **Splits:** subject-wise, fixed (seed 42): 17 train / 4 validation / 9 test subjects. Windows overlap by 50%, so a
+  window-level split would leak. Normalization statistics come from the 17 training subjects only.
+- **Seeds:** model selection used seed 0, top configs 3 seeds, final models up to 5 seeds (`SEED_BASE`, notebook Section 1.3).
+- **Model selection** used validation Macro-F1 only; the test set was evaluated once.
+- The notebook, `outputs/results/` and `docs/` hold the full grids, ablations and latency measurements.
+
+## Acknowledgments
+
+- **UCI HAR dataset:** Anguita, Ghio, Oneto, Parra, Reyes-Ortiz, *A Public Domain Dataset for Human Activity
+  Recognition Using Smartphones*, ESANN 2013. https://doi.org/10.24432/C54S4K
+- PyTorch, NumPy, SciPy, pandas, matplotlib; Gradio for the dashboard.
+- Phone recording apps used for data collection: Sensor Logger and phyphox (formats supported by the dashboard).
+- Course: EE P 596, University of Washington.

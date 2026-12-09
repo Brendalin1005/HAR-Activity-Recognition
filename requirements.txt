@@ -1,0 +1,9 @@
+# Core dependencies for src/ and demo/ (Python 3.11-3.13).
+# CPU-only PyTorch is enough: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+# Optional, only for tests:  pip install pytest
+# Optional, only for the Gradio dashboard in hf_space/: pip install -r hf_space/requirements.txt

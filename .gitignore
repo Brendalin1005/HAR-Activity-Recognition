@@ -14,5 +14,10 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .DS_Store
-data/
+data/*
+!data/README.md
 *.zip
+# Local training outputs written by src/main.py train (keep the shipped checkpoints and demo results)
+checkpoints/*_quick.pt
+checkpoints/*_seed[1-9].pt
+results/*_quick*
