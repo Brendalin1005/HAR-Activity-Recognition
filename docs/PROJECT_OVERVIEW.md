@@ -4,7 +4,7 @@ Research preview v0.1.0 · Deep learning course project · Python / PyTorch / Gr
 
 ![Maturity](https://img.shields.io/badge/status-research%20preview-orange) ![Release](https://img.shields.io/badge/version-0.1.0-blue)
 
-[Architecture](ARCHITECTURE.md) · [Experiment registry](EXPERIMENTS.md) · [Data & evaluation](DATA_AND_EVALUATION.md) · [Changelog](../CHANGELOG.md) · [Candidate model card](MODEL_CARD.md)
+[Experiment registry](EXPERIMENTS.md) · [Data & evaluation](DATA_AND_EVALUATION.md) · [Security and privacy](../SECURITY.md)
 
 This project compares parameter-matched 1D dilated CNNs and recurrent models (LSTM, plus SVM and other baselines) for six activities from smartphone inertial sensors. It then investigates domain shift between UCI HAR and real phone recordings, input feature ablation, rotation augmentation and mixed-domain training.
 
@@ -90,13 +90,13 @@ New CNN variants use three seeds and approximately 10k parameters. Original V1 c
 ## Data and reproducibility
 UCI HAR: https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones . Follow the original notebook to obtain the dataset. UCI subject split: 17 training, 4 validation and 9 official test. The December 3 phone data uses session-disjoint train/validation/development-test splits from one person; see experiment READMEs. The official UCI test and earlier phone test have already been inspected and should be treated as development benchmarks when comparing new variants. Reproduce phone experiments with the authorized data export (not included in Git). See the experiment-specific READMEs. The raw accelerometer and gyro recordings and raw uploads are deliberately excluded for privacy.
 
-## Engineering quality and release policy
+## Engineering quality
 
 - GitHub Actions: [CI workflow](../.github/workflows/ci.yml) runs asset checks and the CPU software tests on pushes to main and pull requests.
-- Unit and integration tests cover input formats, 14 active model loads, orientation, invalid payloads, API authorization, monitor lifecycle and recording storage. See [local verification](VERIFICATION.md).
+- Unit and integration tests cover input formats, 14 active model loads, orientation, invalid payloads, API authorization, monitor lifecycle and recording storage.
 - SHA-256 integrity checks cover all 39 checkpoint assets; the three model manifests are validated for reference integrity.
-- [Versioning and release gates](VERSIONING.md): software releases use semantic versioning; experiment IDs (V1–V22) are immutable historical IDs, not software release versions.
-- [Contributing](../CONTRIBUTING.md) · [Security and privacy](../SECURITY.md).
+- Experiment IDs (V1–V22) are immutable historical IDs; see [experiment registry](EXPERIMENTS.md).
+- [Security and privacy](../SECURITY.md).
 
 ## History and attribution
 This repository consolidates recovered project snapshots, not an exact chronological Git history. Older experiments are kept in their original source form wherever available; the original notebook and app were developed by the project team. The additional archives restore standalone V7–V9 and V13–V14 training scripts and results, including the V7/V9 run checkpoints; see the archive recovery manifest. V10/V12 have previous UCI validation results but no recovered standalone training source in these archives; V11/V15/V16 are not independently reconstructed. Some earlier training caches are represented by run metadata rather than every intermediate checkpoint. Per-window real-phone predictions are excluded alongside raw recordings. Do not infer undocumented experiments or claim backdated commits. Final model choice requires more independently recorded data. 

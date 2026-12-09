@@ -39,7 +39,7 @@ the first full run. See [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) and
 ├── hf_space/          # Gradio dashboard and phone-browser recorder (see START_APP.md)
 ├── outputs/           # results, figures and exported models of the notebook run
 ├── experiments/       # later experiments (V5 to V22), recovered sources, result archives
-└── docs/              # architecture, data and evaluation, experiment registry, model card
+└── docs/              # project overview and results, data and evaluation rules, experiment registry
 ```
 
 `src/` is the small entry point for running and retraining the models. The notebook and `experiments/` hold the
