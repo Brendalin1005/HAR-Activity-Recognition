@@ -1,6 +1,6 @@
 """HAR core: models, UCI-style preprocessing and prediction (no Gradio).
 
-The blocks marked "VERBATIM" are copied unchanged from har_project.ipynb so that
+The blocks marked "VERBATIM" are copied unchanged from research/har_project.ipynb so that
 preprocessing matches training exactly:
   Section 1.3 constants, Section 4 normalize, Section 5.1 DilatedResCNN / RNNClassifier,
   Section 14.1 PHONE_FORMATS ... suggest_axis_mapping, Section 14.2 make_synthetic_recording, labels_at,

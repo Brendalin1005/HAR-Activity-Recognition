@@ -1,6 +1,6 @@
-"""Draw docs/architecture.png, the architecture figure used in the README.
+"""Draw research/docs/architecture.png, the architecture figure used in the README.
 
-    python scripts/draw_architecture.py
+    python research/scripts/draw_architecture.py
 """
 from pathlib import Path
 
