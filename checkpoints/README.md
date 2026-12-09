@@ -9,7 +9,7 @@ Pre-trained weights, saved as a `state_dict` (load with `torch.load(..., weights
 
 `manifest.json` has the model widths, parameter counts and the per-channel normalization statistics that inference
 needs. The statistics come from the 17 training subjects only. The dashboard serves the same files from
-`hf_space/assets/`, with checksums in `hf_space/assets/SHA256SUMS`.
+`demo/hf_space/assets/`, with checksums in `demo/hf_space/assets/SHA256SUMS`.
 
 Download: https://github.com/Brendalin1005/HAR-Activity-Recognition/tree/main/checkpoints. Each file is under
 0.5 MB, so they live in the repository and a clone already has them.

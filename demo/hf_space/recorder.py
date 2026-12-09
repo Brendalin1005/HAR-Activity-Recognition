@@ -53,7 +53,7 @@ except ImportError:                    # pragma: no cover
 HERE = Path(__file__).resolve().parent
 PAGE = HERE / "recorder.html"
 DASHBOARD = HERE / "dashboard.html"
-DEFAULT_OWN_DATA = HERE.parent / "own_data"
+DEFAULT_OWN_DATA = HERE.parents[1] / "own_data"   # <repo root>/own_data (git-ignored)
 TOKEN_FILE = Path.home() / ".config" / "har-app" / "record_token"
 MAX_BODY = 20 * 1024 * 1024
 MAX_SAMPLES = 1_000_000

@@ -1,8 +1,8 @@
 # Start the data-collection app (guide for a coding agent)
 
 Goal: run the HAR app on this computer so a phone can record activities through a browser link, and the person
-can watch each recording on a live dashboard. The app lives in `hf_space/`; it runs the models in
-`hf_space/assets/` on every recording and saves the recordings in `own_data/`.
+can watch each recording on a live dashboard. The app lives in `demo/hf_space/`; it runs the models in
+`demo/hf_space/assets/` on every recording and saves the recordings in `own_data/`.
 
 Do the steps in order. Each step ends with a check; continue only when it passes.
 
@@ -11,18 +11,18 @@ Do the steps in order. Each step ends with a check; continue only when it passes
 Python 3.11–3.13. From the project root:
 
 ```bash
-cd hf_space
+cd demo/hf_space
 python3 -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements-test.txt
 ```
 
 Done when `python -c "import torch, gradio, har_core; print(len(har_core.MODEL_NAMES), 'models')"` prints
-`14 models` (run inside `hf_space/`).
+`14 models` (run inside `demo/hf_space/`).
 
 ## 2. Tests
 
 ```bash
-python ../scripts/verify_assets.py
+python ../../scripts/verify_assets.py
 python -m pytest -q -rs tests
 ```
 
@@ -36,7 +36,7 @@ A phone browser only gives motion-sensor access over HTTPS, so the app must run 
 for a username and password (never invent one and never write it into a file in the project), then start:
 
 ```bash
-cd hf_space
+cd demo/hf_space
 HAR_SHARE=1 HAR_USER=<user> HAR_PASS=<password> PYTHONUNBUFFERED=1 python app.py > app.log 2>&1 &
 ```
 
@@ -62,7 +62,7 @@ Tell them:
   and stored in `~/.config/har-app/record_token`; delete that file and restart to get a new one.
 - The computer must stay awake and the app running. On macOS keep it awake with `caffeinate -dims &`.
   The share link changes on every restart and lasts at most about a week (Gradio, best effort), so send the new link after a restart.
-- How to record: section "Quick guide: collecting data" in `hf_space/README.md` (phone tight at the front of
+- How to record: section "Quick guide: collecting data" in `demo/hf_space/README.md` (phone tight at the front of
   the waist, voice-guided plan, screen stays on).
 
 Done when the person has opened the recorder on the phone and the dashboard shows the session as live.
@@ -74,8 +74,8 @@ Each recording is a folder `own_data/<YYYYmmdd-HHMMSS>_<name>/` (`acc.csv`, `gyr
 is git-ignored. To score models on recordings:
 
 ```bash
-cd hf_space
-python evaluate_real_data.py ../own_data --recs <id1> <id2> --out results.csv
+cd demo/hf_space
+python evaluate_real_data.py ../../own_data --recs <id1> <id2> --out results.csv
 ```
 
 Treat recordings whose `meta.json` / dashboard show orientation-drift, sitting-tilt or knocking warnings as

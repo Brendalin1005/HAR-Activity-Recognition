@@ -51,6 +51,6 @@ def test_demo_end_to_end_matches_app_pipeline(tmp_path):
 
 
 def test_checkpoints_match_app_assets():
-    """checkpoints/ is a copy of the models the dashboard serves (hf_space/assets/)."""
+    """checkpoints/ is a copy of the models the dashboard serves (demo/hf_space/assets/)."""
     for f in C.CHECKPOINTS.values():
-        assert (C.CHECKPOINT_DIR / f).read_bytes() == (ROOT / "hf_space" / "assets" / f).read_bytes()
+        assert (C.CHECKPOINT_DIR / f).read_bytes() == (ROOT / "demo/hf_space" / "assets" / f).read_bytes()

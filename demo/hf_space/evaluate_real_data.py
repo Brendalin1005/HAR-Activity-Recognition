@@ -7,9 +7,9 @@ Each window gets the label of the activity at its centre; get-ready gaps between
 and skipped.
 
 Usage (from hf_space/):
-    python evaluate_real_data.py ../own_data                       # every model in assets/manifest.json (seed 0)
-    python evaluate_real_data.py ../own_data --bundle path/to/HAR_final_bundle   # + all seeds of the locked models
-    python evaluate_real_data.py ../own_data --recs 145053 153410 154138 --out results.csv
+    python evaluate_real_data.py ../../own_data                    # every model in assets/manifest.json (seed 0)
+    python evaluate_real_data.py ../../own_data --bundle path/to/HAR_final_bundle   # + all seeds of the locked models
+    python evaluate_real_data.py ../../own_data --recs 145053 153410 154138 --out results.csv
 """
 import argparse
 import json

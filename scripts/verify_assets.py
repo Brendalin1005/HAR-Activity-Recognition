@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-ASSETS = Path(__file__).resolve().parents[1] / "hf_space" / "assets"
+ASSETS = Path(__file__).resolve().parents[1] / "demo/hf_space" / "assets"
 LOCK = ASSETS / "SHA256SUMS"
 CHANNELS = [f"{group}_{axis}" for group in ("body_acc", "body_gyro", "total_acc") for axis in "xyz"]
 ACTIVITIES = ["WALKING", "WALKING_UPSTAIRS", "WALKING_DOWNSTAIRS", "SITTING", "STANDING", "LAYING"]

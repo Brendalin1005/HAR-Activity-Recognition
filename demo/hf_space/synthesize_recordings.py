@@ -1,6 +1,6 @@
 """Make synthetic recordings that resemble real phone recordings (for stress tests, never as real data).
 
-Usage: python synthesize_recordings.py ../own_data --recs 131529 132558 --out ../own_data_synthetic [--seed 0]
+Usage: python synthesize_recordings.py ../../own_data --recs 131529 132558 --out ../../own_data_synthetic [--seed 0]
 
 Each output is built from one real recording, segment by segment (labelled blocks and get-ready gaps):
   - split acc into gravity (0.3 Hz low-pass) and body acc;

@@ -6,4 +6,4 @@ pandas>=2.0
 scipy>=1.10
 matplotlib>=3.7
 # Optional, only for tests:  pip install pytest
-# Optional, only for the Gradio dashboard in hf_space/: pip install -r hf_space/requirements.txt
+# Optional, only for the Gradio dashboard in demo/hf_space/: pip install -r demo/hf_space/requirements.txt
