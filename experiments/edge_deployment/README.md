@@ -17,7 +17,7 @@ The dashboard currently runs every model on a laptop server. A real activity tra
 
 ## Scope and rules
 
-- **Read-only with respect to the project.** Checkpoints are loaded exactly as the app loads them (`har_core.get_model`, strict). No retraining; `hf_space/`, the manifests and all historical metrics are unchanged.
+- **Read-only with respect to the project.** Checkpoints are loaded exactly as the app loads them (`har_core.get_model`, strict). No retraining; `demo/hf_space/`, the manifests and all historical metrics are unchanged.
 - **The deployed graph takes raw 9 × 128 windows.** For the V1 baselines, UCI normalization is folded into the exported graph; the V18/V21/V22 PhoneCNN wrappers already take raw windows.
 - **Default input is synthetic** (`har_core.make_synthetic_recording`, three seeds, all six activities), so no personal data is needed. Synthetic signals are simplistic: use the *agreement* columns, not accuracy, to judge quantization.
 - **Optional real data:** `--recording DIR` accepts authorized team exports in the `generic` format. Raw recordings are never committed; only the aggregate CSV is written.

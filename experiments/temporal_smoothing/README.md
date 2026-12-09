@@ -4,7 +4,7 @@
 
 **Answer (short):** causal smoothing over the last 3 windows (~2.6 s) cuts on-screen label changes by about 25–45% on every model and dataset, with accuracy within about ±1 point for the V22 models. It cannot fix a model that is consistently wrong (V1 on Dec 3 walking), and it adds about 2.6 s of lag after each activity change.
 
-No retraining, no change to `hf_space/`, the manifests or any historical metric. Results are aggregate only.
+No retraining, no change to `demo/hf_space/`, the manifests or any historical metric. Results are aggregate only.
 
 ## Method
 

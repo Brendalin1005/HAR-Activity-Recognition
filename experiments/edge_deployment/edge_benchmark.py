@@ -1,6 +1,6 @@
 """Edge-deployment study: can the active HAR models run on a phone or small device?
 
-For every model in hf_space/assets/manifest.json (the 14 active dashboard models) this script:
+For every model in demo/hf_space/assets/manifest.json (the 14 active dashboard models) this script:
   1. loads the checkpoint exactly as the app does (har_core.get_model, strict loading);
   2. wraps it so the deployed graph takes RAW 9x128 windows (UCI normalization is folded in
      for the V1 baselines; the V18/V21/V22 PhoneCNN wrappers already take raw windows);
@@ -9,7 +9,7 @@ For every model in hf_space/assets/manifest.json (the 14 active dashboard models
   5. reports parameters, file size, batch-1 single-thread CPU latency, and how often the
      ONNX FP32 / INT8 models agree with the original PyTorch prediction.
 
-It only READS existing checkpoints. It does not retrain, does not change hf_space/, the
+It only READS existing checkpoints. It does not retrain, does not change demo/hf_space/, the
 manifests, or any historical metric. All outputs go to experiments/edge_deployment/results/.
 
 Input windows
@@ -40,7 +40,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "hf_space"))
+APP = next(p for p in (ROOT / "demo" / "hf_space", ROOT / "hf_space") if p.exists())   # app moved to demo/ in Dec 2026
+sys.path.insert(0, str(APP))
 
 import torch  # noqa: E402
 from torch import nn  # noqa: E402
@@ -102,7 +103,7 @@ def windows_from_dir(d: Path):
     if meta:   # synthetic recording written by har_core.make_synthetic_recording (carries perm/sign)
         rec = h.load_phone_recording(d, "generic")
         W, centers = h.preprocess_recording(rec, tuple(meta.get("perm", (0, 1, 2))), tuple(meta.get("sign", (1, 1, 1))))
-    else:      # team export: same loading call as hf_space/evaluate_real_data.py
+    else:      # team export: same loading call as demo/hf_space/evaluate_real_data.py
         files = [str(d / f) for f in ("acc.csv", "gyro.csv", "labels.csv") if (d / f).exists()]
         rec, _ = h.load_recording(h.collect_files(files), "generic", "android")
         W, centers = h.preprocess_recording(rec)

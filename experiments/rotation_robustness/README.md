@@ -13,7 +13,7 @@ rotation-robust, then Rotation (V22 test at 90°: macro-F1 65.4% vs 54.1%).
 **Method.** Official UCI HAR test partition (2,947 windows, 9 unseen subjects). Every window is rotated in
 software by a fixed angle about a random axis; the same 3×3 rotation is applied to body acceleration, gyroscope
 and total acceleration (a rigid phone rotation). 3 random draws per angle (fixed seeds). Frozen checkpoints from
-`hf_space/assets`, loaded as the dashboard loads them. V22 values are the mean of 3 seeds; the band in the chart
+`demo/hf_space/assets`, loaded as the dashboard loads them. V22 values are the mean of 3 seeds; the band in the chart
 spans min to max over seeds and draws.
 
 ![Accuracy vs rotation](results/rotation_robustness.png)

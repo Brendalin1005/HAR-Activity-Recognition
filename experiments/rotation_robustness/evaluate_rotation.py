@@ -23,7 +23,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "hf_space"))
+APP = next(p for p in (ROOT / "demo" / "hf_space", ROOT / "hf_space") if p.exists())   # app moved to demo/ in Dec 2026
+sys.path.insert(0, str(APP))
 import har_core as h  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"

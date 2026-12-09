@@ -31,7 +31,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "hf_space"))
+APP = next(p for p in (ROOT / "demo" / "hf_space", ROOT / "hf_space") if p.exists())   # app moved to demo/ in Dec 2026
+sys.path.insert(0, str(APP))
 import har_core as h  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"
@@ -41,7 +42,7 @@ MODELS = ["CNN-100k"] + [f"V22-Mixed-{c}-CNN-s{s}" for c in ("Rotation", "Hybrid
 
 def load(d: Path):
     rec, _ = h.load_recording(h.collect_files([str(d / f) for f in ("acc.csv", "gyro.csv", "labels.csv")]),
-                              "generic", "android")                   # same call as hf_space/evaluate_real_data.py
+                              "generic", "android")                   # same call as demo/hf_space/evaluate_real_data.py
     x, c = h.preprocess_recording(rec)
     return x, h.labels_at(h.parse_labels(pd.read_csv(d / "labels.csv")), c)
 
