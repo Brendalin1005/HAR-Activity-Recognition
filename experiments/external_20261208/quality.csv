@@ -1,0 +1,5 @@
+placement,task,total_windows,center_labeled,strict_no_calibration,warning_count
+waist,nonstairs,179,115,89,0
+waist,stairs,70,62,45,2
+pocket,nonstairs,133,116,93,2
+pocket,stairs,70,62,45,2

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="Macro F1 by model and phone placement">
+<rect width="960" height="480" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172033">
+<text x="32" y="38" font-size="25" font-weight="bold">Real-phone placement robustness</text>
+<text x="32" y="62" font-size="14">Dec 8 · strict windows, calibration excluded · mean over available seeds</text>
+<rect x="660" y="24" width="14" height="14" fill="#2563eb"/><text x="681" y="36" font-size="13">Waist</text><rect x="765" y="24" width="14" height="14" fill="#d97706"/><text x="786" y="36" font-size="13">Pocket</text>
+<line x1="177.0" y1="89" x2="177.0" y2="428" stroke="#dbe2ea"/><text x="177.0" y="447" text-anchor="middle" font-size="13">0%</text>
+<line x1="352.0" y1="89" x2="352.0" y2="428" stroke="#dbe2ea"/><text x="352.0" y="447" text-anchor="middle" font-size="13">25%</text>
+<line x1="527.0" y1="89" x2="527.0" y2="428" stroke="#dbe2ea"/><text x="527.0" y="447" text-anchor="middle" font-size="13">50%</text>
+<line x1="702.0" y1="89" x2="702.0" y2="428" stroke="#dbe2ea"/><text x="702.0" y="447" text-anchor="middle" font-size="13">75%</text>
+<line x1="877.0" y1="89" x2="877.0" y2="428" stroke="#dbe2ea"/><text x="877.0" y="447" text-anchor="middle" font-size="13">100%</text>
+<text x="32" y="121" font-size="14" font-weight="bold">V1 CNN</text>
+<rect x="177" y="100" width="425.48" height="16" rx="2" fill="#2563eb"/><text x="609.48" y="113" font-size="13">60.8%</text>
+<rect x="177" y="119" width="250.62" height="16" rx="2" fill="#d97706"/><text x="434.62" y="132" font-size="13">35.8%</text>
+<text x="32" y="175" font-size="14" font-weight="bold">V1 LSTM</text>
+<rect x="177" y="154" width="485.43" height="16" rx="2" fill="#2563eb"/><text x="669.43" y="167" font-size="13">69.3%</text>
+<rect x="177" y="173" width="193.21" height="16" rx="2" fill="#d97706"/><text x="377.21" y="186" font-size="13">27.6%</text>
+<text x="32" y="229" font-size="14" font-weight="bold">V18 CNN</text>
+<rect x="177" y="208" width="515.80" height="16" rx="2" fill="#2563eb"/><text x="699.80" y="221" font-size="13">73.7%</text>
+<rect x="177" y="227" width="395.94" height="16" rx="2" fill="#d97706"/><text x="579.94" y="240" font-size="13">56.6%</text>
+<text x="32" y="283" font-size="14" font-weight="bold">V21 Hybrid</text>
+<rect x="177" y="262" width="436.49" height="16" rx="2" fill="#2563eb"/><text x="620.49" y="275" font-size="13">62.4%</text>
+<rect x="177" y="281" width="260.55" height="16" rx="2" fill="#d97706"/><text x="444.55" y="294" font-size="13">37.2%</text>
+<text x="32" y="337" font-size="14" font-weight="bold">V22 Rotation</text>
+<rect x="177" y="316" width="597.10" height="16" rx="2" fill="#2563eb"/><text x="781.10" y="329" font-size="13">85.3%</text>
+<rect x="177" y="335" width="448.64" height="16" rx="2" fill="#d97706"/><text x="632.64" y="348" font-size="13">64.1%</text>
+<text x="32" y="391" font-size="14" font-weight="bold">V22 Hybrid</text>
+<rect x="177" y="370" width="561.89" height="16" rx="2" fill="#2563eb"/><text x="745.89" y="383" font-size="13">80.3%</text>
+<rect x="177" y="389" width="488.27" height="16" rx="2" fill="#d97706"/><text x="672.27" y="402" font-size="13">69.8%</text>
+<text x="32" y="470" font-size="12" fill="#526174">Four recordings from one participant; both stairs recordings and pocket nonstairs had quality warnings.</text></g></svg>
