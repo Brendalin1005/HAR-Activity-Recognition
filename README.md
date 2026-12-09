@@ -107,7 +107,7 @@ few minutes on a GPU and longer on a CPU.
 
 `pip install pytest && python -m pytest -q tests` runs the tests for `src/`. `python -m pytest -q hf_space/tests`
 runs the dashboard tests. The full experiment is `har_project.ipynb`, which takes about 20 minutes on a Colab L4 or
-T4 (see `TEAM_HANDOFF.md`).
+T4 (see `AGENTS.md` for the rules to keep).
 
 ## Expected output
 

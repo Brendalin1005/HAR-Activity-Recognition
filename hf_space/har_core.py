@@ -283,7 +283,7 @@ def _builder(e: dict):
         b = a["encoder"]
         return lambda: om.PairRefit(RNNClassifier(e["width"], b["cell"], b["num_layers"], b.get("bidirectional", False),
                                                   b["pooling"], b.get("dropout", 0.0)), e["width"], a["mode"])
-    raise ValueError(f"unknown model family {e['family']!r}: add its class to har_core.py (see TEAM_HANDOFF.md)")
+    raise ValueError(f"unknown model family {e['family']!r}: add its class to har_core.py (see AGENTS.md, Gotchas)")
 
 for _e in MANIFEST["models"]:
     if _e.get("window", WIN) != WIN:
