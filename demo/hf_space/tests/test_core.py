@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import har_core as h  # noqa: E402
 
-PROJECT = HERE.parent.parent
+PROJECT = HERE.parents[2]
 CACHE = PROJECT / "data" / "uci_har_cache.npz"
 SPLITS = PROJECT / "colab_runs" / "full" / "outputs" / "results" / "splits.json"
 ROT = dict(perm=(2, 0, 1), sign=(-1, 1, -1))

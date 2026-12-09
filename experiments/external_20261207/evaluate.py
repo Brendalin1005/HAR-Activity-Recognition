@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import torch
 from sklearn.metrics import f1_score, confusion_matrix
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'hf_space'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'demo' / 'hf_space'))
 import har_core as h
 
 def main():

@@ -67,7 +67,7 @@ box(PX, 3.2, "Recorder page", ["records motion sensors", "voice-guided plan", "r
 box(PX, 1.25, "Result page", ["per-activity results", "shown on the phone", "recorder.html"], PURPLE)
 
 # ======================================================== computer region (bottom right)
-region(3.9, 0.4, W - 4.15, 6.1, "COMPUTER", "python hf_space/app.py", GREEN, "#EAF6EE", title_y=5.0)
+region(3.9, 0.4, W - 4.15, 6.1, "COMPUTER", "python demo/hf_space/app.py", GREEN, "#EAF6EE", title_y=5.0)
 C = [5.9, 8.75, 11.6, 14.45]
 MAIN, TOP, BOT = 3.2, 5.2, 1.25
 box(C[0], MAIN, "Server", ["validate the upload", "axis calibration", "recorder.py"], GREEN)

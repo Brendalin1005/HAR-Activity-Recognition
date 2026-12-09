@@ -14,7 +14,7 @@ The repo contains:
 - The parameter-matched comparison. A width solver sizes the CNN and the LSTM to the same budget, the split is by
   subject (17 train, 4 validation, 9 test), and every deep model uses one training recipe.
 - Later experiments: input-channel ablation, rotation augmentation, and mixed UCI and phone training.
-- A phone recorder and Gradio dashboard (`hf_space/`) for trying the models on real phone recordings.
+- A phone recorder and Gradio dashboard (`demo/hf_space/`) for trying the models on real phone recordings.
 
 The selected models score 0.938 (CNN) and 0.922 (LSTM) validation Macro-F1, and 0.920 and 0.900 on the test set in
 the first full run. See [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) and
@@ -32,11 +32,14 @@ the first full run. See [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) and
 │   └── config.py      # hyperparameters, paths, constants
 ├── data/              # placeholder; UCI HAR is downloaded here by `main.py train`
 ├── checkpoints/       # pre-trained CNN and LSTM weights and manifest.json
-├── demo/              # demo.py and a sample phone recording
+├── demo/
+│   ├── demo.py            # command-line demo: pre-trained models on a sample recording
+│   ├── sample_recording/  # acc.csv, gyro.csv, labels.csv
+│   ├── hf_space/          # web demo: phone recorder and live dashboard (Gradio)
+│   └── START_APP.md       # how to start the web demo
 ├── results/           # demo output (committed) and training output
 ├── tests/             # pytest tests for src/ and the demo
 ├── har_project.ipynb  # the full experiment: grids, ablations, test evaluation, latency
-├── hf_space/          # Gradio dashboard and phone-browser recorder (see START_APP.md)
 ├── outputs/           # results, figures and exported models of the notebook run
 ├── experiments/       # later experiments (V5 to V22), recovered sources, result archives
 └── docs/              # project overview and results, data and evaluation rules, experiment registry
@@ -54,7 +57,7 @@ The code has three parts (training, the demo, and the phone dashboard) that shar
 
 - `har_project.ipynb` is where models are chosen and the sealed test set is evaluated once. It exports the deployed models.
 - `src/` retrains and runs those models without the notebook. Its `train` command never reads the test subjects.
-- `hf_space/` runs on a computer. The phone only records the motion sensors in a browser page and shows the result. The server on the computer preprocesses the upload, runs the 14 deployed models and sends the result back to the phone and to the live dashboard.
+- `demo/hf_space/` runs on a computer. The phone only records the motion sensors in a browser page and shows the result. The server on the computer preprocesses the upload, runs the 14 deployed models and sends the result back to the phone and to the live dashboard.
 - `demo/demo.py` runs the same preprocessing and models on the sample recording and writes files to `results/`.
 
 ## Setup
@@ -88,7 +91,7 @@ It needs no dataset and no GPU, and finishes in a few seconds. The script loads 
 A recording folder needs `acc.csv` (accelerometer including gravity, in m/s²) and `gyro.csv` (deg/s), both with
 columns `t,x,y,z` and `t` in seconds. The phone must be oriented like the UCI phone. `labels.csv`
 (`start_s,end_s,activity`) is optional. For other orientations and for Sensor Logger or phyphox exports, use the
-dashboard in `hf_space/`, which calibrates the axes (see [START_APP.md](START_APP.md)).
+dashboard in `demo/hf_space/`, which calibrates the axes (see [demo/START_APP.md](demo/START_APP.md)).
 
 ### Training
 
@@ -105,7 +108,7 @@ few minutes on a GPU and longer on a CPU.
 
 ### Tests and the full experiment
 
-`pip install pytest && python -m pytest -q tests` runs the tests for `src/`. `python -m pytest -q hf_space/tests`
+`pip install pytest && python -m pytest -q tests` runs the tests for `src/`. `python -m pytest -q demo/hf_space/tests`
 runs the dashboard tests. The full experiment is `har_project.ipynb`, which takes about 20 minutes on a Colab L4 or
 T4 (see `AGENTS.md` for the rules to keep).
 
@@ -145,7 +148,7 @@ Each weight file is under 0.5 MB, so the files are stored in the repository.
 
 The whole folder is at https://github.com/Brendalin1005/HAR-Activity-Recognition/tree/main/checkpoints. A clone
 already has the files, so the demo runs right after setup. They are PyTorch `state_dict` files; `load_pretrained`
-in `src/model.py` shows how to load them. The dashboard serves the same files from `hf_space/assets/`, with SHA-256
+in `src/model.py` shows how to load them. The dashboard serves the same files from `demo/hf_space/assets/`, with SHA-256
 checksums in `SHA256SUMS`.
 
 ## Reproducibility
