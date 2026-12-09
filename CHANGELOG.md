@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — Research preview
+## 0.1.0: research preview
 
 First versioned software snapshot; not a production deployment.
 

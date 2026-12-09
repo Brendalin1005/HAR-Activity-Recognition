@@ -1,6 +1,6 @@
 # Human Activity Recognition (HAR)
 
-**Research preview v0.1.0** · Deep learning course project · Python / PyTorch / Gradio
+Research preview v0.1.0 · Deep learning course project · Python / PyTorch / Gradio
 
 ![Maturity](https://img.shields.io/badge/status-research%20preview-orange) ![Release](https://img.shields.io/badge/version-0.1.0-blue)
 

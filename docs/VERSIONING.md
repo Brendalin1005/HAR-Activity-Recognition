@@ -11,7 +11,7 @@ Never rename old experiment IDs or checkpoint filenames: reports, manifests and 
 
 - `v0.1.0`: first versioned research preview.
 - `v0.x.y`: pre-1.0 development; minor increments for planned features or contract changes and patch increments for compatible fixes. Update VERSION and CHANGELOG before release.
-- `v1.0.0-rc.1`: optional release candidate after the team freezes a deployment configuration; this is a *planned* milestone, not a current release.
+- `v1.0.0-rc.1`: optional release candidate after the team freezes a deployment configuration; this is a planned milestone, not a current release.
 - `v1.0.0`: first team-approved stable release, after release gates pass.
 
 Use descriptive commit messages, e.g. `test: verify all checkpoint hashes`, `docs: record phone evaluation protocol` or `feat: add independent session scoring`. Keep development on a feature branch, open a pull request and review test results before merging into main. Do not rewrite historical commits or claim a historical timestamp that cannot be verified.

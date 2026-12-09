@@ -9,4 +9,4 @@ This is a private course research prototype, not a production service or clinica
 - Only load trusted model checkpoints from the verified repository; do not load untrusted pickle-based weights.
 - Report potential vulnerabilities or accidentally exposed recordings privately to the project team. Do not post secrets or personal data in GitHub issues.
 
-Before public deployment, review per-user permissions, authorization for deletion, rate limiting, HTTPS configuration, retention and deletion policy, and dependency vulnerability management. No public production-readiness claim is made.
+Before public deployment, review per-user permissions, authorization for deletion, rate limiting, HTTPS configuration, retention and deletion policy, and dependency vulnerability management. The project does not claim to be ready for production.

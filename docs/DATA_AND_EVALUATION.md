@@ -10,7 +10,7 @@ Raw private sensor data and per-window phone prediction sequences are excluded f
 
 ## Evaluation rules
 
-1. Split **before** fitting normalization or augmentation. Use subject-wise UCI splits and session/participant grouping on phone data. Overlapping windows are not independent observations.
+1. Split before fitting normalization or augmentation. Use subject-wise UCI splits and session/participant grouping on phone data. Overlapping windows are not independent observations.
 2. Match parameter budgets and training effort when making architectural comparisons. The later approximately 10k phone/mixed variants cannot be interpreted as a controlled comparison with the original 100k baselines.
 3. Select on validation Macro-F1 and record all seeds; report accuracy, Macro-F1, class recall, confusion matrix and seed variability. Treat previously inspected tests as development benchmarks.
 4. Benchmark model-only latency separately from end-to-end preprocessing, window duration and upload. Specify hardware, thread count, precision, batch size and trial count.
