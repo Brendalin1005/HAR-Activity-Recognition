@@ -50,6 +50,7 @@ collect phone recordings with the recorder, run Section 14 on `own_data/`, write
 
 ## Layout
 
+- `src/` (`main.py`, `utils.py`, `model.py`, `config.py`), `demo/`, `checkpoints/`, `results/`, `data/`, `tests/`: course-submission structure (EE P 596 "Project Codebase"); see `README.md`. `src/model.py` duplicates the model classes of notebook Section 5.1 and `hf_space/har_core.py`: keep all three in sync, and refresh `checkpoints/` when the deployed `CNN-100k`/`LSTM-100k` change (`tests/test_src.py` checks they match `hf_space/assets/`).
 - `har_project.ipynb`: the single deliverable; all experiment code lives here. Sections 1–15; every
   code cell starts with `# @title N.M …` followed by a `# WHAT:` comment block.
 - `outputs/`: results of the latest full run (`results/`, `figures/`, `models/` = deployed models +

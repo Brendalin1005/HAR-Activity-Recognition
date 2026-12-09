@@ -1,4 +1,4 @@
-# Verification — v0.1.0
+# Verification of v0.1.0
 
 Local CPU verification of the current versioned snapshot:
 

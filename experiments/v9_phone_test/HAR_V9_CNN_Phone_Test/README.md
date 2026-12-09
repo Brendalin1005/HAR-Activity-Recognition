@@ -1,4 +1,4 @@
-# V9 CNN — independent phone evaluation package
+# V9 CNN: independent phone evaluation package
 
 ## What is included
 - V9-V6-CNN-A-s0 through s4: walking-only body-acceleration scaling (0.5–1.2x, preserving gyro and gravity). All five preselected seeds, same architecture and 100,614 parameters.

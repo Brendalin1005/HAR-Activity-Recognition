@@ -3,14 +3,14 @@
 The page (recorder.html) records W3C `devicemotion` events and POSTs them as JSON. This module
   1. validates the payload,
   2. converts it to the notebook's "generic" layout (acc.csv / gyro.csv: t,x,y,z in m/s² and deg/s,
-     labels.csv, meta.json) — see "Conventions" below,
+     labels.csv, meta.json), see "Conventions" below,
   3. runs the unchanged har_core.run_pipeline on those files (50 Hz resampling, unit conversion, proper-rotation
      axis calibration, UCI-style filtering, windowing, normalisation, prediction),
   4. stores everything in own_data/<YYYYmmdd-HHMMSS>_<name>/ so the notebook's Section 14.4 can read it.
 
 Conventions (sources in README.md, "Phone-browser recorder"):
   * Device frame (W3C DeviceOrientation and Motion spec): x right, y towards the top of the screen, z out of the
-    screen. accelerationIncludingGravity of a phone lying flat, screen up, is (0, 0, +9.8) in the spec — the same as
+    screen. accelerationIncludingGravity of a phone lying flat, screen up, is (0, 0, +9.8) in the spec, the same as
     Android's TYPE_ACCELEROMETER and UCI ("gravity reads +g upward").
   * rotationRate: in the spec, in WebKit (DeviceMotionClientIOS.mm / DeviceMotionData.h) and in Chromium
     (device_motion_event_pump.cc) alpha = rate about x, beta = about y, gamma = about z, in deg/s.

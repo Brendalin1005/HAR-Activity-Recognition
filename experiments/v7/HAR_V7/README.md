@@ -1,8 +1,8 @@
-# HAR V7 — Real-world robustness augmentation
+# HAR V7: real-world robustness augmentation
 
 ## Colab T4 / one automatic run
 
-Upload **HAR_V7_Training.zip** and your teammate's **HAR_real_data_v1.zip** to the Colab Files sidebar (not Drive), switch runtime to T4 GPU, and run this single cell:
+Upload HAR_V7_Training.zip and your teammate's HAR_real_data_v1.zip to the Colab Files sidebar (not Drive), switch runtime to T4 GPU, and run this single cell:
 
 ```python
 !unzip -oq /content/HAR_V7_Training.zip -d /content
@@ -28,7 +28,7 @@ python /content/HAR_V7/train_v7.py --smoke
 - Apply scaling uniformly 0.5–1.2x to body acceleration and gyro for all three motion classes, not just walking; keep gravity unchanged. Reconstruct total acceleration. Speed factor 0.85–1.15 with aligned linear interpolation and clipped endpoints (a window-level approximation, not physical simulation). Rotation uses one shared 3D rotation within +/-10 degrees for all three triads and all activities. Apply configured transforms to 65% of windows, leaving others unchanged. All transforms before normalization.
 - Selection: clean UCI validation and two fixed synthetic UCI validation shifts (light/slow and moderate/rotated). Score = half clean and half mean shifted macro F1. Guardrail: selected augmentation must lose no more than 1 percentage point clean F1 relative to matched E0 and improve composite score. Otherwise retain E0. Early stopping by composite score for every run including E0.
 - Default staged search: 7 recipes seed 0 for each architecture; top two augmentation recipes plus control run with seeds 1/2 (39 runs total). `--all-recipes` performs all 63 runs.
-- All three selected seeds evaluated after selection is written. Clean and all-seven phone subsets separately reported. Only one person, overlapping windows, existing data informed experiment design; these results are **exploratory**, not an untouched external test. A new person's recordings are needed for independent confirmation. No cherry-picking a seed based on these phone results. No repeated official UCI test evaluation.
+- All three selected seeds evaluated after selection is written. Clean and all-seven phone subsets separately reported. Only one person, overlapping windows, existing data informed experiment design; these results are exploratory, not an untouched external test. A new person's recordings are needed for independent confirmation. No cherry-picking a seed based on these phone results. No repeated official UCI test evaluation.
 - No architecture changes and unchanged parameter counts/MACs. Actual latency can still be benchmarked later under the same hardware/session.
 
 ## Return files
