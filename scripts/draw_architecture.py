@@ -92,18 +92,35 @@ ax.plot([x_ck, x_ck], [y_ck - 0.03, gap_y], color="#E08A1E", lw=1.8)
 ax.plot([x_ck, XS[2]], [gap_y, gap_y], color="#E08A1E", lw=1.8)
 arrow((XS[2], gap_y), (XS[2], y_mod_top + 0.03), color="#E08A1E")
 ax.text(XS[2] + 0.15, y_mod_top + 0.3, "load weights", ha="left", va="center", fontsize=8.5, color="#E08A1E")
-ax.text(XS[4], LANES["infer"][0] + LANE_H / 2 - 0.2, "same models,\nsame preprocessing,\nas in the dashboard", ha="center",
-        va="center", fontsize=9, color="#3E9B63", style="italic")
 
 # ---- lane 3: dashboard
-lane("app", "DASHBOARD", "python hf_space/app.py   (phone in any orientation, real recordings)")
+lane("app", "DASHBOARD", "python hf_space/app.py")
 box("app", 0, "Browser recorder", ["voice-guided plan", "phone sensors over HTTPS", "recorder.html"])
 box("app", 1, "Server", ["validate, axis calibration", "UCI-style preprocessing", "recorder.py, har_core.py"])
 box("app", 2, "14 deployed models", ["CNN-100k, LSTM-100k, V18,", "V21, V22 phone CNNs", "hf_space/assets/"], fc="#FFFFFF")
 box("app", 3, "Live dashboard", ["per-activity results", "quality warnings", "monitor.py"])
 h_arrows("app", [0, 1, 2, 3])
-ax.text(XS[4], LANES["app"][0] + LANE_H / 2 - 0.2, "models are copied in\nwith sync_model.py", ha="center",
+ax.text(XS[4], LANES["app"][0] + LANE_H / 2 - 0.2, "keeps its own copy of the\npreprocessing and model code\n(har_core.py)", ha="center",
         va="center", fontsize=9, color="#7A5BB5", style="italic")
+
+# ---- links between the lanes
+gap2_y = LANES["infer"][0] - 0.25
+y_mid2 = LANES["infer"][0] + LANE_H / 2 - 0.2
+y_mid3 = LANES["app"][0] + LANE_H / 2 - 0.2
+bottom2, top3 = y_mid2 - BH / 2 - 0.03, y_mid3 + BH / 2 + 0.03
+GREY = "#7A7A7A"
+# same preprocessing / same model code and weights format (kept identical by tests)
+arrow((XS[1], bottom2), (XS[1], top3), style="<|-|>", ls="--", color=GREY)
+ax.text(XS[1] - 0.15, gap2_y, "same preprocessing", ha="right", va="center", fontsize=8.5, color=GREY)
+arrow((XS[2] - 0.5, bottom2), (XS[2] - 0.5, top3), style="<|-|>", ls="--", color=GREY)
+ax.text(XS[2] - 0.65, gap2_y, "same models", ha="right", va="center", fontsize=8.5, color=GREY)
+# checkpoints -> deployed models, around the right side of the Results box (sync_model.py)
+x_side = 12.6
+ax.plot([x_ck, x_side], [gap_y, gap_y], color="#E08A1E", lw=1.8)
+ax.plot([x_side, x_side], [gap_y, gap2_y], color="#E08A1E", lw=1.8)
+ax.plot([x_side, XS[2] + 0.5], [gap2_y, gap2_y], color="#E08A1E", lw=1.8)
+arrow((XS[2] + 0.5, gap2_y), (XS[2] + 0.5, top3), color="#E08A1E")
+ax.text(x_side + 0.2, y_mid2, "sync_model.py\ncopies the weights\ninto the dashboard", ha="left", va="center", fontsize=9, color="#E08A1E", style="italic")
 
 fig.savefig(OUT, bbox_inches="tight", pad_inches=0.15, facecolor="white")
 print("wrote", OUT)
