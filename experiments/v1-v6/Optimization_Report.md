@@ -1,4 +1,4 @@
-# Human Activity Recognition — Model Optimization Report
+# Human Activity Recognition: model optimization report
 **EE P 596 | Final experiment handoff | November 2026**
 
 ## 1. Objective and protocol

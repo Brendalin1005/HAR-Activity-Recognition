@@ -1,4 +1,4 @@
-# HAR V2 — validation-only optimization (2026-11-30)
+# HAR V2: validation-only optimization (2026-11-30)
 
 ## What changed
 This is a standalone follow-up to the original HAR project, not a replacement of the original notebook. It uses the selected V1 CNN/LSTM checkpoints (seeds 0, 1, 2) and fits compact classification-head candidates on the same 17 training subjects. The encoders are frozen during fitting. The official test set is never loaded by V2.

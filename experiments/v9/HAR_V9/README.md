@@ -1,8 +1,8 @@
-# HAR V9 — Targeted walking robustness (training only)
+# HAR V9: targeted walking robustness (training only)
 
 ## Colab T4, one automatic run
 
-Upload **HAR_V9_Training.zip** and **HAR_real_data_v1.zip** (the original teammate archive) to the Colab Files sidebar, not Drive. Select T4 GPU. No V7/V8 results ZIP required. Run this cell:
+Upload HAR_V9_Training.zip and HAR_real_data_v1.zip (the original teammate archive) to the Colab Files sidebar, not Drive. Select T4 GPU. No V7/V8 results ZIP required. Run this cell:
 
 ```python
 import subprocess, shutil
@@ -41,7 +41,7 @@ After selection: use exact teammate preprocessing/evaluator, only three clean se
 - cpu_latency.csv, deploy/ (locked candidate weights and compatible manifest patch) and runs/ (all completed weights and metrics).
 - For review after training, send entire results ZIP to Brenda. Selection is provisional until review and fresh independent evaluation, even if phone score improves.
 
-To install the candidate into a **copy** of teammate's app directory after review:
+To install the candidate into a copy of teammate's app directory after review:
 
 ```bash
 python /content/HAR_V9/install_v9.py /content/HAR_V9_results/deploy /content/HAR_real_data_v1/code

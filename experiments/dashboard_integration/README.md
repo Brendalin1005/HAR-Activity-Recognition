@@ -1,4 +1,4 @@
-# HAR dashboard integration — V18/V21/V22 CNNs
+# HAR dashboard integration: V18/V21/V22 CNNs
 This is the deployable integration bundle, not a training-results archive. Tested against the original HAR_project_v2/hf_space app (same har_core.py as the Dec03 recording export).
 ## Install
 1. Unzip this bundle. Stop the running app before installing.

@@ -1,7 +1,7 @@
-# HAR V8 — hierarchical motion and activity classification
+# HAR V8: hierarchical motion and activity classification
 
 ## Run on Colab (T4 or CPU)
-V8 reuses the V7 E0 weights; it does **not** retrain the CNN/LSTM backbone. The expensive V7 training does not need to be repeated. Upload these three ZIPs to the Colab files sidebar:
+V8 reuses the V7 E0 weights; it does not retrain the CNN/LSTM backbone. The expensive V7 training does not need to be repeated. Upload these three ZIPs to the Colab files sidebar:
 - HAR_V8_Training.zip (this package)
 - HAR_real_data_v1.zip (teammate data/code)
 - HAR_V7_results.zip (your completed V7 outputs; rename HAR_V7_results(1).zip if needed)
