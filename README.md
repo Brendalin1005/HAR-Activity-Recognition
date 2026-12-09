@@ -46,6 +46,46 @@ the first full run. See [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) and
 full research history. `src/model.py` has the same model classes as notebook Section 5.1, so checkpoints work in
 both.
 
+## Architecture
+
+The code has three parts that share one model contract: `forward(x)` takes a `(batch, 9, 128)` window and returns 6 logits.
+
+```mermaid
+flowchart LR
+    subgraph TRAIN["Training: python src/main.py train"]
+        direction TB
+        UCI["UCI HAR, train split only<br/>data/"] --> SPLIT["Subject-wise split<br/>17 train, 4 validation<br/>utils.py"]
+        SPLIT --> NORM["Normalization<br/>statistics from the 17 training subjects"]
+        NORM --> FIT["Training loop<br/>utils.py + config.py"]
+        MODEL1["CNN and LSTM at about 100k parameters<br/>model.py"] --> FIT
+    end
+
+    FIT --> CKPT[("checkpoints/<br/>weights + manifest.json")]
+
+    subgraph INFER["Inference: python demo/demo.py"]
+        direction TB
+        REC["Phone recording<br/>acc.csv, gyro.csv<br/>demo/sample_recording/"] --> PRE["Preprocessing<br/>resample to 50 Hz, filter, 128-step windows<br/>utils.py"]
+        PRE --> PRED["Normalize and predict<br/>main.py"]
+        PRED --> OUT["results/<br/>predictions CSV and timeline plots"]
+    end
+
+    CKPT --> PRED
+
+    subgraph APP["Dashboard: hf_space/"]
+        direction TB
+        PHONE["Phone browser recorder<br/>recorder.html"] --> SERVER["Upload, validation, axis calibration<br/>recorder.py, har_core.py"]
+        SERVER --> MODELS["14 deployed models<br/>assets/"]
+        MODELS --> DASH["Live dashboard and quality warnings<br/>monitor.py"]
+    end
+
+    NB["har_project.ipynb<br/>grids, ablations, test evaluation, latency"] -. "exports models" .-> CKPT
+    NB -. "sync_model.py" .-> MODELS
+```
+
+- `har_project.ipynb` is where models are chosen and the sealed test set is evaluated once. It exports the deployed models.
+- `src/` retrains and runs those models without the notebook. Its `train` command never reads the test subjects.
+- `hf_space/` is the same preprocessing and model code behind a browser recorder, for real phone recordings with arbitrary orientation.
+
 ## Setup
 
 Python 3.11 to 3.13.
