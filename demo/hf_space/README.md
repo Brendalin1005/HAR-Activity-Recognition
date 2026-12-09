@@ -234,7 +234,7 @@ same windows and predictions; it also tests the HTTP routes (401 / 400 / 413 / 2
 
 ## Quick guide: collecting data
 
-1. Start the app with a share link (see `START_APP.md` in the project root) and open the printed
+1. Start the app with a share link (see `START_APP.md` in `demo/`) and open the printed
    **Phone recorder** link on the phone, and the **Live dashboard** link on the computer.
 2. Fix the phone **tightly at the front of the waist** (belt or a tight waistband), upright, screen facing out
    (or in, and choose "Screen faces: in" on the page). A loose waist bag or a trouser pocket lets the phone turn

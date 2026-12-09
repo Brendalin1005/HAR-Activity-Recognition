@@ -4,7 +4,7 @@ Research preview v0.1.0 · Deep learning course project · Python / PyTorch / Gr
 
 ![Maturity](https://img.shields.io/badge/status-research%20preview-orange) ![Release](https://img.shields.io/badge/version-0.1.0-blue)
 
-[Architecture](ARCHITECTURE.md) · [Experiment registry](EXPERIMENTS.md) · [Data & evaluation](DATA_AND_EVALUATION.md) · [Changelog](../CHANGELOG.md) · [Candidate model card](MODEL_CARD.md)
+[Experiment registry](EXPERIMENTS.md) · [Data & evaluation](DATA_AND_EVALUATION.md) · [Security and privacy](../SECURITY.md)
 
 This project compares parameter-matched 1D dilated CNNs and recurrent models (LSTM, plus SVM and other baselines) for six activities from smartphone inertial sensors. It then investigates domain shift between UCI HAR and real phone recordings, input feature ablation, rotation augmentation and mixed-domain training.
 
@@ -17,20 +17,20 @@ This project compares parameter-matched 1D dilated CNNs and recurrent models (LS
 We evaluate these questions with subject-wise comparisons, seed-repeated ablations, controlled model budgets and a real-phone data collection pipeline. The repo contains historical results, including methods that did not improve robustness. It is not a production deployment.
 
 ## Quick start: phone recording and dashboard
-- Python 3.11–3.13; follow [START_APP.md](../START_APP.md).
+- Python 3.11–3.13; follow [demo/START_APP.md](../demo/START_APP.md).
 From the repository root:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r hf_space/requirements-test.txt
+python -m pip install -r demo/hf_space/requirements-test.txt
 python scripts/verify_assets.py
-python -m pytest -q -rs hf_space/tests
-cd hf_space
+python -m pytest -q -rs demo/hf_space/tests
+cd demo/hf_space
 python app.py
 ```
 
-Windows activation: `.venv\Scripts\activate`. For HTTPS phone recording follow START_APP.md and set your own credentials. Never commit secrets or share recorder tokens publicly.
+Windows activation: `.venv\Scripts\activate`. For HTTPS phone recording follow demo/START_APP.md and set your own credentials. Never commit secrets or share recorder tokens publicly.
 - The active manifest loads 14 models (two V1 baselines and all three seeds of V18, V21, V22 Rotation and V22 Hybrid). The optional full 39-model manifest is also preserved.
 
 ## Repository map
@@ -38,7 +38,7 @@ Windows activation: `.venv\Scripts\activate`. For HTTPS phone recording follow S
 | Path | Contents |
 |---|---|
 | `har_project.ipynb`, `outputs/` | Original baseline notebook, SVM/CNN/LSTM architecture sweeps, metrics, figures and exported models |
-| `hf_space/` | Current dashboard, mobile recorder, preprocessing, inference and tests |
+| `demo/hf_space/` | Current dashboard, mobile recorder, preprocessing, inference and tests |
 | `experiments/v1-v6/` | Recovered original training notebooks, V2–V6 optimization source, run metadata, reports |
 | `experiments/v5_auto/`, `v6/`, `locked_models/`, `locked_uci_test/` | Original search and locked model evaluation artifacts |
 | `experiments/v7/`, `v8/`, `v9/` | Original augmentation, hierarchical classifier, and targeted walking training scripts; configurations, results, and historical checkpoints |
@@ -90,13 +90,13 @@ New CNN variants use three seeds and approximately 10k parameters. Original V1 c
 ## Data and reproducibility
 UCI HAR: https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones . Follow the original notebook to obtain the dataset. UCI subject split: 17 training, 4 validation and 9 official test. The December 3 phone data uses session-disjoint train/validation/development-test splits from one person; see experiment READMEs. The official UCI test and earlier phone test have already been inspected and should be treated as development benchmarks when comparing new variants. Reproduce phone experiments with the authorized data export (not included in Git). See the experiment-specific READMEs. The raw accelerometer and gyro recordings and raw uploads are deliberately excluded for privacy.
 
-## Engineering quality and release policy
+## Engineering quality
 
 - GitHub Actions: [CI workflow](../.github/workflows/ci.yml) runs asset checks and the CPU software tests on pushes to main and pull requests.
-- Unit and integration tests cover input formats, 14 active model loads, orientation, invalid payloads, API authorization, monitor lifecycle and recording storage. See [local verification](VERIFICATION.md).
+- Unit and integration tests cover input formats, 14 active model loads, orientation, invalid payloads, API authorization, monitor lifecycle and recording storage.
 - SHA-256 integrity checks cover all 39 checkpoint assets; the three model manifests are validated for reference integrity.
-- [Versioning and release gates](VERSIONING.md): software releases use semantic versioning; experiment IDs (V1–V22) are immutable historical IDs, not software release versions.
-- [Contributing](../CONTRIBUTING.md) · [Security and privacy](../SECURITY.md).
+- Experiment IDs (V1–V22) are immutable historical IDs; see [experiment registry](EXPERIMENTS.md).
+- [Security and privacy](../SECURITY.md).
 
 ## History and attribution
 This repository consolidates recovered project snapshots, not an exact chronological Git history. Older experiments are kept in their original source form wherever available; the original notebook and app were developed by the project team. The additional archives restore standalone V7–V9 and V13–V14 training scripts and results, including the V7/V9 run checkpoints; see the archive recovery manifest. V10/V12 have previous UCI validation results but no recovered standalone training source in these archives; V11/V15/V16 are not independently reconstructed. Some earlier training caches are represented by run metadata rather than every intermediate checkpoint. Per-window real-phone predictions are excluded alongside raw recordings. Do not infer undocumented experiments or claim backdated commits. Final model choice requires more independently recorded data. 
