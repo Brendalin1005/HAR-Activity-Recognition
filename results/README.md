@@ -8,5 +8,5 @@ Generated output. The committed files are what `python demo/demo.py` produces:
 
 `python src/main.py train` also writes `train_history_*.csv`, `train_curve_*.png` and `train_summary_*.json`.
 
-Results of the full research run (grids, test-set evaluation, latency, phone studies) are in `outputs/results/` and
-`experiments/`. `docs/EXPERIMENTS.md` lists them.
+Results of the full research run (grids, test-set evaluation, latency, phone studies) are in `research/outputs/results/` and
+`research/experiments/`. `research/docs/EXPERIMENTS.md` lists them.

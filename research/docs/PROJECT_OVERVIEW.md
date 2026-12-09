@@ -17,7 +17,7 @@ This project compares parameter-matched 1D dilated CNNs and recurrent models (LS
 We evaluate these questions with subject-wise comparisons, seed-repeated ablations, controlled model budgets and a real-phone data collection pipeline. The repo contains historical results, including methods that did not improve robustness. It is not a production deployment.
 
 ## Quick start: phone recording and dashboard
-- Python 3.11–3.13; follow [demo/START_APP.md](../demo/START_APP.md).
+- Python 3.11–3.13; follow [demo/START_APP.md](../../demo/START_APP.md).
 From the repository root:
 
 ```bash
@@ -92,7 +92,7 @@ UCI HAR: https://archive.ics.uci.edu/dataset/240/human+activity+recognition+usin
 
 ## Engineering quality
 
-- GitHub Actions: [CI workflow](../.github/workflows/ci.yml) runs asset checks and the CPU software tests on pushes to main and pull requests.
+- GitHub Actions: [CI workflow](../../.github/workflows/ci.yml) runs asset checks and the CPU software tests on pushes to main and pull requests.
 - Unit and integration tests cover input formats, 14 active model loads, orientation, invalid payloads, API authorization, monitor lifecycle and recording storage.
 - SHA-256 integrity checks cover all 39 checkpoint assets; the three model manifests are validated for reference integrity.
 - Experiment IDs (V1–V22) are immutable historical IDs; see [experiment registry](EXPERIMENTS.md).

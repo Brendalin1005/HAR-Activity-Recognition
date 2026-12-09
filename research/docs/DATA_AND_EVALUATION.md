@@ -26,6 +26,6 @@ Raw private sensor data and per-window phone prediction sequences are excluded f
   python experiments/external_20261207/evaluate.py /path/to/own_data --out /path/to/results.csv
   ```
 - UCI ablation: [protocol](../experiments/ablation_protocol/README.md) and [results](../experiments/uci_ablation/summary.csv).
-- Software verification: see [README](../README.md).
+- Software verification: see [README](../../README.md).
 
 Exact historical environment details are in `outputs/results/env.json`; training hardware and package versions can differ across experiments. Reproducibility of the supplied source does not imply bitwise equivalence across GPUs or library versions.

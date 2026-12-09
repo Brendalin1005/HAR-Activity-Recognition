@@ -1,7 +1,7 @@
 """Hyperparameters, paths and constants for the HAR project.
 
 Everything that defines the training setup lives here so results can be reproduced without reading the
-notebook. The values are the ones used by ``har_project.ipynb`` (Section 1.3 and Section 10.3); the
+notebook. The values are the ones used by ``research/har_project.ipynb`` (Section 1.3 and Section 10.3); the
 notebook stays the authoritative record of the full experiment.
 """
 from __future__ import annotations
