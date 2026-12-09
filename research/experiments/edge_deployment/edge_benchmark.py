@@ -21,8 +21,8 @@ Input windows
 
 Usage (from the repository root):
     python -m pip install onnx onnxruntime onnxscript
-    python experiments/edge_deployment/edge_benchmark.py
-    python experiments/edge_deployment/edge_benchmark.py --recording /path/to/export --runs 500
+    python research/experiments/edge_deployment/edge_benchmark.py
+    python research/experiments/edge_deployment/edge_benchmark.py --recording /path/to/export --runs 500
 """
 from __future__ import annotations
 
@@ -39,8 +39,10 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
-APP = next(p for p in (ROOT / "demo" / "hf_space", ROOT / "hf_space") if p.exists())   # app moved to demo/ in Dec 2026
+# Find the repository root by walking up until the dashboard app is found, so the script works
+# whether this folder sits in experiments/ or research/experiments/ (the repo layout changed in Dec 2026).
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "demo" / "hf_space").exists() or (p / "hf_space").exists())
+APP = ROOT / "demo" / "hf_space" if (ROOT / "demo" / "hf_space").exists() else ROOT / "hf_space"
 sys.path.insert(0, str(APP))
 
 import torch  # noqa: E402

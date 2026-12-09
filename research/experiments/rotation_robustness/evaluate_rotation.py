@@ -11,7 +11,7 @@ Models are loaded exactly as the dashboard does (har_core.get_model):
   V22-Mixed-Hybrid-CNN-s*     V22 + gravity-aligned features (orientation-invariant magnitudes)
 
 Usage (from the repository root):
-    python experiments/rotation_robustness/evaluate_rotation.py --uci "/path/UCI HAR Dataset"
+    python research/experiments/rotation_robustness/evaluate_rotation.py --uci "/path/UCI HAR Dataset"
 
 Writes aggregate CSVs to experiments/rotation_robustness/results/ and, if matplotlib is installed, a chart.
 """
@@ -22,8 +22,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
-APP = next(p for p in (ROOT / "demo" / "hf_space", ROOT / "hf_space") if p.exists())   # app moved to demo/ in Dec 2026
+# Find the repository root by walking up until the dashboard app is found, so the script works
+# whether this folder sits in experiments/ or research/experiments/ (the repo layout changed in Dec 2026).
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "demo" / "hf_space").exists() or (p / "hf_space").exists())
+APP = ROOT / "demo" / "hf_space" if (ROOT / "demo" / "hf_space").exists() else ROOT / "hf_space"
 sys.path.insert(0, str(APP))
 import har_core as h  # noqa: E402
 

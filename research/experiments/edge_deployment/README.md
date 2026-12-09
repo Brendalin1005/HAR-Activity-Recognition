@@ -29,8 +29,8 @@ From the repository root:
 
 ```bash
 python -m pip install onnx onnxruntime onnxscript
-python experiments/edge_deployment/edge_benchmark.py            # synthetic input
-python experiments/edge_deployment/edge_benchmark.py --runs 500  # more timing runs
+python research/experiments/edge_deployment/edge_benchmark.py            # synthetic input
+python research/experiments/edge_deployment/edge_benchmark.py --runs 500  # more timing runs
 ```
 
 Outputs: `results/edge_summary.csv`, `results/environment.json`. Exported `.onnx` files go to `results/onnx/` and are git-ignored (they can be regenerated).

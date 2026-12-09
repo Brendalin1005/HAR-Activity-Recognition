@@ -3,7 +3,7 @@
 **Question:** how much accuracy is lost when the phone sits in the pocket at a different angle than in training?
 This is the main suspected cause of the 93% → 58% drop on our own phones.
 
-**Relation to the existing V22 test.** `experiments/v22_mixed/evaluate_rotation.py` already rotates the two Dec 3
+**Relation to the existing V22 test.** `research/experiments/v22_mixed/evaluate_rotation.py` already rotates the two Dec 3
 phone test sessions (328 windows) about the x/y/z axes by up to 90°, for the V22 models only. This study extends
 it without changing it: (1) it adds the original UCI-only CNN as a baseline, so the effect of the fix can be
 measured; (2) it uses the official UCI test set (9 unseen subjects, 2,947 windows) instead of one person;
@@ -49,14 +49,14 @@ a loose pocket, a different sensor, or a different person. Rotation beyond 90° 
 ## Reproduce
 
 ```bash
-python experiments/rotation_robustness/evaluate_rotation.py --uci "/path/UCI HAR Dataset"
+python research/experiments/rotation_robustness/evaluate_rotation.py --uci "/path/UCI HAR Dataset"
 ```
 
 The UCI HAR test set is not in Git; download it from
 https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones and extract the inner
 `UCI HAR Dataset.zip`. The numbers above were produced with this same script, with `har_core.get_model` replaced by a NumPy
 reimplementation of the CNN forward pass (PyTorch was unavailable in that environment). Check: at 0° the six V22
-checkpoints give exactly the per-seed UCI test accuracies in `experiments/v22_mixed/all_metrics.csv`
+checkpoints give exactly the per-seed UCI test accuracies in `research/experiments/v22_mixed/all_metrics.csv`
 (88.16 / 89.01 / 90.67% Rotation, 92.94 / 91.72 / 91.48% Hybrid), and CNN-100k gives 91.8% (seed 0; the manifest
 reports 92.0% macro-F1 averaged over seeds). The rotation matrices were checked to be proper rotations
 (orthonormal, determinant 1, exact angle) that preserve each sensor's magnitude.

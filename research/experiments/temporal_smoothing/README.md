@@ -55,11 +55,11 @@ Findings:
 ## Reproduce
 
 ```bash
-python experiments/temporal_smoothing/evaluate_smoothing.py \
+python research/experiments/temporal_smoothing/evaluate_smoothing.py \
     --dec3 /path/HAR_real_data_20261203/data --v2 /path/HAR_real_data_v2/data
 ```
 
-The numbers above were first produced with a NumPy re-implementation of the CNN forward pass (no PyTorch available in that environment). It was checked against published results before use: CNN-100k 59.45% on the Dec 3 sessions (`real_data_20261203_all_models.csv`) and V22 Rotation 99.09 / 99.39 / 99.09% on the Dec 3 test pair (`experiments/v22_mixed/all_metrics.csv`, same windows), both exact matches. The script in this folder uses the standard `har_core` PyTorch path and should reproduce them.
+The numbers above were first produced with a NumPy re-implementation of the CNN forward pass (no PyTorch available in that environment). It was checked against published results before use: CNN-100k 59.45% on the Dec 3 sessions (`real_data_20261203_all_models.csv`) and V22 Rotation 99.09 / 99.39 / 99.09% on the Dec 3 test pair (`research/experiments/v22_mixed/all_metrics.csv`, same windows), both exact matches. The script in this folder uses the standard `har_core` PyTorch path and should reproduce them.
 
 ## Limitations
 
