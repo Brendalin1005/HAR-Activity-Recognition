@@ -60,3 +60,11 @@ checkpoints give exactly the per-seed UCI test accuracies in `research/experimen
 (88.16 / 89.01 / 90.67% Rotation, 92.94 / 91.72 / 91.48% Hybrid), and CNN-100k gives 91.8% (seed 0; the manifest
 reports 92.0% macro-F1 averaged over seeds). The rotation matrices were checked to be proper rotations
 (orthonormal, determinant 1, exact angle) that preserve each sensor's magnitude.
+
+**Provenance.** The committed results were then reproduced by running this script unchanged with PyTorch on a
+MacBook Pro (before PR #5): the printed accuracies were identical. This is a re-run of the canonical script, not an
+independent replication.
+
+**Scope.** This test rotates UCI windows with no recorder calibration, so it measures the model's own sensitivity to
+orientation, not end-to-end phone accuracy. A similar drop does not show that tilt caused the real-phone gap; see
+[rotation_calibration](../rotation_calibration/), which re-runs the calibration and finds that it removes tilt.

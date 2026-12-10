@@ -21,6 +21,7 @@ Research identifiers are retained exactly as assigned during development. These 
 | Edge deployment | No retraining; ONNX export and INT8 quantization of the 14 active models: size, latency, agreement with PyTorch | [Script and results](../experiments/edge_deployment/) |
 | Temporal smoothing | No retraining; causal averaging/voting over consecutive windows on real phone recordings: accuracy, walking recall, label flicker | [Script and results](../experiments/temporal_smoothing/) |
 | Rotation robustness | No retraining; official UCI test windows rotated 0–180° in software: accuracy of the original CNN vs V22 Rotation/Hybrid | [Script and results](../experiments/rotation_robustness/) |
+| Rotation with vs without calibration | No retraining; whole phone recordings rotated (incl. the standing segment), scored with the original vs re-run calibration: model-level vs end-to-end robustness | [Script and results](../experiments/rotation_calibration/) |
 
 ## Run record template
 
