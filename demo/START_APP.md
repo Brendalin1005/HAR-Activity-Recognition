@@ -22,7 +22,7 @@ Done when `python -c "import torch, gradio, har_core; print(len(har_core.MODEL_N
 ## 2. Tests
 
 ```bash
-python ../../scripts/verify_assets.py
+python ../../research/scripts/verify_assets.py
 python -m pytest -q -rs tests
 ```
 
