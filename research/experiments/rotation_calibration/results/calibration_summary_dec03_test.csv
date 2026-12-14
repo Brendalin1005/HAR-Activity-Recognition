@@ -1,0 +1,145 @@
+axis,mode,group,angle,n,acc_mean,acc_min,macro_f1_mean,walk_recall_mean
+pitch,no recalibration,Original CNN (UCI only),0,264,51.5,51.5,49.0,8.9
+pitch,no recalibration,Original CNN (UCI only),15,264,61.7,60.6,57.5,3.6
+pitch,no recalibration,Original CNN (UCI only),30,264,38.3,36.7,29.5,0.9
+pitch,no recalibration,Original CNN (UCI only),45,264,26.1,22.0,18.0,0.9
+pitch,no recalibration,Original CNN (UCI only),60,264,13.6,7.6,9.8,0.0
+pitch,no recalibration,Original CNN (UCI only),90,264,7.6,0.0,2.2,0.0
+pitch,no recalibration,V22 Hybrid,0,264,99.6,99.6,99.7,98.2
+pitch,no recalibration,V22 Hybrid,15,264,92.6,89.4,92.4,97.6
+pitch,no recalibration,V22 Hybrid,30,264,77.5,61.7,74.0,97.6
+pitch,no recalibration,V22 Hybrid,45,264,70.7,67.8,65.9,97.3
+pitch,no recalibration,V22 Hybrid,60,264,68.1,67.0,62.5,95.8
+pitch,no recalibration,V22 Hybrid,90,264,58.1,43.2,54.9,85.7
+pitch,no recalibration,V22 Rotation,0,264,99.7,99.6,99.8,98.8
+pitch,no recalibration,V22 Rotation,15,264,93.1,88.3,92.7,99.4
+pitch,no recalibration,V22 Rotation,30,264,82.1,73.9,80.4,99.1
+pitch,no recalibration,V22 Rotation,45,264,64.3,51.1,60.2,95.8
+pitch,no recalibration,V22 Rotation,60,264,66.7,54.2,60.8,91.4
+pitch,no recalibration,V22 Rotation,90,264,46.5,36.0,44.1,72.9
+pitch,recalibrated,Original CNN (UCI only),0,264,51.5,51.5,49.0,8.9
+pitch,recalibrated,Original CNN (UCI only),15,264,51.7,51.5,49.3,9.8
+pitch,recalibrated,Original CNN (UCI only),30,264,51.5,51.1,49.1,9.8
+pitch,recalibrated,Original CNN (UCI only),45,264,51.7,51.1,49.3,9.8
+pitch,recalibrated,Original CNN (UCI only),60,264,51.7,50.8,49.4,9.8
+pitch,recalibrated,Original CNN (UCI only),90,264,58.9,50.0,54.9,49.1
+pitch,recalibrated,V22 Hybrid,0,264,99.6,99.6,99.7,98.2
+pitch,recalibrated,V22 Hybrid,15,264,99.6,99.2,99.6,97.9
+pitch,recalibrated,V22 Hybrid,30,264,99.6,99.2,99.6,97.9
+pitch,recalibrated,V22 Hybrid,45,264,99.6,99.2,99.6,97.9
+pitch,recalibrated,V22 Hybrid,60,264,99.6,99.2,99.6,97.9
+pitch,recalibrated,V22 Hybrid,90,264,89.7,76.9,87.8,80.4
+pitch,recalibrated,V22 Rotation,0,264,99.7,99.6,99.8,98.8
+pitch,recalibrated,V22 Rotation,15,264,99.7,99.6,99.8,98.8
+pitch,recalibrated,V22 Rotation,30,264,99.7,99.6,99.8,98.8
+pitch,recalibrated,V22 Rotation,45,264,99.7,99.6,99.8,98.8
+pitch,recalibrated,V22 Rotation,60,264,99.5,98.1,99.5,98.8
+pitch,recalibrated,V22 Rotation,90,264,87.2,71.6,85.0,89.0
+random,no recalibration,Original CNN (UCI only),0,264,51.5,51.5,49.0,8.9
+random,no recalibration,Original CNN (UCI only),15,264,42.3,36.0,38.4,13.7
+random,no recalibration,Original CNN (UCI only),30,264,50.6,47.0,43.1,0.0
+random,no recalibration,Original CNN (UCI only),45,264,28.3,14.4,19.1,0.0
+random,no recalibration,Original CNN (UCI only),60,264,33.0,25.4,25.9,16.1
+random,no recalibration,Original CNN (UCI only),90,264,35.5,0.0,28.6,31.0
+random,no recalibration,V22 Hybrid,0,264,99.6,99.6,99.7,98.2
+random,no recalibration,V22 Hybrid,15,264,98.9,95.8,98.9,98.2
+random,no recalibration,V22 Hybrid,30,264,92.6,86.4,92.2,96.8
+random,no recalibration,V22 Hybrid,45,264,77.5,57.2,74.7,95.8
+random,no recalibration,V22 Hybrid,60,264,77.7,67.4,75.3,96.4
+random,no recalibration,V22 Hybrid,90,264,75.0,63.3,71.4,90.3
+random,no recalibration,V22 Rotation,0,264,99.7,99.6,99.8,98.8
+random,no recalibration,V22 Rotation,15,264,99.1,97.3,99.1,98.8
+random,no recalibration,V22 Rotation,30,264,93.4,86.0,93.0,98.2
+random,no recalibration,V22 Rotation,45,264,74.8,59.1,71.0,96.0
+random,no recalibration,V22 Rotation,60,264,70.8,56.8,66.9,92.3
+random,no recalibration,V22 Rotation,90,264,64.6,37.9,61.7,76.2
+random,recalibrated,Original CNN (UCI only),0,264,51.5,51.5,49.0,8.9
+random,recalibrated,Original CNN (UCI only),15,264,47.1,45.8,43.8,6.0
+random,recalibrated,Original CNN (UCI only),30,264,54.8,44.7,52.7,14.3
+random,recalibrated,Original CNN (UCI only),45,264,55.3,44.7,52.8,10.1
+random,recalibrated,Original CNN (UCI only),60,264,52.8,35.6,49.4,25.0
+random,recalibrated,Original CNN (UCI only),90,264,64.5,36.4,62.5,44.6
+random,recalibrated,V22 Hybrid,0,264,99.6,99.6,99.7,98.2
+random,recalibrated,V22 Hybrid,15,264,99.5,98.5,99.5,97.4
+random,recalibrated,V22 Hybrid,30,264,98.4,94.7,98.5,97.6
+random,recalibrated,V22 Hybrid,45,264,98.4,94.7,98.4,97.4
+random,recalibrated,V22 Hybrid,60,264,97.8,92.4,97.8,96.0
+random,recalibrated,V22 Hybrid,90,264,95.3,81.4,94.8,92.9
+random,recalibrated,V22 Rotation,0,264,99.7,99.6,99.8,98.8
+random,recalibrated,V22 Rotation,15,264,97.9,93.9,97.8,98.8
+random,recalibrated,V22 Rotation,30,264,97.7,92.0,97.6,98.6
+random,recalibrated,V22 Rotation,45,264,97.7,92.0,97.6,98.6
+random,recalibrated,V22 Rotation,60,264,94.6,83.7,93.1,98.2
+random,recalibrated,V22 Rotation,90,264,94.6,80.7,93.2,95.0
+roll,no recalibration,Original CNN (UCI only),0,264,51.5,51.5,49.0,8.9
+roll,no recalibration,Original CNN (UCI only),15,264,44.7,34.8,38.1,10.7
+roll,no recalibration,Original CNN (UCI only),30,264,40.0,32.2,30.1,4.5
+roll,no recalibration,Original CNN (UCI only),45,264,34.8,22.7,25.5,0.0
+roll,no recalibration,Original CNN (UCI only),60,264,31.2,15.9,21.3,1.8
+roll,no recalibration,Original CNN (UCI only),90,264,15.2,15.2,4.5,0.0
+roll,no recalibration,V22 Hybrid,0,264,99.6,99.6,99.7,98.2
+roll,no recalibration,V22 Hybrid,15,264,93.0,83.7,92.3,97.6
+roll,no recalibration,V22 Hybrid,30,264,91.3,83.0,90.5,96.7
+roll,no recalibration,V22 Hybrid,45,264,89.7,82.6,88.7,96.1
+roll,no recalibration,V22 Hybrid,60,264,84.2,72.7,82.7,95.2
+roll,no recalibration,V22 Hybrid,90,264,66.4,62.1,60.2,90.5
+roll,no recalibration,V22 Rotation,0,264,99.7,99.6,99.8,98.8
+roll,no recalibration,V22 Rotation,15,264,87.6,81.8,86.0,99.1
+roll,no recalibration,V22 Rotation,30,264,84.9,81.1,82.3,98.2
+roll,no recalibration,V22 Rotation,45,264,80.5,73.5,76.9,97.0
+roll,no recalibration,V22 Rotation,60,264,73.5,53.0,69.4,91.1
+roll,no recalibration,V22 Rotation,90,264,57.1,48.9,48.9,81.0
+roll,recalibrated,Original CNN (UCI only),0,264,51.5,51.5,49.0,8.9
+roll,recalibrated,Original CNN (UCI only),15,264,51.7,51.5,49.3,9.8
+roll,recalibrated,Original CNN (UCI only),30,264,51.7,51.5,49.3,9.8
+roll,recalibrated,Original CNN (UCI only),45,264,51.9,51.1,49.5,9.8
+roll,recalibrated,Original CNN (UCI only),60,264,51.9,51.1,49.5,9.8
+roll,recalibrated,Original CNN (UCI only),90,264,51.7,50.8,49.4,9.8
+roll,recalibrated,V22 Hybrid,0,264,99.6,99.6,99.7,98.2
+roll,recalibrated,V22 Hybrid,15,264,99.6,99.2,99.6,97.9
+roll,recalibrated,V22 Hybrid,30,264,99.6,99.2,99.6,97.9
+roll,recalibrated,V22 Hybrid,45,264,99.6,99.2,99.6,97.9
+roll,recalibrated,V22 Hybrid,60,264,99.6,99.2,99.6,97.9
+roll,recalibrated,V22 Hybrid,90,264,99.6,99.2,99.6,97.9
+roll,recalibrated,V22 Rotation,0,264,99.7,99.6,99.8,98.8
+roll,recalibrated,V22 Rotation,15,264,99.7,99.6,99.8,98.8
+roll,recalibrated,V22 Rotation,30,264,99.7,99.6,99.8,98.8
+roll,recalibrated,V22 Rotation,45,264,99.7,99.6,99.8,98.8
+roll,recalibrated,V22 Rotation,60,264,99.5,98.1,99.5,98.8
+roll,recalibrated,V22 Rotation,90,264,99.4,97.7,99.5,98.8
+yaw,no recalibration,Original CNN (UCI only),0,264,51.5,51.5,49.0,8.9
+yaw,no recalibration,Original CNN (UCI only),15,264,53.2,45.8,50.4,8.9
+yaw,no recalibration,Original CNN (UCI only),30,264,57.0,39.0,54.3,32.1
+yaw,no recalibration,Original CNN (UCI only),45,264,59.5,35.6,55.8,43.8
+yaw,no recalibration,Original CNN (UCI only),60,264,61.9,35.2,58.6,48.2
+yaw,no recalibration,Original CNN (UCI only),90,264,64.0,37.5,61.2,51.8
+yaw,no recalibration,V22 Hybrid,0,264,99.6,99.6,99.7,98.2
+yaw,no recalibration,V22 Hybrid,15,264,99.3,98.5,99.4,97.3
+yaw,no recalibration,V22 Hybrid,30,264,97.5,93.6,97.4,97.3
+yaw,no recalibration,V22 Hybrid,45,264,96.8,89.0,96.5,96.1
+yaw,no recalibration,V22 Hybrid,60,264,95.9,92.4,95.8,95.2
+yaw,no recalibration,V22 Hybrid,90,264,91.4,81.1,90.1,89.6
+yaw,no recalibration,V22 Rotation,0,264,99.7,99.6,99.8,98.8
+yaw,no recalibration,V22 Rotation,15,264,98.6,92.8,98.6,98.8
+yaw,no recalibration,V22 Rotation,30,264,96.4,92.0,96.2,98.5
+yaw,no recalibration,V22 Rotation,45,264,94.6,84.5,93.4,98.5
+yaw,no recalibration,V22 Rotation,60,264,93.1,83.3,90.9,97.3
+yaw,no recalibration,V22 Rotation,90,264,90.0,75.0,88.1,85.4
+yaw,recalibrated,Original CNN (UCI only),0,264,51.5,51.5,49.0,8.9
+yaw,recalibrated,Original CNN (UCI only),15,264,53.2,45.8,50.4,8.9
+yaw,recalibrated,Original CNN (UCI only),30,264,57.0,39.0,54.3,32.1
+yaw,recalibrated,Original CNN (UCI only),45,264,59.5,35.6,55.8,43.8
+yaw,recalibrated,Original CNN (UCI only),60,264,61.9,35.2,58.6,48.2
+yaw,recalibrated,Original CNN (UCI only),90,264,64.0,37.5,61.2,51.8
+yaw,recalibrated,V22 Hybrid,0,264,99.6,99.6,99.7,98.2
+yaw,recalibrated,V22 Hybrid,15,264,99.3,98.5,99.4,97.3
+yaw,recalibrated,V22 Hybrid,30,264,97.5,93.6,97.4,97.3
+yaw,recalibrated,V22 Hybrid,45,264,96.8,89.0,96.5,96.1
+yaw,recalibrated,V22 Hybrid,60,264,95.9,92.4,95.8,95.2
+yaw,recalibrated,V22 Hybrid,90,264,91.4,81.1,90.1,89.6
+yaw,recalibrated,V22 Rotation,0,264,99.7,99.6,99.8,98.8
+yaw,recalibrated,V22 Rotation,15,264,98.6,92.8,98.6,98.8
+yaw,recalibrated,V22 Rotation,30,264,96.4,92.0,96.2,98.5
+yaw,recalibrated,V22 Rotation,45,264,94.6,84.5,93.4,98.5
+yaw,recalibrated,V22 Rotation,60,264,93.1,83.3,90.9,97.3
+yaw,recalibrated,V22 Rotation,90,264,90.0,75.0,88.1,85.4

@@ -59,7 +59,9 @@ python research/experiments/temporal_smoothing/evaluate_smoothing.py \
     --dec3 /path/HAR_real_data_20261203/data --v2 /path/HAR_real_data_v2/data
 ```
 
-The numbers above were first produced with a NumPy re-implementation of the CNN forward pass (no PyTorch available in that environment). It was checked against published results before use: CNN-100k 59.45% on the Dec 3 sessions (`real_data_20261203_all_models.csv`) and V22 Rotation 99.09 / 99.39 / 99.09% on the Dec 3 test pair (`research/experiments/v22_mixed/all_metrics.csv`, same windows), both exact matches. The script in this folder uses the standard `har_core` PyTorch path and should reproduce them.
+The numbers above were first produced with a NumPy re-implementation of the CNN forward pass (no PyTorch available in that environment). It was checked against published results before use: CNN-100k 59.45% on the Dec 3 sessions (`real_data_20261203_all_models.csv`) and V22 Rotation 99.09 / 99.39 / 99.09% on the Dec 3 test pair (`research/experiments/v22_mixed/all_metrics.csv`, same windows), both exact matches. The committed results were then reproduced by running this script unchanged with PyTorch on a MacBook Pro (before PR #5): identical output. This is a re-run of the canonical script, not an independent replication.
+
+Data note: this study uses the Nov 30, Dec 2 and Dec 3 recordings, not the Dec 7/8 recordings. Fewer label changes can also hide genuine transitions, so accuracy and the ~2.6 s transition lag are reported separately.
 
 ## Limitations
 
