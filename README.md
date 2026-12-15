@@ -152,10 +152,32 @@ Each weight file is under 0.5 MB, so the files are stored in the repository.
 | CNN, 3 dilated residual blocks, kernel 7 | [checkpoints/CNN-100k_seed0.pt](https://github.com/Brendalin1005/HAR-Activity-Recognition/raw/main/checkpoints/CNN-100k_seed0.pt) | 99,702 |
 | LSTM, 2 layers, hidden size 89, mean pooling | [checkpoints/LSTM-100k_seed0.pt](https://github.com/Brendalin1005/HAR-Activity-Recognition/raw/main/checkpoints/LSTM-100k_seed0.pt) | 100,220 |
 
-The whole folder is at https://github.com/Brendalin1005/HAR-Activity-Recognition/tree/main/checkpoints. A clone
+**Download link (Google Drive):** https://drive.google.com/drive/folders/17Hvuwhk8LibrPGFrLrWvPLVlh8NIVw0Q?usp=sharing
+holds the same files as `checkpoints/`, plus the final real-phone models described below. To use a downloaded file,
+put it in `checkpoints/` (the demo reads `checkpoints/CNN-100k_seed0.pt` and `checkpoints/LSTM-100k_seed0.pt`).
+
+The whole folder is also at https://github.com/Brendalin1005/HAR-Activity-Recognition/tree/main/checkpoints. A clone
 already has the files, so the demo runs right after setup. They are PyTorch `state_dict` files; `load_pretrained`
 in `src/model.py` shows how to load them. The dashboard serves the same files from `demo/hf_space/assets/`, with SHA-256
 checksums in `SHA256SUMS`.
+
+### Final real-phone model (V22)
+
+The models above answer the CNN-vs-LSTM question on UCI HAR. For our own phone recordings, the final candidate is
+V22: a small 1D CNN (about 10k parameters) trained on UCI plus our phone sessions in equal shares, with random rotation
+augmentation. It comes in two variants, each trained with seeds 0–2:
+
+| Variant | Files | Input |
+|---|---|---|
+| V22 Rotation | `V22-Mixed-Rotation-CNN-s0/s1/s2.pt` | 9 raw channels (10,026 parameters) |
+| V22 Hybrid | `V22-Mixed-Hybrid-CNN-s0/s1/s2.pt` | 18 channels: raw plus orientation-invariant features (10,323 parameters) |
+
+The files are in [`demo/hf_space/assets/`](demo/hf_space/assets/) and in the Google Drive folder above; the dashboard
+in `demo/hf_space/` loads them (see `phone_models_v22.py`). Mean over three seeds, V22 Rotation reaches 99.3%
+macro-F1 on the two held-out Dec 3 phone sessions, 93.3% on a second person's recordings (Dec 7; the original
+CNN-100k scores 62.4%) and 89.4% on the UCI test set. Phone results come from few participants and are exploratory.
+Details: [`research/experiments/v22_mixed/`](research/experiments/v22_mixed/) and
+[`research/experiments/external_20261207/`](research/experiments/external_20261207/).
 
 ## Reproducibility
 

@@ -11,7 +11,9 @@ Pre-trained weights, saved as a `state_dict` (load with `torch.load(..., weights
 needs. The statistics come from the 17 training subjects only. The dashboard serves the same files from
 `demo/hf_space/assets/`, with checksums in `demo/hf_space/assets/SHA256SUMS`.
 
-Download: https://github.com/Brendalin1005/HAR-Activity-Recognition/tree/main/checkpoints. Each file is under
+Download (Google Drive): https://drive.google.com/drive/folders/17Hvuwhk8LibrPGFrLrWvPLVlh8NIVw0Q?usp=sharing
+
+Also in the repository: https://github.com/Brendalin1005/HAR-Activity-Recognition/tree/main/checkpoints. Each file is under
 0.5 MB, so they live in the repository and a clone already has them.
 
 `python src/main.py train` saves new checkpoints here as `<model>_seed<N>.pt`.
